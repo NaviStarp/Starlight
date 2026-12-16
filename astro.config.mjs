@@ -57,6 +57,9 @@ export default defineConfig({
         starlightObsidian({
           vault: './vault',
           output: 'apuntes',
+          skipGeneration: Boolean(process.env.GITHUB_ACTIONS),
+          vault: './vault',
+          output: 'apuntes',
           copyFrontmatter: 'starlight',
           ignore: ['**/*.pdf'],
           sidebar: {
