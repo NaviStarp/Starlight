@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+vault/
+src/content/docs/apuntes/
+src/assets/apuntes/
+public/apuntes/
+.DS_Store

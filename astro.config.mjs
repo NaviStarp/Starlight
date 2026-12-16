@@ -1,0 +1,164 @@
+import starlight from '@astrojs/starlight';
+import { defineConfig } from 'astro/config';
+import starlightObsidian from 'starlight-obsidian';
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'Apuntes II',
+      description: 'Apuntes del Grado en Ingeniería Informática (UNED) — NaviStarp',
+      defaultLocale: 'root',
+      locales: {
+        root: {
+          label: 'Español',
+          lang: 'es',
+        },
+      },
+      social: [
+        {
+          icon: 'github',
+          label: 'Repositorio II_2',
+          href: 'https://github.com/NaviStarp/II_2',
+        },
+      ],
+      head: [
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.googleapis.com',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.gstatic.com',
+            crossorigin: true,
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'theme-color',
+            content: '#0a0a0a',
+          },
+        },
+      ],
+      customCss: ['./src/styles/blueprint-emerald.css'],
+      plugins: [
+        starlightObsidian({
+          vault: './vault',
+          output: 'apuntes',
+          copyFrontmatter: 'starlight',
+          ignore: ['**/*.pdf'],
+          sidebar: {
+            collapsedFolders: true,
+          },
+          tableOfContentsOverview: 'title',
+        }),
+      ],
+      sidebar: [
+        {
+          label: 'Inicio',
+          items: [
+            { label: 'Portada', link: '/' },
+            { label: 'Dashboard 1.er Cuatrimestre', link: '/apuntes/01_semestre/00_dashboard/' },
+            { label: 'Bloc de Notas Rápidas', link: '/apuntes/bloc_notas_rapidas/' },
+          ],
+        },
+        {
+          label: 'Fundamentos Físicos (FFI)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/FF_Fundamentos_Fisicos',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Fundamentos Matemáticos (FMI)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/FM_Fundamentos_Matematicos',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Redes de Computadores (RC)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/RC_Redes_De_Copmputadoras',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Diseño y Admón. de SO (DASO)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/DAS_Diseño_Administracion_Sis',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Prog. y Estructuras Avanzadas (PREDA)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/PED_Programacion_Estructuras_AV',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Ingeniería de Computadores II (IC2)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/IC2_Ingenieria_Computadores_2',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Gestión de Empresas (GEI)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/GEI_Gestión_Empresas_Informaticas',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+      ],
+    }),
+  ],
+});
