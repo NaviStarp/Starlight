@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import starlightObsidian from 'starlight-obsidian';
 
 export default defineConfig({
+  site: 'https://navistarp.github.io',
+  base: '/starlight',
   integrations: [
     starlight({
       title: 'Apuntes II',
