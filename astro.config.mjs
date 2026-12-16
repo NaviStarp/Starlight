@@ -2,6 +2,39 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightObsidian from 'starlight-obsidian';
 
+function prefixBaseLinksIntegration() {
+  return {
+    name: 'prefix-base-links',
+    hooks: {
+      'astro:config:setup': ({ config }) => {
+        const base = (config.base || '/').replace(/\/$/, '');
+        if (!base) return;
+        const processor = config.markdown?.processor;
+        if (processor?.name === 'satteri' && Array.isArray(processor.options?.hastPlugins)) {
+          processor.options.hastPlugins.push(() => ({
+            name: 'prefix-base-links',
+            element: {
+              filter: ['a'],
+              visit(node, ctx) {
+                const href = node.properties?.href;
+                if (
+                  typeof href === 'string' &&
+                  href.startsWith('/') &&
+                  !href.startsWith('//') &&
+                  href !== base &&
+                  !href.startsWith(`${base}/`)
+                ) {
+                  ctx.setProperty(node, 'href', `${base}${href}`);
+                }
+              },
+            },
+          }));
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://navistarp.github.io',
   base: '/Starlight',
@@ -60,8 +93,6 @@ export default defineConfig({
           vault: './vault',
           output: 'apuntes',
           skipGeneration: Boolean(process.env.GITHUB_ACTIONS),
-          vault: './vault',
-          output: 'apuntes',
           copyFrontmatter: 'starlight',
           ignore: ['**/*.pdf'],
           sidebar: {
@@ -165,5 +196,6 @@ export default defineConfig({
         },
       ],
     }),
+    prefixBaseLinksIntegration(),
   ],
 });
