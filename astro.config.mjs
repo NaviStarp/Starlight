@@ -4,7 +4,7 @@ import starlightObsidian from 'starlight-obsidian';
 
 export default defineConfig({
   site: 'https://navistarp.github.io',
-  base: '/starlight',
+  base: '/Starlight',
   integrations: [
     starlight({
       title: 'Apuntes II',
