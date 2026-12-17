@@ -1,0 +1,41 @@
+diff --git a/libs/html.ts b/libs/html.ts
+index efbbedf872120723f5c201769292b3f2636521e6..f55f5744a20ea4de70ce6cf1b51233f0a5295d8e 100644
+--- a/libs/html.ts
++++ b/libs/html.ts
+@@ -11,8 +11,34 @@ const processor = rehype()
+     strategy: 'img-svg',
+   })
+ 
++const maxConcurrency = 2
++let active = 0
++const queue: (() => void)[] = []
++
++async function acquireSlot() {
++  if (active < maxConcurrency) {
++    active += 1
++    return
++  }
++  await new Promise<void>((resolve) => queue.push(resolve))
++}
++
++function releaseSlot() {
++  const next = queue.shift()
++  if (next) {
++    next()
++  } else {
++    active -= 1
++  }
++}
++
+ export async function transformHtmlToString(html: string) {
+-  const file = await processor.process(html)
++  await acquireSlot()
++  try {
++    const file = await processor.process(html)
+ 
+-  return String(file)
++    return String(file)
++  } finally {
++    releaseSlot()
++  }
+ }

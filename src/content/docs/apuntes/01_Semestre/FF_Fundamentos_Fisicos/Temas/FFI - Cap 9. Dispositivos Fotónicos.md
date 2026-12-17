@@ -51,7 +51,7 @@ La luz presenta **dualidad onda–corpúsculo**:
     $$
 
   * **Emisión espontánea vs. estimulada:**
-    * **LED:** recombinación radiativa espontánea en unión PN en **directa** de semiconductores de *gap* directo (GaAs, GaP, GaN); luz incoherente.
+    * **LED:** recombinación radiativa espontánea en unión PN en **directa** de semiconductores de *gap* directo (GaAs, AlGaAs, GaN; o GaP dopado con trampas isoelectrónicas); luz incoherente.
     * **Diodo Láser (LD):** emisión **estimulada** en cavidad resonante con inversión de población; luz coherente, monocromática y direccional.
 
 ***

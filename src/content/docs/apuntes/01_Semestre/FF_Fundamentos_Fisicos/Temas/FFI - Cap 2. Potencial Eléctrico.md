@@ -188,7 +188,7 @@ Un dieléctrico de permitividad $\varepsilon = \kappa \varepsilon_0$ (donde $\ka
 
 Para saber si se asocian en **serie** o en **paralelo**:
 
-1. **Corte transversal al campo** (el dieléctrico llena parte de la altura $e$ y el otro $L-e$ entre las mismas placas metálicas, como en *2023 Jun-2*):
+1. **Corte perpendicular a las placas (paralelo al campo)** (el dieléctrico llena parte de la altura $e$ y el otro $L-e$ entre las mismas placas metálicas, como en *2023 Jun-2*):
    * Ambos comparten la **misma diferencia de potencial $V$** $\implies$ **Paralelo:** $C = C_1 + C_2$.
    * Si el lado total es $L$ y el espesor de $\varepsilon_1$ es $e$:
 

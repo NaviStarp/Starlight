@@ -78,7 +78,7 @@ El signo de $V_H$ determina el signo de los portadores mayoritarios (electrones 
 ## 3.5–3.6 Biot y Savart: Campo creado por corrientes
 
 * **Carga puntual en movimiento:** $\vec{B} = \dfrac{\mu_0}{4\pi} \dfrac{q\,(\vec{v} \times \hat{u}_r)}{r^2}$.
-* **Ley de Biot y Savart** ($\mu_0 = 4\pi \times 10^{-7}\ \text{N/A}^2 = \text{T}\cdot\text{m/A}$):
+* **Ley de Biot y Savart** ($\mu_0 = 4\pi \times 10^{-7}\ \text{N/A}^2 = 4\pi \times 10^{-7}\ \text{T}\cdot\text{m/A}$):
 
   $$
   d\vec{B} = \frac{\mu_0 I}{4\pi} \frac{d\vec{l} \times \hat{u}_r}{r^2} = \frac{\mu_0 I}{4\pi} \frac{d\vec{l} \times \vec{r}}{r^3}

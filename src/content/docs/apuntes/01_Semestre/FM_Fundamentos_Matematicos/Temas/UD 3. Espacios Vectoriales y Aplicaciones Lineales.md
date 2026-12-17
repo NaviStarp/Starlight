@@ -15,8 +15,11 @@ tags:
 
 # 📐 UD 3. Espacios Vectoriales y Aplicaciones Lineales
 
-:::note[Orientación de la Unidad (Capítulos 4, 5, 6 y 7)]
-Generaliza los conceptos de $\mathbb{R}^n$ a cualquier **espacio vectorial** (polinomios, matrices, funciones) mediante el **isomorfismo canónico**, estudia las **aplicaciones lineales** y sus **matrices asociadas** (incluyendo cambios de base, núcleo, imagen y teorema de la dimensión) y concluye con la **diagonalización de matrices** (autovalores, autovectores y potencias).
+:::note[¿De qué va esta unidad?]
+Aquí das dos pasos clave: primero descubres que los polinomios o las matrices se comportan **exactamente igual** que los vectores de $\mathbb{R}^n$ gracias a las coordenadas (**isomorfismo canónico**); segundo, estudias las **aplicaciones lineales** (funciones entre espacios que se representan con una matriz) y aprendes a **diagonalizar matrices**, una técnica estrella de examen para simplificar potencias y sistemas.
+
+* **Recursos:** 🎧 [Podcast EP03](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep03---espacios-vectoriales-y-aplicaciones-lineales) · 🖨️ [Chuleta Ficha 03 (Ejercicios resueltos)](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/03_aplicaciones_lineales_y_diagonalizacion)
+
 :::
 
 ***
@@ -25,62 +28,58 @@ Generaliza los conceptos de $\mathbb{R}^n$ a cualquier **espacio vectorial** (po
 
 ### 4.1 Espacios vectoriales generales $(V, +, \cdot)$
 
-Un conjunto $V$ con una suma interna $+$ y un producto por escalares de $\mathbb{R}$ es un **espacio vectorial** si $(V, +)$ es grupo abeliano y el producto por escalar cumple las 4 propiedades (distributividad respecto a escalares, distributividad respecto a vectores, asociatividad mixta y $1 \cdot \mathbf{v} = \mathbf{v}$).
+Un **espacio vectorial** no tiene por qué ser solo listas de números como $\mathbb{R}^n$. Cualquier conjunto $V$ donde puedas **sumar elementos** y **multiplicarlos por números reales** cumpliendo las reglas habituales (asociativa, conmutativa, neutro, opuesto y distributivas) es un espacio vectorial.
 
-**Ejemplos fundamentales de examen:**
+**Los 4 espacios que aparecen en exámenes:**
 
-* $\mathbb{R}^n$: dimensión $n$, base canónica $\{\mathbf{e}_1, \dots, \mathbf{e}_n\}$.
-* **Polinomios de grado $\le n$ ($\mathcal{P}_n$):**
+| Espacio                                 | Qué contiene                                                  |                Dimensión                | Base canónica                                                                                                                                                           |
+| :-------------------------------------- | :------------------------------------------------------------ | :-------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $\mathbb{R}^n$                          | Vectores de $n$ números                                       |                   $n$                   | $\{\mathbf{e}_1, \dots, \mathbf{e}_n\}$                                                                                                                                 |
+| **Polinomios $\mathcal{P}_n$**          | Polinomios de grado $\le n$: $a_0 + a_1 x + \dots + a_n x^n$  |                 $n + 1$                 | $\{1, x, x^2, \dots, x^n\}$                                                                                                                                             |
+| **Matrices $\mathcal{M}_{m \times n}$** | Matrices $m \times n$ (p. ej. $\mathcal{M}_2$ de $2\times 2$) | $m \cdot n$ *(en $\mathcal{M}_2$: $4$)* | $\left\{\begin{pmatrix}1&0\\0&0\end{pmatrix}, \begin{pmatrix}0&1\\0&0\end{pmatrix}, \begin{pmatrix}0&0\\1&0\end{pmatrix}, \begin{pmatrix}0&0\\0&1\end{pmatrix}\right\}$ |
+| **Todos los polinomios $\mathcal{P}$**  | Polinomios de cualquier grado                                 |               **Infinita**              | $\{1, x, x^2, x^3, \dots\}$                                                                                                                                             |
 
-  $$
-  \mathcal{P}_n = \{a_0 + a_1 x + \dots + a_n x^n : a_i \in \mathbb{R}\}
-  $$
-
-  Tiene **dimensión $n + 1$** y su base canónica es $\{1, x, x^2, \dots, x^n\}$.
-  *(En cambio, el espacio $\mathcal{P}$ de todos los polinomios de cualquier grado tiene **dimensión infinita**).*
-* **Matrices $\mathcal{M}_{m \times n}$:** tiene **dimensión $m \cdot n$**. Para $\mathcal{M}_2$ ($\dim = 4$), la base canónica es $\left\{\begin{pmatrix}1&0\\0&0\end{pmatrix}, \begin{pmatrix}0&1\\0&0\end{pmatrix}, \begin{pmatrix}0&0\\1&0\end{pmatrix}, \begin{pmatrix}0&0\\0&1\end{pmatrix}\right\}$.
-* **Funciones reales $\mathcal{F}(X, \mathbb{R})$** (dimensión infinita en general).
+*(Ojo al detalle: $\mathcal{P}_2$ tiene dimensión **$3$**, no $2$, porque también está el término independiente $1$).*
 
 ### 4.2 Aplicaciones lineales
 
-Una aplicación $F: V \to W$ entre dos espacios vectoriales es **lineal** si conserva las combinaciones lineales:
+Una **aplicación lineal** $F: V \to W$ es una función entre dos espacios vectoriales que **respeta las sumas y los múltiplos**:
 
 $$
-\forall \mathbf{u}, \mathbf{v} \in V,\ \forall \alpha, \beta \in \mathbb{R}:\quad F(\alpha \mathbf{u} + \beta \mathbf{v}) = \alpha F(\mathbf{u}) + \beta F(\mathbf{v})
+F(\alpha \mathbf{u} + \beta \mathbf{v}) = \alpha F(\mathbf{u}) + \beta F(\mathbf{v}) \qquad \forall \mathbf{u}, \mathbf{v} \in V,\ \forall \alpha, \beta \in \mathbb{R}
 $$
 
-*(Equivalentemente: $F(\mathbf{u}+\mathbf{v}) = F(\mathbf{u})+F(\mathbf{v})$ y $F(\lambda\mathbf{u}) = \lambda F(\mathbf{u})$. Siempre se cumple $F(\mathbf{0}_V) = \mathbf{0}_W$; si $F(\mathbf{0}_V) \neq \mathbf{0}_W$, no es lineal).*
+*(Consecuencia directa: toda aplicación lineal lleva el cero al cero, $F(\mathbf{0}_V) = \mathbf{0}_W$. Si ves que $F(\mathbf{0}) \neq \mathbf{0}$, ya sabes que **no es lineal**).*
 
-**Los dos subespacios fundamentales asociados a $F: V \to W$:**
+Toda aplicación lineal tiene **dos subespacios fundamentales** que describen por completo cómo funciona:
 
-1. **Núcleo ($\ker F \subset V$):** vectores del dominio cuya imagen es cero.
+1. **Núcleo ($\ker F \subset V$):** Todo lo del espacio de **salida** que la aplicación aplasta al cero:
 
    $$
    \ker F = \{\mathbf{v} \in V : F(\mathbf{v}) = \mathbf{0}_W\}
    $$
 
-   * Propiedad clave: $F$ es **inyectiva** $\iff \ker F = \{\mathbf{0}_V\}$.
-2. **Imagen ($\text{Im}\, F \subset W$):** conjunto de todos los valores alcanzados.
+   * *¿Para qué sirve?* Te dice si $F$ pierde información: **$F$ es inyectiva $\iff \ker F = \{\mathbf{0}_V\}$**.
+
+2. **Imagen ($\text{Im}\, F \subset W$):** Todo lo que puede salir como resultado en el espacio de **llegada**:
 
    $$
    \text{Im}\, F = \{F(\mathbf{v}) : \mathbf{v} \in V\}
    $$
 
-   * Propiedad clave: si $\{\mathbf{a}_1, \dots, \mathbf{a}_n\}$ genera $V$, entonces $\text{Im}\, F = G[\{F(\mathbf{a}_1), \dots, F(\mathbf{a}_n)\}]$.
-   * $F$ es **suprayectiva** $\iff \text{Im}\, F = W$.
+   * *Truco práctico:* Si $\{\mathbf{a}_1, \dots, \mathbf{a}_n\}$ es una base de $V$, entonces $\text{Im}\, F = G[\{F(\mathbf{a}_1), \dots, F(\mathbf{a}_n)\}]$.
+   * **$F$ es suprayectiva $\iff \text{Im}\, F = W$**.
 
 ### 4.4 Isomorfismos e Isomorfismo Canónico con $\mathbb{R}^n$
 
-* Un **isomorfismo** es una aplicación lineal **biyectiva** (inyectiva y suprayectiva). Dos espacios isomorfos tienen exactamente la misma estructura (y en dimensión finita, la misma dimensión).
-* **Isomorfismo canónico (Proposición 4.3):** Si $\dim V = n$ y fijamos una base $A = \{\mathbf{a}_1, \dots, \mathbf{a}_n\}$ de $V$, la aplicación que asigna a cada vector sus **coordenadas** respecto de $A$:
+Un **isomorfismo** es una aplicación lineal **biyectiva** (inyectiva y suprayectiva a la vez): significa que dos espacios son "gemelos" en estructura aunque sus elementos se escriban distinto.
 
-  $$
-  \Phi_A : V \longrightarrow \mathbb{R}^n, \qquad \mathbf{v} \longmapsto \mathbf{v}_A
-  $$
+:::note[El truco maestro: Isomorfismo Canónico (Proposición 4.3)]
+Si $V$ tiene dimensión $n$ y fijas una base $A$, la regla que cambia cada elemento $\mathbf{v} \in V$ por su lista de coordenadas $\mathbf{v}_A \in \mathbb{R}^n$ es un **isomorfismo**.
 
-  es un **isomorfismo vectorial**.
+**¿Por qué te salva la vida?** Porque gracias a esto, si te piden comprobar independencia lineal, sacar bases o hallar ecuaciones implícitas de un subespacio de **polinomios** ($\mathcal{P}_2$) o **matrices** ($\mathcal{M}_2$), lo traduces a sus coordenadas en $\mathbb{R}^3$ o $\mathbb{R}^4$ y lo resuelves exactamente igual que en la UD 2.
 
-  * **Consecuencia práctica brutal:** Cualquier problema de independencia lineal, coordenadas, bases o ecuaciones de subespacios en $\mathcal{P}_n$ o $\mathcal{M}_2$ se resuelve exactamente igual que en $\mathbb{R}^{n+1}$ o $\mathbb{R}^4$ trabajando con sus vectores de coordenadas (ej. PEC 2022-23 Ej. 2.ii, PEC 2024-25 Ej. 2.ii).
+:::
 
 ***
 
@@ -88,70 +87,62 @@ $$
 
 ### 5.1 Matriz asociada a una aplicación lineal (Definición 5.1)
 
-Sean $V$ ($\dim V = n$) con base $A = \{\mathbf{a}_1, \dots, \mathbf{a}_n\}$ y $W$ ($\dim W = m$) con base $B = \{\mathbf{b}_1, \dots, \mathbf{b}_m\}$.
-La **matriz asociada a $F$ respecto a las bases $A$ y $B$**, denotada $M(F; A, B) \in \mathcal{M}_{m \times n}$, se construye poniendo por **columnas** las **coordenadas en base $B$** de las imágenes de la base $A$:
+Cuando $V$ tiene base $A = \{\mathbf{a}_1, \dots, \mathbf{a}_n\}$ y $W$ tiene base $B = \{\mathbf{b}_1, \dots, \mathbf{b}_m\}$, la aplicación $F$ queda totalmente guardada en una única matriz $M(F; A, B) \in \mathcal{M}_{m \times n}$.
+
+**¿Cómo se construye?**
+Calculas la imagen de cada vector de la base de salida $A$, la pasas a coordenadas de la base de llegada $B$, y pones esas coordenadas **en columnas**:
 
 $$
 M(F; A, B) = \Big( F(\mathbf{a}_1)_B \;\Big|\; F(\mathbf{a}_2)_B \;\Big|\; \dots \;\Big|\; F(\mathbf{a}_n)_B \Big)
 $$
 
-**Ecuación fundamental de evaluación:** Para todo vector $\mathbf{v} \in V$:
+**¿Para qué sirve?** Para calcular cualquier imagen multiplicando la matriz por las coordenadas del vector:
 
 $$
 F(\mathbf{v})_B = M(F; A, B)\, \mathbf{v}_A
 $$
 
-#### Ejemplo real (PEC 2023-24 — Ej. 2)
+:::note[Ejemplo real (PEC 2023-24 — Ej. 2)]
+Sea $F: \mathcal{P}_2 \to \mathbb{R}^2$ definida por $F(p) = (p'(1),\, p(0))$, con bases $A = \{p_0 = x^2,\ p_1 = -2x^2 - 2x + 1,\ p_2 = -1\}$ y $B = \{(0,1),\ (-1,0)\}$.
 
-Sea $F: \mathcal{P}_2 \to \mathbb{R}^2$ definida por $F(p) = (p'(1),\, p(0))$, con bases $A = \{p_0(x) = x^2,\ p_1(x) = -2x^2 - 2x + 1,\ p_2(x) = -1\}$ y $B = \{(0,1),\, (-1,0)\}$.
-
-1. Calculamos las imágenes de $A$:
+1. **Calculamos las imágenes de $A$ y las escribimos en base $B$:**
    * $F(x^2) = (2, 0) = 0(0,1) - 2(-1,0) \implies F(p_0)_B = (0, -2)^T$
-   * $F(-2x^2 - 2x + 1) = (-6, 1) = 1(0,1) + 6(-1,0) \implies F(p_1)_B = (1, 6)^T$
+   * $F(-2x^2-2x+1) = (-6, 1) = 1(0,1) + 6(-1,0) \implies F(p_1)_B = (1, 6)^T$
    * $F(-1) = (0, -1) = -1(0,1) + 0(-1,0) \implies F(p_2)_B = (-1, 0)^T$
 
-2. Colocamos por columnas:
+2. **Colocamos por columnas:**
 
    $$
    M(F; A, B) = \begin{pmatrix} 0 & 1 & -1 \\ -2 & 6 & 0 \end{pmatrix}
    $$
 
-3. Para $q(x) = -x^2 + 7$, sus coordenadas en $A$ son $q_A = (-1, 0, -7)^T$, y multiplicando:
+3. **Comprobación con $q(x) = -x^2 + 7$:** Sus coordenadas en $A$ son $q_A = (-1, 0, -7)^T$ (ya que $-1\cdot x^2 + 0\cdot p_1 - 7\cdot(-1) = -x^2 + 7$). Multiplicamos:
 
    $$
    F(q)_B = \begin{pmatrix} 0 & 1 & -1 \\ -2 & 6 & 0 \end{pmatrix} \begin{pmatrix} -1 \\ 0 \\ -7 \end{pmatrix} = \begin{pmatrix} 7 \\ 2 \end{pmatrix}
    $$
 
-   Comprobación directa: $F(q) = (-2, 7) = 7(0,1) + 2(-1,0)$, luego $F(q)_B = (7,2)^T$. ¡Coincide!
+   Si lo haces directo: $F(q) = (-2, 7) = 7(0,1) + 2(-1,0) \implies (7, 2)^T$. ¡Clavado!
+
+:::
 
 ### 5.2 Cambio de bases en aplicaciones lineales (Fórmula 5.2 / Prop. 5.1)
 
-Si ya conocemos $M(F; A, B)$ y queremos $M(F; A', B')$ respecto a otras bases $A'$ de $V$ y $B'$ de $W$:
+Si ya conoces la matriz $M(F; A, B)$ y quieres cambiar a unas nuevas bases $A'$ en la salida y $B'$ en la llegada:
 
 $$
 M(F; A', B') = M_{B \to B'} \; M(F; A, B) \; M_{A' \to A}
 $$
 
-:::note[Regla mnemotécnica infalible (leer de derecha a izquierda)]
-Para ir de coordenadas en $A'$ al resultado en $B'$:
+:::note[Cómo no olvidar jamás el orden (leer de derecha a izquierda)]
+Sigue el viaje de un vector que entra en coordenadas de $A'$:
 
 $$
-\mathbf{v}_{A'} \xrightarrow{M_{A' \to A}} \mathbf{v}_A \xrightarrow{M(F;A,B)} F(\mathbf{v})_B \xrightarrow{M_{B \to B'}} F(\mathbf{v})_{B'}
+\mathbf{v}_{A'} \xrightarrow{M_{A' \to A}} \mathbf{v}_A \xrightarrow{M(F; A, B)} F(\mathbf{v})_B \xrightarrow{M_{B \to B'}} F(\mathbf{v})_{B'}
 $$
 
-* **Caso frecuente 1:** En $V = \mathbb{R}^n, W = \mathbb{R}^m$, si conocemos $M = M(F; E_n, E_m)$ en canónicas, entonces:
-
-  $$
-  M(F; A, B) = M_{E_m \to B}\, M\, M_{A \to E_n} = B^{-1} M A
-  $$
-
-* **Caso frecuente 2 (Endomorfismo $V = W$ con misma base $A$ y $A'$):**
-
-  $$
-  M(F; A', A') = M_{A' \to A}^{-1}\, M(F; A, A)\, M_{A' \to A}
-  $$
-
-  Las matrices de un mismo endomorfismo en distintas bases se llaman **matrices semejantes**.
+* **En $\mathbb{R}^n \to \mathbb{R}^m$ desde las canónicas ($E_n, E_m$):** $M(F; A, B) = B^{-1} \, M(F; E_n, E_m) \, A$.
+* **Endomorfismo ($V = W$, misma base a izquierda y derecha):** $M(F; A', A') = M_{A' \to A}^{-1}\, M(F; A, A)\, M_{A' \to A}$ (se llaman **matrices semejantes**).
 
 :::
 
@@ -159,126 +150,121 @@ $$
 
 ## Capítulo 6: Aplicaciones Lineales entre Espacios de Coordenadas
 
-Toda aplicación lineal $F: \mathbb{R}^n \to \mathbb{R}^m$ respecto de las bases canónicas tiene la forma:
+Cualquier aplicación lineal $F: \mathbb{R}^n \to \mathbb{R}^m$ en bases canónicas es multiplicar por una matriz: $F(\mathbf{x}) = M\mathbf{x}$. Y en cualquier par de bases $A, B$, todo se reduce a estudiar la matriz $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
-$$
-F(\mathbf{x}) = M \mathbf{x}, \qquad M \in \mathcal{M}_{m \times n}
-$$
+1. **Cómo sacar $\ker F$ (en coordenadas de $A$):**
+   Resuelve el sistema homogéneo $M \mathbf{x}_A = \mathbf{0}$.
+   * Las filas independientes de $M$ (o $\text{red}(M)$) igualadas a $0$ son directamente las **ecuaciones implícitas** de $\ker F$.
+   * Parametrizando obtienes una **base** de $\ker F$.
 
-### Cálculo práctico de $\ker F$ e $\text{Im}\, F$ (en bases $A, B$)
+2. **Cómo sacar $\text{Im}\, F$ (en coordenadas de $B$):**
+   $\text{Im}\, F$ es el subespacio generado por las **columnas de $M$**.
+   * $\dim(\text{Im}\, F) = \text{rango}(M)$.
+   * **Base de $\text{Im}\, F$:** toma las columnas **originales de $M$** que corresponden a las columnas con pivote en $\text{red}(M)$ *(no cojas las de $\text{red}(M)$, porque las operaciones por filas cambian el espacio columna)*.
 
-Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
-
-1. **Para $\ker F$ (expresado en coordenadas de $A$):**
-
-   $$
-   \ker F = \{\mathbf{x}_A \in \mathbb{R}^n : M \mathbf{x}_A = \mathbf{0}\}
-   $$
-
-   * **Ecuaciones implícitas directas:** las filas independientes de $M$ (o de $\text{red}(M)$) igualadas a $0$.
-   * **Base y paramétricas:** resolver el sistema homogéneo $M\mathbf{x}_A = \mathbf{0}$.
-2. **Para $\text{Im}\, F$ (expresado en coordenadas de $B$):**
+3. **Comprobación obligatoria — Teorema de la Dimensión (Teorema 6.2):**
 
    $$
-   \text{Im}\, F = G[\text{columnas de } M]
+   \dim(\ker F) + \dim(\text{Im}\, F) = \dim V = n \quad (\text{n.º de columnas de } M)
    $$
-
-   * **Dimensión:** $\dim(\text{Im}\, F) = \text{rango}(M)$.
-   * **Base de $\text{Im}\, F$:** las columnas de $M$ correspondientes a las columnas con pivote en $\text{red}(M)$ (¡ojo: tomar las columnas **originales** de $M$, no las de $\text{red}(M)$, si usas Gauss por filas!).
-   * **Ecuaciones implícitas de $\text{Im}\, F$:** usar el método de paramétricas a implícitas (UD 2 Sec. 3.5.3) sobre esa base.
-
-### Teorema de la Dimensión (Teorema 6.2)
-
-$$
-\dim(\ker F) + \dim(\text{Im}\, F) = \dim V = n
-$$
-
-*(Sirve siempre para comprobar tus cuentas en el examen: si $M$ tiene $n$ columnas y rango $r$, $\dim(\text{Im}\,F) = r$ y $\dim(\ker F) = n - r$).*
 
 ***
 
 ## Capítulo 7: Diagonalización de Matrices
 
-Sea $C \in \mathcal{M}_n$ una matriz cuadrada. **Diagonalizar** $C$ consiste en encontrar una base de $\mathbb{R}^n$ formada por autovectores en la cual la matriz asociada sea diagonal: $D = B^{-1} C B$.
+Multiplicar una matriz $C$ normal por un vector mezcla todas las coordenadas. **Diagonalizar** consiste en buscar una base especial donde la matriz se vuelva **diagonal** ($D$), es decir, donde cada eje solo se estire o encoja sin mezclarse con los demás.
 
-### 7.1 Autovalores y Autovectores
+### 7.1 y 7.2 Autovalores, Autovectores y Subespacios Propios
 
-1. **Polinomio característico y ecuación característica:**
+* Un **autovector** de $C \in \mathcal{M}_n$ es un vector no nulo $\mathbf{v} \neq \mathbf{0}$ cuya dirección **no gira** al aplicarle $C$: solo cambia de tamaño (y quizá de sentido) por un factor $\lambda \in \mathbb{R}$, llamado **autovalor**:
 
-   $$
-   p(\lambda) = |C - \lambda I_n|, \qquad p(\lambda) = 0
-   $$
+  $$
+  C \mathbf{v} = \lambda \mathbf{v} \iff (C - \lambda I_n)\mathbf{v} = \mathbf{0}
+  $$
 
-   Sus raíces reales $\lambda_1, \dots, \lambda_k$ son los **autovalores** de $C$. El exponente $m_i$ con que aparece $(\lambda - \lambda_i)^{m_i}$ en la factorización de $p(\lambda)$ es la **multiplicidad algebraica** de $\lambda_i$.
-2. **Autovectores:** Un vector no nulo $\mathbf{v} \neq \mathbf{0}$ es autovector asociado a $\lambda_i$ si $C\mathbf{v} = \lambda_i \mathbf{v}$.
+* **¿Cómo encontrar los $\lambda$?** Resolviendo la **ecuación característica**:
 
-### 7.2 Subespacios Propios y Multiplicidad Geométrica
+  $$
+  p(\lambda) = |C - \lambda I_n| = 0
+  $$
 
-Para cada autovalor $\lambda_i$, su **subespacio propio** asociado es:
+  Al factorizar $p(\lambda)$, el exponente $m_i$ con que aparece $(\lambda - \lambda_i)^{m_i}$ es la **multiplicidad algebraica** de $\lambda_i$.
 
-$$
-\mathbb{E}_i = \ker(C - \lambda_i I_n) = \{\mathbf{x} \in \mathbb{R}^n : (C - \lambda_i I_n)\mathbf{x} = \mathbf{0}\}
-$$
+* **¿Cómo encontrar los autovectores de $\lambda_i$?** Forman el **subespacio propio** $\mathbb{E}_i$:
 
-La dimensión de este subespacio es la **multiplicidad geométrica** de $\lambda_i$:
+  $$
+  \mathbb{E}_i = \ker(C - \lambda_i I_n) = \{\mathbf{x} \in \mathbb{R}^n : (C - \lambda_i I_n)\mathbf{x} = \mathbf{0}\}
+  $$
 
-$$
-d_i = \dim \mathbb{E}_i = n - \text{rango}(C - \lambda_i I_n)
-$$
+  La dimensión de este subespacio es la **multiplicidad geométrica** $d_i = \dim \mathbb{E}_i = n - \text{rango}(C - \lambda_i I_n)$, y siempre cumple $1 \le \dim \mathbb{E}_i \le m_i$.
 
-Siempre se cumple: $1 \le \dim \mathbb{E}_i \le m_i$.
+### 7.3 Cuándo es diagonalizable y cómo hacerlo paso a paso (Teorema 7.1 / 7.2)
 
-### 7.3 Método completo de diagonalización (Teorema 7.1 / 7.2 y Prop. 7.3)
+:::note[Criterio completo de diagonalización en $\mathbb{R}$]
+$C \in \mathcal{M}_n$ es **diagonalizable** en $\mathbb{R}$ $\iff$ se cumplen **estas dos condiciones**:
 
-:::note[Condición necesaria y suficiente de diagonalización en $\mathbb{R}$]
-Una matriz $C \in \mathcal{M}_n$ es **diagonalizable** sobre $\mathbb{R}$ $\iff$ se cumplen **ambas** condiciones:
+1. **Todas** las raíces de $p(\lambda) = 0$ son **reales** ($\sum m_i = n$; si hay raíces complejas, **no** es diagonalizable).
+2. En cada autovalor $\lambda_i$, las dos multiplicidades coinciden: **$\dim \mathbb{E}_i = m_i$**.
 
-1. **Todas las raíces** de $p(\lambda) = |C - \lambda I|$ son **reales** (es decir, $\sum_{i=1}^k m_i = n$).
-2. Para todo autovalor $\lambda_i$, su multiplicidad geométrica coincide con su multiplicidad algebraica:
-
-   $$
-   \dim \mathbb{E}_i = m_i \quad \forall i
-   $$
-
-*(Atajo de examen — Proposición 7.3: Si $C$ tiene **$n$ autovalores reales distintos**, entonces automáticamente $m_i = 1 \implies \dim \mathbb{E}_i = 1$, luego **es diagonalizable** sin necesidad de comprobar multiplicidades).*
+**Atajo estrella (Proposición 7.3):** Si obtienes **$n$ autovalores reales distintos**, no hace falta comprobar multiplicidades: es **automáticamente diagonalizable** porque $1 \le \dim \mathbb{E}_i \le m_i = 1 \implies \dim \mathbb{E}_i = 1$.
 
 :::
 
-**Pasos para construir $D$ y $B$ (matriz de paso):**
+**Receta en 4 pasos:**
 
-1. Halla el polinomio característico $p(\lambda) = |C - \lambda I|$ y factorízalo para obtener $\lambda_i$ y $m_i$. *(Truco: si todas las raíces son reales, la suma de autovalores con su multiplicidad algebraica = traza de $C$; el producto de autovalores = $\det(C)$).*
-2. Para cada $\lambda_i$, resuelve $(C - \lambda_i I)\mathbf{x} = \mathbf{0}$ para hallar una base de $\mathbb{E}_i$ y comprobar que $\dim \mathbb{E}_i = m_i$.
-3. Si falla en algún autovalor (o hay raíces complejas no reales), **no es diagonalizable** y terminas ahí.
-4. Si es diagonalizable:
-   * La **base de autovectores** $\mathcal{A}$ se forma reuniendo las bases de todos los $\mathbb{E}_i$.
-   * La matriz **regular $B$** (o $A$) tiene por **columnas** los vectores de la base $\mathcal{A}$ en un orden fijo.
-   * La matriz **diagonal $D$** tiene en su diagonal los autovalores $\lambda_i$ **en el mismo orden** que sus autovectores en $B$.
-   * Se cumple:
+1. Calcula $p(\lambda) = |C - \lambda I|$ y halla sus raíces $\lambda_i$ y sus multiplicidades $m_i$. *(Truco de comprobación: si todas las raíces son reales, su suma con multiplicidades $=$ traza de $C$, y su producto $= \det C$).*
+2. Para cada $\lambda_i$, resuelve $(C - \lambda_i I)\mathbf{x} = \mathbf{0}$ para sacar una base de $\mathbb{E}_i$ y comprobar que $\dim \mathbb{E}_i = m_i$.
+3. Si falla alguno, para: **no es diagonalizable**.
+4. Si todos cumplen:
+   * Coloca todas las bases de $\mathbb{E}_i$ en **columnas** formando la matriz regular $B$ (esos vectores forman la base $\mathcal{A}$ de autovectores).
+   * Coloca en la diagonal de $D$ los autovalores $\lambda_i$ **en el mismo orden exacto** que sus vectores en $B$.
+   * Entonces se cumple:
 
      $$
-     D = B^{-1} C B \iff C = B D B^{-1}
+     D = B^{-1} C B \quad \Longleftrightarrow \quad C = B D B^{-1}
      $$
 
-### Aplicación clásica de examen: Potencias de una matriz $C^k$ (Septiembre 2026 — Ej. 2)
+### Aplicación estrella de examen: Calcular potencias $C^k$ (Septiembre 2026 — Ej. 2)
 
-Como $C = B D B^{-1}$, al multiplicar $C$ consigo misma $k$ veces las matrices $B^{-1} B = I$ se cancelan en cadena:
+Si necesitas $C^7$ o $C^{100}$, multiplicar $C$ tantas veces sería eterno. Usando $C = B D B^{-1}$, las parejas $B^{-1}B$ del medio se cancelan y queda:
 
 $$
 C^k = B D^k B^{-1}
 $$
 
-donde $D^k$ simplemente eleva a $k$ cada elemento de la diagonal: $\text{diag}(\lambda_1^k, \dots, \lambda_n^k)$.
+donde $D^k$ es facilísima: solo elevas a $k$ cada número de la diagonal.
 
-**Ejemplo real (Septiembre 2026 Modelo A — Ej. 2):**
-Sea $C = \begin{pmatrix} -1 & -2 \\ 3 & 4 \end{pmatrix}$. Calcule $C^7$.
+:::note[Ejemplo real (Septiembre 2026, Modelo A — Ej. 2)]
+Sea $C = \begin{pmatrix} -1 & -2 \\ 3 & 4 \end{pmatrix}$. Estudie si es diagonalizable y calcule $C^7$.
 
-1. $p(\lambda) = \begin{vmatrix} -1-\lambda & -2 \\ 3 & 4-\lambda \end{vmatrix} = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1) = 0 \implies \lambda_1 = 2,\ \lambda_2 = 1$ (distintos $\implies$ diagonalizable).
-2. Subespacios propios:
-   * $\lambda_1 = 2$: $(C - 2I)\mathbf{x} = \mathbf{0} \implies -3x - 2y = 0 \implies \mathbb{E}_1 = G[\{(-2, 3)\}]$.
-   * $\lambda_2 = 1$: $(C - I)\mathbf{x} = \mathbf{0} \implies -2x - 2y = 0 \implies \mathbb{E}_2 = G[\{(-1, 1)\}]$.
-3. Matrices: $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} -2 & -1 \\ 3 & 1 \end{pmatrix}$, $B^{-1} = \begin{pmatrix} 1 & 1 \\ -3 & -2 \end{pmatrix}$.
-4. Potencia $C^7$:
+1. **Autovalores:** $p(\lambda) = \begin{vmatrix} -1-\lambda & -2 \\ 3 & 4-\lambda \end{vmatrix} = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1) = 0 \implies \lambda_1 = 2,\ \lambda_2 = 1$.
+   *(Dos raíces reales distintas $\implies$ diagonalizable por Prop. 7.3).*
+
+2. **Autovectores:**
+   * Para $\lambda_1 = 2$: $(C - 2I)\mathbf{x} = \mathbf{0} \implies -3x - 2y = 0 \implies \mathbf{v}_1 = (-2, 3)^T$.
+   * Para $\lambda_2 = 1$: $(C - I)\mathbf{x} = \mathbf{0} \implies -2x - 2y = 0 \implies \mathbf{v}_2 = (-1, 1)^T$.
+
+3. **Matrices $D$ y $B$:**
 
    $$
-   C^7 = B D^7 B^{-1} = \begin{pmatrix} -2 & -1 \\ 3 & 1 \end{pmatrix} \begin{pmatrix} 2^7 & 0 \\ 0 & 1^7 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ -3 & -2 \end{pmatrix} = \begin{pmatrix} -253 & -254 \\ 381 & 382 \end{pmatrix}
+   D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}, \qquad B = \begin{pmatrix} -2 & -1 \\ 3 & 1 \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 1 & 1 \\ -3 & -2 \end{pmatrix}
    $$
+
+4. **Potencia $C^7$:**
+
+   $$
+   C^7 = B D^7 B^{-1} = \begin{pmatrix} -2 & -1 \\ 3 & 1 \end{pmatrix}\begin{pmatrix} 2^7 & 0 \\ 0 & 1^7 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ -3 & -2 \end{pmatrix} = \begin{pmatrix} -253 & -254 \\ 381 & 382 \end{pmatrix}
+   $$
+
+:::
+
+***
+
+## 📌 Resumen rápido de la UD 3
+
+* **Isomorfismo canónico:** trabajar con polinomios $\mathcal{P}_n$ o matrices $\mathcal{M}_2$ equivale a trabajar con sus coordenadas en $\mathbb{R}^{n+1}$ o $\mathbb{R}^4$.
+* **$M(F; A, B)$:** columnas $= F(\mathbf{a}_j)_B$, y cumple $F(\mathbf{v})_B = M(F; A, B)\mathbf{v}_A$.
+* **Cambio de base en $F$:** $M(F; A', B') = M_{B\to B'}\,M(F; A, B)\,M_{A'\to A}$.
+* **Teorema de la dimensión:** $\dim(\ker F) + \dim(\text{Im}\, F) = \dim V$.
+* **Diagonalización:** raíces reales y $\dim \mathbb{E}_i = m_i$; entonces $C = B D B^{-1}$ y $C^k = B D^k B^{-1}$.
+* 👉 **Para practicar con ejercicios reales resueltos:** [Chuleta Ficha 03](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/03_aplicaciones_lineales_y_diagonalizacion).

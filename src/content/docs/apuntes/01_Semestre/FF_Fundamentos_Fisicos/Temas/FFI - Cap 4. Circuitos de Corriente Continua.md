@@ -125,7 +125,7 @@ $$
 :::note[Dónde ahorras minutos en examen con Millman y Thévenin]
 
 
-1. **En el clásico circuito con 2 baterías y 3 resistencias de Cap. 5** (*2026 Jun*, *2026 Jun-2*, *2025 Jun*, *2024 Sep*, *2024 Jun-2*):
+1. **En el clásico circuito con 2 baterías y 3 resistencias de Cap. 5** (*2026 Jun-2*, *2025 Jun*, *2024 Sep*, *2024 Jun-2*):
    Cuando quitas la bobina $L$ o el condensador $C$ para hallar el equilibrio $t\to\infty$, la red restante son **dos ramas con fuentes en paralelo** $\implies$ ¡$V_{Th}$ sale en una sola línea con Millman!
 
    $$

@@ -15,284 +15,323 @@ tags:
 
 # 📐 UD 1. Operaciones Algebraicas, Matrices y Determinantes
 
-:::note[Orientación de la Unidad (Capítulo 1)]
-Formalización de las **operaciones internas** y **estructuras algebraicas**, el uso de **matrices elementales** en la eliminación de **Gauss-Jordan**, el cálculo de **determinantes** y **rangos**, y los dos métodos de cálculo de la **matriz inversa**.
+:::note[¿De qué va esta unidad?]
+Aquí asientas la base de todo el Álgebra del curso. Aprenderás a trabajar con **matrices** y ver qué reglas cambian respecto a los números normales, a analizar **operaciones inventadas** sobre conjuntos, a dominar **Gauss-Jordan** con **matrices elementales** y a calcular **determinantes** e **inversas**.
+
+* **Recursos:** 🎧 [Podcast EP01](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep01---operaciones-algebraicas-matrices-y-determinantes) · 🖨️ [Chuleta Ficha 01 (Ejercicios resueltos)](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/01_algebra_matrices_operaciones_y_sistemas)
+
 :::
 
 ***
 
 ## 1.1 Matrices: Operaciones y Tipos
 
-Una matriz $A \in \mathcal{M}_{m \times n}(\mathbb{R})$ es una tabla rectangular de $m$ filas y $n$ columnas de números reales: $A = (a_{ij})$ con $1 \le i \le m$, $1 \le j \le n$. Si $m = n$, se dice **matriz cuadrada** de orden $n$ ($A \in \mathcal{M}_n$).
+Una **matriz** $A \in \mathcal{M}_{m \times n}(\mathbb{R})$ es simplemente una tabla de números organizada en **$m$ filas** y **$n$ columnas**. Cada casilla se nombra $a_{ij}$ (primero la fila $i$, luego la columna $j$).
 
-### Tipos principales de matrices cuadradas
+Cuando tiene las mismas filas que columnas ($m = n$), decimos que es una **matriz cuadrada** de orden $n$ ($A \in \mathcal{M}_n$).
 
-* **Matriz diagonal:** $a_{ij} = 0$ para todo $i \neq j$.
-* **Matriz identidad (o unidad) $I_n$:** matriz diagonal con $1$ en toda la diagonal principal ($a_{ii} = 1$, $a_{ij} = 0$ si $i \neq j$). Es el elemento neutro del producto: $A I_n = I_m A = A$.
-* **Matriz triangular superior / inferior:** ceros por debajo (respectivamente, por encima) de la diagonal principal.
-* **Matriz transpuesta $A^T$:** intercambia filas por columnas, $(A^T)_{ij} = a_{ji}$.
-  * **Propiedades clave:**
-    1. $(A^T)^T = A$
-    2. $(A + B)^T = A^T + B^T$
-    3. $(\lambda A)^T = \lambda A^T$
-    4. $(AB)^T = B^T A^T$ *(¡cambia el orden!)*
-* **Matriz simétrica:** $A^T = A$. **Matriz antisimétrica:** $A^T = -A$ (su diagonal es necesariamente nula).
-* **Matriz regular (o invertible):** existe $A^{-1} \in \mathcal{M}_n$ tal que $A A^{-1} = A^{-1} A = I_n$. Si existe, es única, y cumple $(AB)^{-1} = B^{-1} A^{-1}$ *(¡también invierte el orden!)*.
+### Los tipos de matrices que más verás
 
-### Particularidades de las operaciones con matrices
+| Tipo                     | Qué significa en palabras llanas                                         |                                   Ejemplo rápido ($2\times 2$)                                  |
+| :----------------------- | :----------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------: |
+| **Diagonal**             | Todo son ceros salvo (quizá) la diagonal principal                       |                         $\begin{pmatrix} 3 & 0 \\ 0 & -5 \end{pmatrix}$                         |
+| **Identidad ($I_n$)**    | Diagonal llena de unos. Es el "$1$" de las matrices: $A I_n = I_m A = A$ |                          $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$                         |
+| **Triangular superior**  | Todo ceros por **debajo** de la diagonal                                 |                          $\begin{pmatrix} 2 & 7 \\ 0 & 4 \end{pmatrix}$                         |
+| **Triangular inferior**  | Todo ceros por **encima** de la diagonal                                 |                          $\begin{pmatrix} 2 & 0 \\ 5 & 4 \end{pmatrix}$                         |
+| **Traspuesta ($A^T$)**   | Volcar la matriz: la fila $i$ pasa a ser la columna $i$                  | $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}^T = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}$ |
+| **Simétrica**            | No cambia al trasponerla ($A^T = A$)                                     |                          $\begin{pmatrix} 1 & 5 \\ 5 & 2 \end{pmatrix}$                         |
+| **Antisimétrica**        | Al trasponerla cambia de signo ($A^T = -A$). Diagonal siempre $0$        |                         $\begin{pmatrix} 0 & -3 \\ 3 & 0 \end{pmatrix}$                         |
+| **Regular (invertible)** | Tiene inversa $A^{-1}$ tal que $A A^{-1} = A^{-1} A = I_n$               |                                         $\det(A) \neq 0$                                        |
 
-* **Suma** $A + B$: definida solo si tienen la misma dimensión $m \times n$ (se suma componente a componente).
-* **Producto por escalar** $\lambda A$: multiplica cada elemento por $\lambda$.
-* **Producto matricial** $AB$: si $A \in \mathcal{M}_{m \times p}$ y $B \in \mathcal{M}_{p \times n}$, entonces $AB \in \mathcal{M}_{m \times n}$ con $(AB)_{ij} = \sum_{k=1}^p a_{ik} b_{kj}$.
-* **Diferencias críticas frente a $\mathbb{R}$:**
-  1. **No es conmutativo** en general: $AB \neq BA$.
-  2. Existen **divisores de cero**: puede ocurrir $AB = 0$ con $A \neq 0$ y $B \neq 0$.
-  3. **No hay cancelación directa**: $AB = AC$ con $A \neq 0$ no implica $B = C$ (salvo que $A$ sea invertible).
+### Operaciones básicas y 3 trampas frente a los números reales
+
+La **suma** $A + B$ y el **producto por un número** $\lambda A$ se hacen casilla a casilla (para sumar, $A$ y $B$ deben tener el mismo tamaño).
+
+El **producto de matrices** $A \cdot B$ exige que las columnas de $A$ coincidan con las filas de $B$: si $A$ es $m \times p$ y $B$ es $p \times n$, el resultado $AB$ es $m \times n$, y la casilla $(i,j)$ es el producto escalar de la **fila $i$ de $A$** por la **columna $j$ de $B$**.
+
+:::note[Tres cosas que funcionaban en $\mathbb{R}$ y aquí FALLAN
+
+1. **El orden importa ($AB \neq BA$):** Multiplicar matrices **no es conmutativo**.
+2. **Dos matrices no nulas pueden dar $0$:** Por ejemplo, $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$.
+3. **No puedes tachar alegremente:** Si ves $AB = AC$ (con $A \neq 0$), **no** puedes concluir $B = C$, salvo que sepas que $A$ tiene inversa.
+
+:::
+
+### Regla de los calcetines y los zapatos (para trasponer e invertir productos)
+
+Si te pones primero los calcetines y luego los zapatos, para deshacerlo te quitas primero los zapatos y luego los calcetines. Con las matrices pasa exactamente igual cuando traspones o inviertes un producto: **se da la vuelta al orden**.
+
+* **Propiedades de la traspuesta:**
+  * $(A^T)^T = A$
+  * $(A + B)^T = A^T + B^T$
+  * $(\lambda A)^T = \lambda A^T$
+  * $(AB)^T = B^T A^T$
+
+* **Propiedad de la inversa:**
+  * $(AB)^{-1} = B^{-1} A^{-1}$ *(si $A$ y $B$ son invertibles)*
 
 ***
 
 ## 1.2 Operaciones Internas y Propiedades
 
-Dado un conjunto cualquiera $A$, una **operación interna** (ley de composición interna) $*$ toma dos elementos de $A$ y devuelve otro elemento **que pertenece a $A$**:
+En muchos exámenes te dan un conjunto $A$ y una operación "inventada" (como $\oplus$, $\star$ o $\diamond$) para comprobar si cumple ciertas reglas.
+
+Una **operación interna** $*$ en un conjunto $A$ es simplemente una regla que coge dos elementos de $A$ y devuelve otro elemento que **sigue perteneciendo a $A$**:
 
 $$
 *: A \times A \longrightarrow A, \qquad (x, y) \longmapsto x * y
 $$
 
-:::note[Paso 0 obligatorio en examen]
-Antes de estudiar propiedades, comprueba siempre que la operación es **cerrada** en $A$ (que al operar dos elementos de $A$, el resultado sigue estando dentro de $A$).
+:::note[Paso 0 obligatorio antes de empezar]
+Comprueba siempre la **cerradura**: si operas dos elementos de $A$, ¿el resultado sigue cumpliendo la condición para estar dentro de $A$? Si se sale del conjunto, ni siquiera es operación interna.
 :::
 
-### Las 4 propiedades a verificar
+### Las 4 propiedades paso a paso
 
-1. **Conmutativa:** $\forall x, y \in A,\quad x * y = y * x$.
-2. **Asociativa:** $\forall x, y, z \in A,\quad (x * y) * z = x * (y * z)$.
-3. **Existencia de elemento neutro ($e \in A$):** existe un único $e \in A$ tal que
+1. **Conmutativa** *(¿da igual el orden?)*:
+   Para cualesquiera $x, y \in A$, se cumple $x * y = y * x$.
+
+2. **Asociativa** *(¿da igual cómo agrupes los paréntesis?)*:
+   Para cualesquiera $x, y, z \in A$, se cumple $(x * y) * z = x * (y * z)$.
+
+3. **Elemento neutro $e \in A$** *(¿hay un elemento que "no hace nada"?)*:
+   Existe un elemento $e$ que deja igual a cualquier otro:
 
    $$
-   \forall x \in A,\quad x * e = e * x = x
+   x * e = x \quad \text{y} \quad e * x = x \qquad \text{para todo } x \in A
    $$
 
-   * *Cuidado:* Si no es conmutativa, hay que comprobar **por la izquierda y por la derecha**. Además, tras despejar el candidato $e$, **hay que comprobar que $e \in A$**.
-4. **Existencia de elemento simétrico ($x' \in A$):** suponiendo que existe neutro $e$, un elemento $x \in A$ tiene simétrico $x' \in A$ si
+   * *Ojo 1:* Si no has probado que es conmutativa, debes comprobarlo **por los dos lados**.
+   * *Ojo 2:* Cuando despejes el candidato $e$, comprueba siempre que **$e$ pertenece al conjunto $A$**.
+
+4. **Elemento simétrico $x' \in A$** *(¿cada elemento tiene su "opuesto" o "inverso"?)*:
+   Solo tiene sentido si existe neutro $e$. Para cada $x \in A$, buscamos $x'$ tal que:
 
    $$
    x * x' = x' * x = e
    $$
 
-   * De nuevo, el candidato $x'$ debe pertenecer a $A$.
+   * De nuevo, comprueba que el candidato $x'$ **pertenece a $A$** para todos los elementos (o señala qué elementos no tienen simétrico).
 
-:::note[Cómo refutar una propiedad]
-Si una propiedad falla, basta dar un **contraejemplo numérico concreto** (como piden explícitamente en PECs y exámenes).
+:::note[Cómo demostrar que una propiedad NO se cumple]
+No hace falta hacer una demostración general: basta dar **un único contraejemplo numérico** concreto donde los dos lados den distinto.
 :::
 
-### Ejemplo real de Examen (Febrero 2022, Modelo A — Ej. 1.i)
+### Ejemplo guiado de Examen (Febrero 2022, Modelo A — Ej. 1.i)
 
-**Enunciado:** Sea $M = \{[a, b] : a \le b, \, a, b \in \mathbb{R}\}$ el conjunto de intervalos compactos en $\mathbb{R}$, con la operación:
+:::note[Enunciado y resolución paso a paso]
+Sea $M = \{[a, b] : a \le b,\ a,b \in \mathbb{R}\}$ el conjunto de intervalos cerrados y acotados, con la suma:
 
 $$
-[a, b] \oplus [c, d] = [a + c, \, b + d]
+[a, b] \oplus [c, d] = [a + c,\ b + d]
 $$
 
 Estudie si $\oplus$ es conmutativa, asociativa y si tiene elemento neutro.
 
-**Resolución:**
+* **Paso 0 (Cerradura):** Si $a \le b$ y $c \le d$, al sumar desigualdades se mantiene $a + c \le b + d$. Por tanto $[a+c, b+d]$ está dentro de $M$.
 
-* **Paso previo (cerradura):** Si $a \le b$ y $c \le d$, entonces $a + c \le b + d$, luego $[a+c, b+d] \in M$.
-* **Conmutativa:** $[a,b] \oplus [c,d] = [a+c, b+d] = [c+a, d+b] = [c,d] \oplus [a,b]$ por conmutatividad de la suma en $\mathbb{R}$. **Sí.**
-* **Asociativa:** $([a,b] \oplus [c,d]) \oplus [e,f] = [(a+c)+e, (b+d)+f] = [a+(c+e), b+(d+f)] = [a,b] \oplus ([c,d] \oplus [e,f])$. **Sí.**
-* **Elemento neutro:** Buscamos $[e_1, e_2] \in M$ tal que $[a,b] \oplus [e_1, e_2] = [a,b]$:
+* **1. Conmutativa:** $[a, b] \oplus [c, d] = [a+c, b+d] = [c+a, d+b] = [c, d] \oplus [a, b]$, porque la suma de números reales es conmutativa. **Sí.**
+
+* **2. Asociativa:** Agrupando por la izquierda y por la derecha obtenemos en ambos casos $[a+c+e, b+d+f]$, gracias a la asociatividad en $\mathbb{R}$. **Sí.**
+
+* **3. Neutro:** Buscamos $[e_1, e_2] \in M$ que deje igual a cualquier $[a, b]$:
 
   $$
-  [a+e_1, b+e_2] = [a, b] \implies e_1 = 0,\ e_2 = 0
+  [a + e_1,\ b + e_2] = [a, b] \implies e_1 = 0,\ e_2 = 0
   $$
 
-  Como $0 \le 0$, el intervalo $[0,0] \in M$ (y por conmutatividad vale por ambos lados). **Sí existe neutro y es $[0,0]$.**
-* *(Nota adicional sobre simétrico)*: Aunque $[a,b] \oplus [-a,-b] = [0,0]$, si $a < b$ se tiene $-a > -b$, por lo que $[-a,-b] \notin M$. No existe simétrico en general en $M$.
+  Comprobamos pertenencia: como $0 \le 0$, el intervalo $[0, 0]$ **sí pertenece a $M$** (y al ser conmutativa vale por ambos lados). **Sí existe neutro y es $[0, 0]$.**
 
-### Otro ejemplo clásico (PEC 2021-22 — Ej. 1.i)
+* *¿Y el simétrico?* Para obtener $[0, 0]$ haría falta $[-a, -b]$. Pero si $a < b$ (por ejemplo $[1, 3]$), entonces $-1 > -3$, así que $[-1, -3] \notin M$. No hay simétrico en general.
 
-En $\mathbb{R}$ se define $a \star b = \frac{1}{2}(|a|b + a|b|)$.
-Observando signos: $a \star b = ab$ si $a,b > 0$; $-ab$ si $a,b < 0$; y $0$ en caso contrario.
+:::
 
-* Es **conmutativa** (simétrica en $a,b$) y **asociativa** (ambos lados dan $abc$ si los tres tienen el mismo signo ($>0$ o $<0$), y $0$ en caso contrario).
-* **No tiene elemento neutro:** para $a = 1$ debería cumplir $1 \star e = 1 \implies e = 1$; pero con $a = -1$, $(-1) \star 1 = 0 \neq -1$ (contraejemplo).
+*(Otro caso clásico en PEC 2021-22: con $a \star b = \frac{1}{2}(|a|b + a|b|)$, para $a=1$ sale candidato $e=1$, pero al probar $a=-1$ da $(-1) \star 1 = 0 \neq -1$: ese contraejemplo demuestra que no hay neutro).*
 
 ***
 
 ## 1.3 Estructuras Algebraicas
 
-Según las propiedades que verifiquen un conjunto $A$ y sus operaciones:
+Según cuántas propiedades acumule un conjunto con sus operaciones, recibe un nombre estándar (como subir peldaños de una escalera):
 
-| Estructura            | Operaciones     | Requisitos                                                                                                                    |
-| :-------------------- | :-------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| **Semigrupo**         | $(A, *)$        | Interna + Asociativa                                                                                                          |
-| **Monoide**           | $(A, *)$        | Semigrupo + Elemento neutro                                                                                                   |
-| **Grupo**             | $(A, *)$        | Monoide + Todo elemento tiene simétrico                                                                                       |
-| **Grupo Abeliano**    | $(A, *)$        | Grupo + Conmutativa                                                                                                           |
-| **Anillo**            | $(A, +, \cdot)$ | $(A,+)$ grupo abeliano; $(A,\cdot)$ semigrupo; $\cdot$ distributiva respecto a $+$                                            |
-| **Cuerpo**            | $(A, +, \cdot)$ | Anillo conmutativo con unidad donde $(A \setminus \{0\}, \cdot)$ es grupo abeliano (ej. $\mathbb{R}, \mathbb{Q}$)             |
-| **Espacio Vectorial** | $(V, +, \cdot)$ | $(V,+)$ grupo abeliano + producto por escalares de un cuerpo $\mathbb{K}$ con 4 axiomas (Def. 1.12; detallado en UD 2 y UD 3) |
+| Estructura                            | Qué necesita                                                           | Ejemplo conocido                                   |
+| :------------------------------------ | :--------------------------------------------------------------------- | :------------------------------------------------- |
+| **Semigrupo** $(A, *)$                | Operación interna + **Asociativa**                                     | $(\mathbb{N}, +)$                                  |
+| **Monoide** $(A, *)$                  | Semigrupo + **Neutro**                                                 | $(\mathbb{N} \cup \{0\}, +)$                       |
+| **Grupo** $(A, *)$                    | Monoide + **Simétrico** para todo elemento                             | $(\mathcal{M}_n \text{ invertibles}, \cdot)$       |
+| **Grupo Abeliano** $(A, *)$           | Grupo + **Conmutativa**                                                | $(\mathbb{Z}, +)$                                  |
+| **Anillo** $(A, +, \cdot)$            | $(A,+)$ grupo abeliano; $(A,\cdot)$ semigrupo; distributiva            | $(\mathbb{Z}, +, \cdot)$                           |
+| **Cuerpo** $(A, +, \cdot)$            | Anillo conmutativo con $1 \neq 0$ donde todo $x \neq 0$ tiene inverso  | $(\mathbb{R}, +, \cdot)$, $(\mathbb{Q}, +, \cdot)$ |
+| **Espacio Vectorial** $(V, +, \cdot)$ | $(V,+)$ grupo abeliano + producto por escalar de un cuerpo (Def. 1.12) | $\mathbb{R}^n$, polinomios $\mathcal{P}_n$         |
 
 ***
 
 ## 1.4 Eliminación de Gauss-Jordan, Matrices Elementales y Sistemas Lineales
 
-### 1. Matriz escalonada y escalonada reducida ($\text{red}(A)$)
+El objetivo de Gauss-Jordan es simplificar al máximo una matriz haciendo solo movimientos legales por filas hasta dejarla tan limpia que los rangos y los sistemas se lean a simple vista.
 
-* **Matriz escalonada (Def. 1.17):**
-  1. Todas las filas nulas están en la parte inferior.
-  2. El primer elemento no nulo de cada fila no nula (**pivote**) está estrictamente a la derecha del pivote de la fila superior.
-* **Matriz escalonada reducida $\text{red}(A)$ (Def. 1.20):** además de ser escalonada:
+### 1. Matriz escalonada vs. escalonada reducida ($\text{red}(A)$)
+
+En cada fila que no sea todo ceros, al primer número distinto de cero lo llamamos **pivote**.
+
+* **Matriz escalonada (Gauss, Def. 1.17):**
+  1. Todas las filas de ceros están abajo del todo.
+  2. Cada pivote está estrictamente a la derecha del pivote de la fila de arriba (forman una escalera).
+
+* **Matriz escalonada reducida $\text{red}(A)$ (Gauss-Jordan, Def. 1.20):** además de ser escalonada:
   3\. Todos los pivotes valen **$1$**.
-  4\. En la columna de cada pivote, todos los demás elementos (por debajo **y por encima**) son **$0$**.
-  *(Propiedad fundamental: $\text{red}(A)$ es **única** para cada matriz $A$).*
-* **Rango de una matriz (Def. 1.19):** $\text{rango}(A) =$ número de pivotes (o filas no nulas) de cualquier matriz escalonada equivalente a $A$ (en particular, de $\text{red}(A)$).
+  4\. En la columna de cada pivote, todos los demás números (por debajo **y por encima**) son **$0$**.
 
-### 2. Las 3 Operaciones Elementales y sus Matrices Elementales
+:::note[Dos datos clave sobre $\text{red}(A)$ y el rango
 
-En la notación oficial de las Unidades Didácticas de la UNED, una **matriz elemental** se obtiene aplicando una única operación elemental por filas a la matriz identidad $I_m$:
-
-| Operación elemental por filas                          |              Notación              |                   Matriz elemental (UNED)                   | Inversa de la matriz elemental                          |
-| :----------------------------------------------------- | :--------------------------------: | :---------------------------------------------------------: | :------------------------------------------------------ |
-| Intercambiar filas $i$ y $j$                           |      $F_i \leftrightarrow F_j$     |                           $F_{ij}$                          | $F_{ij}^{-1} = F_{ij}$                                  |
-| Multiplicar fila $i$ por $\lambda \neq 0$              |    $F_i \leftarrow \lambda F_i$    |                        $F_i(\lambda)$                       | $F_i(\lambda)^{-1} = F_i\left(\frac{1}{\lambda}\right)$ |
-| Sumar a fila $i$ el múltiplo $\lambda F_j$ ($i\neq j$) | $F_i \leftarrow F_i + \lambda F_j$ | $F_{ij}(\lambda)$ *(pone $\lambda$ en la posición $(i,j)$)* | $F_{ij}(\lambda)^{-1} = F_{ij}(-\lambda)$               |
-
-:::note[Regla de oro: producto por la izquierda ( $PA = \text{red}(A)$)]
-Aplicar una operación elemental $E$ sobre las filas de $A$ equivale a multiplicar $A$ **por la izquierda** por $E$: $E \cdot A$.
-Si aplicamos sucesivamente $E_1$, luego $E_2$, ..., hasta $E_k$, entonces:
-
-$$
-\text{red}(A) = (E_k \cdots E_2 E_1) A = P A
-$$
-
-Por tanto, la **matriz de paso** $P = E_k \cdots E_2 E_1$ se escribe **de derecha a izquierda** (primera operación pegada a $A$).
+* La matriz $\text{red}(A)$ es **única** para cada matriz $A$: da igual en qué orden hagas las operaciones, siempre llegas a la misma $\text{red}(A)$.
+* El **rango** ($\text{rango}(A)$, Def. 1.19) es simplemente el **número de pivotes** (filas no nulas) de $\text{red}(A)$.
 
 :::
 
-**Truco práctico para hallar $\text{red}(A)$ y $P$ a la vez (Teorema 1.1):**
-Construye la matriz ampliada $(A \mid I_m)$ y aplica operaciones por filas hasta obtener $\text{red}(A)$ en el bloque izquierdo:
+### 2. Las 3 operaciones elementales y las Matrices Elementales
+
+Solo tienes permiso para hacer tres movimientos entre las filas de $A$. En el libro de la UNED, cada movimiento corresponde a multiplicar **por la izquierda** por una **matriz elemental** (que se fabrica haciéndole ese mismo movimiento a la identidad $I_m$):
+
+| Movimiento en $A$                                      |            Notación fila           | Matriz elemental (UNED) | Qué le hace a $I_m$                            | Su inversa (para deshacerlo)                            |
+| :----------------------------------------------------- | :--------------------------------: | :---------------------: | :--------------------------------------------- | :------------------------------------------------------ |
+| Intercambiar filas $i, j$                              |      $F_i \leftrightarrow F_j$     |         $F_{ij}$        | Intercambia filas $i$ y $j$ de $I_m$           | $F_{ij}^{-1} = F_{ij}$                                  |
+| Multiplicar fila $i$ por $\lambda \neq 0$              |    $F_i \leftarrow \lambda F_i$    |      $F_i(\lambda)$     | Cambia el $1$ de fila $i$ por $\lambda$        | $F_i(\lambda)^{-1} = F_i\left(\frac{1}{\lambda}\right)$ |
+| Sumar $\lambda$ veces fila $j$ a fila $i$ ($i \neq j$) | $F_i \leftarrow F_i + \lambda F_j$ |    $F_{ij}(\lambda)$    | Pone $\lambda$ en la casilla $(i, j)$ de $I_m$ | $F_{ij}(\lambda)^{-1} = F_{ij}(-\lambda)$               |
+
+:::note[Regla de oro del orden: de derecha a izquierda]
+Si primero aplicas $E_1$, luego $E_2$ y por último $E_k$, la primera matriz queda **pegada a $A$** y las siguientes se añaden por la izquierda:
+
+$$
+\text{red}(A) = (E_k \cdots E_2 E_1) \cdot A = P \cdot A
+$$
+
+A esa matriz $P = E_k \cdots E_2 E_1$ se la llama **matriz de paso** (Teorema 1.1).
+
+:::
+
+**Truco práctico para sacar $\text{red}(A)$ y $P$ a la vez:**
+Pega la matriz identidad $I_m$ a la derecha de $A$ y haz exactamente las mismas operaciones por filas en todo el bloque:
 
 $$
 (A \mid I_m) \xrightarrow{\text{op. filas}} (\text{red}(A) \mid P)
 $$
 
-* **¿Es única $P$?** No necesariamente (depende del orden de operaciones), aunque $\text{red}(A)$ sí es única.
-* **¿Es invertible $P$?** **Siempre**, porque es producto de matrices elementales (todas invertibles):
+* **¿$P$ siempre tiene inversa?** **Sí**, porque es producto de matrices elementales (todas invertibles). Su inversa es:
 
   $$
-  P^{-1} = (E_k \cdots E_1)^{-1} = E_1^{-1} E_2^{-1} \cdots E_k^{-1} \implies A = P^{-1}\,\text{red}(A)
+  P^{-1} = (E_k \cdots E_1)^{-1} = E_1^{-1} E_2^{-1} \cdots E_k^{-1} \qquad \text{y cumple } A = P^{-1}\,\text{red}(A)
   $$
 
-### 3. Ejemplo real de Examen (Febrero 2022, Modelo A — Ej. 1.ii)
+### 3. Ejemplo guiado de Examen (Febrero 2022, Modelo A — Ej. 1.ii)
 
-**Enunciado:** Dada $A = \begin{pmatrix} 1 & 1 & 2 \\ 4 & 3 & -3 \\ 7 & 5 & -8 \end{pmatrix}$, calcule $\text{red}(A)$ y la matriz de paso $P$ como producto de matrices elementales.
+:::note[Calcular $\text{red}(A)$ y la matriz de paso $P$]
+Dada $A = \begin{pmatrix} 1 & 1 & 2 \\ 4 & 3 & -3 \\ 7 & 5 & -8 \end{pmatrix}$, vamos limpiando columna por columna:
 
-1. $F_2 \leftarrow F_2 - 4F_1$ ($F_{21}(-4)$) y $F_3 \leftarrow F_3 - 7F_1$ ($F_{31}(-7)$):
+1. **Ceros debajo del primer pivote (col. 1):** $F_2 \leftarrow F_2 - 4F_1$ ($F_{21}(-4)$) y $F_3 \leftarrow F_3 - 7F_1$ ($F_{31}(-7)$):
 
    $$
    \begin{pmatrix} 1 & 1 & 2 \\ 0 & -1 & -11 \\ 0 & -2 & -22 \end{pmatrix}
    $$
 
-2. $F_2 \leftarrow -F_2$ ($F_2(-1)$):
+2. **Convertir el segundo pivote en $1$:** $F_2 \leftarrow -F_2$ ($F_2(-1)$):
 
    $$
    \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 11 \\ 0 & -2 & -22 \end{pmatrix}
    $$
 
-3. $F_3 \leftarrow F_3 + 2F_2$ ($F_{32}(2)$) y $F_1 \leftarrow F_1 - F_2$ ($F_{12}(-1)$):
+3. **Ceros abajo y arriba del segundo pivote:** $F_3 \leftarrow F_3 + 2F_2$ ($F_{32}(2)$) y $F_1 \leftarrow F_1 - F_2$ ($F_{12}(-1)$):
 
    $$
    \text{red}(A) = \begin{pmatrix} 1 & 0 & -9 \\ 0 & 1 & 11 \\ 0 & 0 & 0 \end{pmatrix}
    $$
 
-La matriz de paso $P$ tal que $PA = \text{red}(A)$ es:
+4. **Matriz de paso $P$ (de derecha a izquierda):**
 
-$$
-P = F_{12}(-1) F_{32}(2) F_2(-1) F_{31}(-7) F_{21}(-4) = \begin{pmatrix} -3 & 1 & 0 \\ 4 & -1 & 0 \\ 1 & -2 & 1 \end{pmatrix}
-$$
+   $$
+   P = F_{12}(-1)\, F_{32}(2)\, F_2(-1)\, F_{31}(-7)\, F_{21}(-4) = \begin{pmatrix} -3 & 1 & 0 \\ 4 & -1 & 0 \\ 1 & -2 & 1 \end{pmatrix}
+   $$
 
-*(Nota de examen: como $\text{rango}(A) = 2 < 3$, $A$ no es regular y $\text{red}(A)$ no se puede escribir como producto de elementales; es $P$ la que se expresa como producto de elementales).*
+   *(Nota: Como $A$ tiene una fila de ceros al reducirla, no es regular y $\text{red}(A)$ no se puede expresar como producto de elementales; la que sí se expresa es $P$).*
 
-### 4. Resolución de sistemas lineales $A\mathbf{x} = \mathbf{b}$ por Gauss-Jordan
+:::
 
-Equivalencia fundamental: $A\mathbf{x} = \mathbf{b} \iff PA\mathbf{x} = P\mathbf{b} \iff \text{red}(A)\mathbf{x} = P\mathbf{b}$.
-Trabajando con $(A \mid \mathbf{b}) \to (\text{red}(A) \mid \mathbf{b}')$:
+### 4. Resolución de sistemas lineales $A\mathbf{x} = \mathbf{b}$
 
-1. **Sistema Incompatible (SI):** si alguna fila de $\text{red}(A)$ es $(0,\dots,0 \mid c)$ con $c \neq 0$.
-2. **Sistema Compatible Determinado (SCD):** no hay filas inconsistentes y $\text{rango}(A) = n$ (todas las columnas tienen pivote). Solución única.
-3. **Sistema Compatible Indeterminado (SCI):** no hay filas inconsistentes y $r = \text{rango}(A) < n$. Las $r$ variables con pivote se despejan en función de las $n - r$ variables libres (parámetros $\lambda_1, \dots, \lambda_{n-r}$).
+Si aplicas Gauss-Jordan a la matriz ampliada $(A \mid \mathbf{b}) \to (\text{red}(A) \mid P\mathbf{b})$, el sistema nuevo tiene exactamente las **mismas soluciones** que el original:
+
+1. **Sistema Incompatible (SI — sin solución):** si alguna fila de $(\text{red}(A) \mid P\mathbf{b})$ tiene todo ceros a la izquierda y un número $c \neq 0$ a la derecha (dice $0 = c$, imposible).
+2. **Sistema Compatible Determinado (SCD — solución única):** no hay contradicciones y cada columna de $\text{red}(A)$ tiene su pivote ($\text{rango}(A) = n$).
+3. **Sistema Compatible Indeterminado (SCI — infinitas soluciones):** no hay contradicciones y quedan columnas sin pivote ($r = \text{rango}(A) < n$). Esas $n - r$ variables sin pivote son libres (se llaman $\lambda_1, \dots, \lambda_{n-r}$) y despejas las demás en función de ellas.
 
 ***
 
 ## 1.5 Determinantes
 
-Para una matriz cuadrada $A \in \mathcal{M}_n$, el determinante $\det(A) = |A| \in \mathbb{R}$ se calcula:
+El determinante $\det(A) = |A|$ es un número asociado a toda **matriz cuadrada** $A \in \mathcal{M}_n$ que nos dice, sobre todo, si la matriz es invertible ($\det A \neq 0$) o si sus filas/columnas son redundantes ($\det A = 0$).
 
-* **Orden 2:** $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$.
-* **Orden 3 (Regla de Sarrus):** $a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{21}a_{32}a_{13} - (a_{13}a_{22}a_{31} + a_{12}a_{21}a_{33} + a_{23}a_{32}a_{11})$.
-* **Orden $n$ (Desarrollo por la fila $i$ o columna $j$, Subsección 1.5.1):**
+* **Orden $2 \times 2$:** $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$.
+* **Orden $3 \times 3$:** Regla de Sarrus (diagonales principales menos diagonales secundarias).
+* **Orden $n \times n$ (Desarrollo por cofactores o adjuntos, Subsección 1.5.1):**
+  Elige la fila $i$ (o columna $j$) que tenga **más ceros** y suma:
 
   $$
-  \det(A) = \sum_{j=1}^n a_{ij} A_{ij} \qquad \text{donde } A_{ij} = (-1)^{i+j} \det(M_{ij})
+  \det(A) = \sum_{j=1}^n a_{ij}\, A_{ij} \qquad \text{donde } A_{ij} = (-1)^{i+j} \det(M_{ij})
   $$
 
-  siendo $M_{ij}$ la submatriz obtenida al suprimir la fila $i$ y la columna $j$ (**menor complementario**), y $A_{ij}$ el **adjunto** (o cofactor) de $a_{ij}$.
-  *Consejo:* Desarrolla siempre por la fila o columna que tenga **más ceros**.
+  Aquí $M_{ij}$ es la submatriz que queda al tachar la fila $i$ y la columna $j$, y $(-1)^{i+j}$ sigue un tablero de ajedrez de signos $\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}$.
 
-### Propiedades operativas de los determinantes (Subsección 1.5.2)
+### Propiedades muy útiles para simplificar cuentas (Subsección 1.5.2)
 
-1. $\det(A^T) = \det(A)$.
-2. $\det(AB) = \det(A)\det(B)$ (y si $A$ es invertible, $\det(A^{-1}) = \frac{1}{\det(A)}$).
-3. Determinante de una matriz triangular (o diagonal) $=$ **producto de su diagonal principal**.
-4. $\det(A) = 0$ si tiene una fila/columna de ceros, dos filas/columnas iguales o proporcionales, o una fila/columna es combinación lineal de las demás.
-5. **Efecto de las operaciones elementales:**
-   * $F_{ij}$ (intercambio de dos filas): **cambia el signo** $\det(F_{ij}A) = -\det(A)$.
-   * $F_i(\lambda)$ (multiplicar una fila por $\lambda$): **multiplica el determinante** $\det(F_i(\lambda)A) = \lambda \det(A)$. *(Cuidado: $\det(\lambda A) = \lambda^n \det(A)$).*
-   * $F_{ij}(\lambda)$ (sumar múltiplo de otra fila): **no altera el determinante**, $\det(F_{ij}(\lambda)A) = \det(A)$.
+* $\det(A^T) = \det(A)$.
+* $\det(AB) = \det(A)\det(B)$, y si es invertible, $\det(A^{-1}) = \frac{1}{\det(A)}$.
+* **Matriz triangular o diagonal:** su determinante es el **producto de su diagonal principal**.
+* **¿Qué le hacen las operaciones por filas al determinante?**
+  * **Cambiar dos filas** ($F_{ij}$): cambia el signo ($\times -1$).
+  * **Multiplicar una fila por $\lambda$** ($F_i(\lambda)$): multiplica el determinante por $\lambda$. *(Ojo: si multiplicas TODA la matriz $n\times n$ por $\lambda$, sale $\det(\lambda A) = \lambda^n \det(A)$).*
+  * **Sumar un múltiplo de otra fila** ($F_{ij}(\lambda)$): **no cambia el determinante** (¡el mejor truco para fabricar ceros antes de desarrollar!).
 
-### Cálculo del rango mediante determinantes (Subsección 1.5.3)
+### Calcular el rango con determinantes (Subsección 1.5.3)
 
-El $\text{rango}(A)$ coincide con el **mayor orden de una submatriz cuadrada de $A$ con determinante distinto de cero**.
-*(Técnica práctica: buscar un menor de orden 2 no nulo y "orlarlo" añadiendo filas y columnas para comprobar si hay alguno de orden 3 no nulo, etc.).*
+El $\text{rango}(A)$ es también el **tamaño de la mayor submatriz cuadrada dentro de $A$ cuyo determinante sea distinto de cero**. En la práctica: busca un menor $2\times 2$ no nulo y ve añadiendo una fila y una columna ("orlar") para ver si llegas a un $3\times 3$ no nulo.
 
 ***
 
 ## 1.6 Matriz Inversa
 
-### Método 1: Teorema de Caracterización y Matriz Adjunta (Teorema 1.3)
+Si una matriz cuadrada $A$ tiene $\det(A) \neq 0$, existe una única matriz $A^{-1}$ tal que $A A^{-1} = A^{-1} A = I_n$. Tienes **dos métodos** para calcularla:
 
-> **Teorema 1.3:** Una matriz cuadrada $A \in \mathcal{M}_n$ es invertible **si y solo si** $\det(A) \neq 0$. En tal caso:
->
-> $$
-> A^{-1} = \frac{1}{\det(A)} (\text{Adj}(A))^T
-> $$
->
-> donde $(\text{Adj}(A))_{ij} = A_{ij} = (-1)^{i+j}\det(M_{ij})$.
-
-:::note[Error típico en examen]
-¡No olvides **transponer** la matriz de adjuntos! Y vigila el signo $(-1)^{i+j}$ de tablero de ajedrez:
+### Método 1: Por la Matriz Adjunta (Teorema 1.3)
 
 $$
-\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
+A^{-1} = \frac{1}{\det(A)} \, (\text{Adj}(A))^T
 $$
 
-**Atajo para $2\times 2$:** Si $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ con $ad-bc \neq 0$, entonces $A^{-1} = \dfrac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
+**Pasos:**
 
-:::
+1. Calcula $\det(A)$. Si da $0$, termina: **no tiene inversa**.
+2. Calcula cada adjunto $A_{ij} = (-1)^{i+j}\det(M_{ij})$ y colócalos en $\text{Adj}(A)$.
+3. **Transpón** $\text{Adj}(A)$ *(¡el olvido más típico del examen!)*.
+4. Divide todo entre $\det(A)$.
 
-### Método 2: Mediante Operaciones Elementales / Gauss-Jordan (Subsección 1.6.2)
+* **Atajo para $2 \times 2$:** $\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
 
-Colocamos $(A \mid I_n)$ y reducimos hasta obtener $I_n$ a la izquierda:
+### Método 2: Por Gauss-Jordan (Subsección 1.6.2)
+
+Muy cómodo para matrices $3\times 3$ o $4\times 4$, y obligatorio si además te piden expresar $A^{-1}$ como producto de matrices elementales:
 
 $$
 (A \mid I_n) \xrightarrow{\text{op. filas}} (I_n \mid A^{-1})
 $$
 
-* Si en la parte izquierda aparece alguna fila de ceros, $\det(A) = 0$ y **$A$ no tiene inversa**.
-* **Ventaja extra en examen (PEC 2021-22 Ej. 1.ii):** este método te da directamente la descomposición de $A^{-1}$ en matrices elementales:
+Si en la izquierda aparece una fila completa de ceros, es que $\det(A) = 0$ y **$A$ no tiene inversa**. Si llegas a $I_n$, las operaciones aplicadas te dan directamente $A^{-1} = E_k \cdots E_1$ (y su inversa $A = E_1^{-1} \cdots E_k^{-1}$).
 
-  $$
-  A^{-1} = E_k \cdots E_2 E_1 \implies A = (A^{-1})^{-1} = E_1^{-1} E_2^{-1} \cdots E_k^{-1}
-  $$
+***
+
+## 📌 Resumen rápido de la UD 1
+
+* En matrices, $AB \neq BA$, y al trasponer o invertir un producto **se invierte el orden**.
+* En operaciones internas: primero comprueba **cerradura**; al hallar neutro o simétrico, verifica que **pertenece al conjunto**.
+* En Gauss-Jordan: $(A \mid I) \to (\text{red}(A) \mid P)$ da $PA = \text{red}(A)$, con las matrices elementales escritas **de derecha a izquierda**.
+* $A$ es invertible $\iff \det(A) \neq 0 \iff \text{rango}(A) = n \iff \text{red}(A) = I_n$.
+* 👉 **Para practicar con ejercicios reales resueltos:** [Chuleta Ficha 01](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/01_algebra_matrices_operaciones_y_sistemas).

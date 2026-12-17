@@ -5,10 +5,28 @@ import path from 'node:path';
 const REPO = 'NaviStarp/II_2';
 const ROOT_DIR = process.cwd();
 const VAULT_DIR = path.join(ROOT_DIR, 'vault');
+const APUNTES_DIR = path.join('src', 'content', 'docs', 'apuntes');
 const WITH_PDFS = process.argv.includes('--with-pdfs');
+const NO_PUSH = process.argv.includes('--no-push');
 
 function run(cmd, args, cwd = ROOT_DIR) {
   execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+}
+
+function runOutput(cmd, args, cwd = ROOT_DIR) {
+  return execFileSync(cmd, args, { cwd, encoding: 'utf8' }).trim();
+}
+
+function hasStagedChanges(targetPath) {
+  try {
+    execFileSync('git', ['diff', '--cached', '--quiet', '--', targetPath], { cwd: ROOT_DIR });
+    return false;
+  } catch (error) {
+    if (error && typeof error === 'object' && 'status' in error && error.status === 1) {
+      return true;
+    }
+    throw error;
+  }
 }
 
 function ensureObsidianConfig() {
@@ -96,4 +114,36 @@ function syncVault() {
   console.log(`Vault synced: ${md} Markdown notes, ${pdf} PDF files.`);
 }
 
+function buildSite() {
+  console.log('Regenerando apuntes y validando build con Astro...');
+  run('node', [path.join('scripts', 'astro-run.mjs'), 'build']);
+}
+
+function publishChanges() {
+  if (NO_PUSH) {
+    console.log('Modo --no-push activo; se omite commit y push a GitHub.');
+    return;
+  }
+
+  run('git', ['add', '-A', '--', APUNTES_DIR]);
+
+  if (!hasStagedChanges(APUNTES_DIR)) {
+    console.log('Sin cambios nuevos en src/content/docs/apuntes; nada que subir a GitHub.');
+    return;
+  }
+
+  let vaultSha = 'latest';
+  try {
+    vaultSha = runOutput('git', ['-C', VAULT_DIR, 'rev-parse', '--short', 'HEAD']) || 'latest';
+  } catch {
+    // Fallback to 'latest' if rev-parse fails
+  }
+
+  run('git', ['commit', '-m', `sync: actualizar apuntes desde II_2 (${vaultSha})`, '--', APUNTES_DIR]);
+  run('git', ['push']);
+  console.log('Cambios subidos a GitHub. GitHub Actions desplegará la web en https://navistarp.github.io/Starlight/.');
+}
+
 syncVault();
+buildSite();
+publishChanges();

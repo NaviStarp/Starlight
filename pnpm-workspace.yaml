@@ -1,0 +1,2 @@
+patchedDependencies:
+  starlight-obsidian@0.15.0: patches/starlight-obsidian@0.15.0.patch

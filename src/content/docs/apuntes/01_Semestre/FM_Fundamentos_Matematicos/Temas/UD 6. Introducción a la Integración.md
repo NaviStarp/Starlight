@@ -15,9 +15,12 @@ tags:
 
 # ∫ UD 6. Introducción a la Integración
 
-:::note[Orientación de la Unidad (Capítulos 16 y 17)]
-Trata la **integración en una variable** (propiedades, **Teoremas Fundamentales del Cálculo**, **Regla de Barrow** y métodos de cálculo de primitivas) y la **integración doble** en $\mathbb{R}^2$ (rectángulos, recintos proyectables de **Tipo I** y **Tipo II**, y **cambio de variable** —especialmente **coordenadas polares**—).
-*(Nota: Las Orientaciones de la UD 6 señalan explícitamente que las fórmulas de **integración numérica** de las secciones 16.5 y 17.1 **no entran en evaluación**).*
+:::note[¿De qué va esta unidad?]
+Cerramos el curso aprendiendo a integrar en **una variable** (Teoremas Fundamentales del Cálculo, **Regla de Barrow** y los 4 métodos de primitivas) y dando el salto a **integrales dobles** en el plano $\mathbb{R}^2$ (sobre rectángulos, sobre triángulos y recintos **Tipo I / Tipo II**, y usando **coordenadas polares**).
+
+* **Nota de examen:** Las *Orientaciones de la UD 6* aclaran que las fórmulas de **integración numérica** (secciones 16.5 y 17.1) **no entran en evaluación**.
+* **Recursos:** 🎧 [Podcast EP06](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep06---introducción-a-la-integración) · 🖨️ [Chuleta Ficha 06 (Ejercicios resueltos)](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/06_integrales_1d_y_integrales_dobles)
+
 :::
 
 ***
@@ -26,49 +29,55 @@ Trata la **integración en una variable** (propiedades, **Teoremas Fundamentales
 
 ### 16.1 Conceptos básicos y sumas de Riemann
 
-Para una función positiva y continua en $[a, b]$, la integral definida representa el **área** bajo la curva (si $f$ toma valores negativos, es el área neta con signo):
+Integrar una función positiva $f(x)$ en un intervalo $[a, b]$ significa calcular el **área** que queda entre la curva y el eje $X$. (Si la curva baja por debajo del eje $X$, esa parte resta; es el "área neta").
+
+La idea detrás de la integral es trocear $[a, b]$ en $n$ rectángulos muy finos de ancho $\frac{b-a}{n}$ y sumar sus áreas cuando $n \to \infty$ (**sumas de Riemann**):
 
 $$
 \int_a^b f(x)\,dx = \lim_{n \to \infty} \frac{b - a}{n} \sum_{k=1}^n f\!\left(a + k\frac{b - a}{n}\right)
 $$
 
-*(Útil para convertir ciertos límites de sumatorios en una integral definida sobre $[0, 1]$, haciendo $\frac{1}{n} \leftrightarrow dx$ y $\frac{k}{n} \leftrightarrow x$: $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n f\!\left(\frac{k}{n}\right) = \int_0^1 f(x)\,dx$).*
+*(Truco de examen: si te piden un límite de sumatorio sobre $[0, 1]$, cambia $\frac{1}{n} \leftrightarrow dx$ y $\frac{k}{n} \leftrightarrow x$ para convertirlo en $\int_0^1 f(x)\,dx$).*
 
 ### 16.2 Propiedades de la integral definida
 
-1. **Linealidad:** $\int_a^b (\alpha f(x) + \beta g(x))\,dx = \alpha\int_a^b f(x)\,dx + \beta\int_a^b g(x)\,dx$.
-2. **Aditividad:** $\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$. *(Imprescindible cuando el integrando tiene valor absoluto o está definido a trozos: hay que partir el intervalo donde cambia la rama).*
-3. **Orientación:** $\int_a^a f(x)\,dx = 0$ y $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$.
-4. **Positividad y monotonía:** Si $f(x) \le g(x)$ en $[a, b]$ ($a \le b$), entonces $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$, y $\left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx$.
+* **Linealidad:** puedes sacar constantes fuera y partir sumas: $\int_a^b (\alpha f + \beta g)\,dx = \alpha\int_a^b f\,dx + \beta\int_a^b g\,dx$.
+* **Trocear el intervalo (Aditividad):** $\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$. *(Obligatorio cuando hay un valor absoluto o función a trozos: parte en el punto donde cambia de signo).*
+* **Cambiar los límites:** $\int_a^a f(x)\,dx = 0$, y si das la vuelta a los límites cambia el signo: $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$.
+* **Monotonía:** si $f(x) \le g(x)$ en $[a, b]$ ($a \le b$), entonces $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$ y $\left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx$.
 
 ### 16.3 Teoremas Fundamentales del Cálculo (Teoremas 16.1 y 16.2)
 
-:::note[Primer Teorema Fundamental del Cálculo (Teorema 16.1)]
-Si $f: [a, b] \to \mathbb{R}$ es continua, la función área acumulada $F(x) = \int_a^x f(s)\,ds$ es derivable y:
+Estos dos teoremas conectan las dos mitades del Cálculo: **derivar e integrar son operaciones inversas**.
+
+:::note[Primer Teorema Fundamental (derivar una integral — Teorema 16.1)]
+Si $f$ es continua y defines la función área acumulada $F(x) = \int_a^x f(s)\,ds$, entonces al derivarla recuperas la función original:
 
 $$
 F'(x) = f(x)
 $$
 
-**Generalización con regla de la cadena (¡muy frecuente en examen!):**
-Si los límites dependen de $x$:
+**¿Y si los límites son funciones $g(x)$ y $h(x)$? (¡Pregunta estrella de examen!):**
+Aplicando la regla de la cadena, derivas el límite superior, multiplicas por $f$ evaluada en él, y restas lo mismo con el límite inferior:
 
 $$
-F(x) = \int_{g(x)}^{h(x)} f(s)\,ds \implies F'(x) = f(h(x))\,h'(x) - f(g(x))\,g'(x)
+F(x) = \int_{g(x)}^{h(x)} f(s)\,ds \quad \Longrightarrow \quad F'(x) = f\big(h(x)\big)\,h'(x) - f\big(g(x)\big)\,g'(x)
 $$
 
 :::
 
-**Ejemplo real (Febrero 2023 Modelo A — Ej. 3):**
-Sea $f(x) = \int_1^{2x} \ln(s)\,ds$. Calcule su polinomio de Taylor de orden 2 en $x = 1$.
+:::note[Ejemplo real de Examen (Febrero 2023, Modelo A — Ej. 3)]
+Sea $f(x) = \int_1^{2x} \ln(s)\,ds$. Calcule $f(1)$ y su polinomio de Taylor de orden 2 en $x = 1$.
 
-* $f(1) = \int_1^2 \ln(s)\,ds = \big[s\ln s - s\big]_1^2 = 2\ln 2 - 1$ (por partes).
-* $f'(x) = \ln(2x) \cdot (2x)' = 2\ln(2x) \implies f'(1) = 2\ln 2$.
-* $f''(x) = \frac{2}{2x}\cdot 2 = \frac{2}{x} \implies f''(1) = 2$.
-* $p_2(x) = (2\ln 2 - 1) + 2\ln 2\,(x - 1) + (x - 1)^2$.
+1. **$f(1)$:** $\int_1^2 \ln(s)\,ds = \big[s\ln s - s\big]_1^2 = 2\ln 2 - 1$ (integrando por partes).
+2. **$f'(x)$ con el 1.er TFC:** $f'(x) = \ln(2x)\cdot(2x)' - 0 = 2\ln(2x) \implies f'(1) = 2\ln 2$.
+3. **$f''(x)$:** derivamos $f'(x)$ normalmente: $f''(x) = \frac{2}{2x}\cdot 2 = \frac{2}{x} \implies f''(1) = 2$.
+4. **Polinomio:** $p_2(x) = (2\ln 2 - 1) + 2\ln 2\,(x - 1) + (x - 1)^2$.
+
+:::
 
 :::note[Segundo Teorema Fundamental / Regla de Barrow (Teorema 16.2)]
-Si $G$ es cualquier **primitiva** de $f$ ($G'(x) = f(x)$):
+Para calcular cualquier integral definida $\int_a^b f(x)\,dx$, basta encontrar una **primitiva** $G(x)$ (tal que $G'(x) = f(x)$) y restar los extremos:
 
 $$
 \int_a^b f(x)\,dx = \Big[G(x)\Big]_a^b = G(b) - G(a)
@@ -78,64 +87,56 @@ $$
 
 ### 16.4 Métodos de integración
 
-#### 1. Tabla de integrales inmediatas (y con regla de la cadena $u = u(x)$)
+#### 1. Tabla de integrales inmediatas (con función $u = u(x)$)
 
-* $\int u^n u'\,dx = \frac{u^{n+1}}{n+1} + C$ ($n \neq -1$)
-* $\int \frac{u'}{u}\,dx = \ln|u| + C$
-* $\int e^u u'\,dx = e^u + C$; $\quad \int a^u u'\,dx = \frac{a^u}{\ln a} + C$
-* $\int \sin u\, u'\,dx = -\cos u + C$; $\quad \int \cos u\, u'\,dx = \sin u + C$
-* $\int \frac{u'}{\cos^2 u}\,dx = \int (1+\tan^2 u)u'\,dx = \tan u + C$
-* $\int \frac{u'}{1 + u^2}\,dx = \arctan u + C$; $\quad \int \frac{u'}{a^2 + u^2}\,dx = \frac{1}{a}\arctan\!\left(\frac{u}{a}\right) + C$
-* $\int \frac{u'}{\sqrt{1 - u^2}}\,dx = \arcsin u + C$
+| Tipo                       | Integral                                                          | Primitiva                                                                           |
+| :------------------------- | :---------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| **Potencia** ($n \neq -1$) | $\int u^n u'\,dx$                                                 | $\dfrac{u^{n+1}}{n+1} + C$                                                          |
+| **Logarítmica**            | $\int \dfrac{u'}{u}\,dx$                                          | $\ln\lvert u \rvert + C$                                                            |
+| **Exponencial**            | $\int e^u u'\,dx$ / $\int a^u u'\,dx$                             | $e^u + C$ / $\dfrac{a^u}{\ln a} + C$ ($a > 0,\ a \neq 1$)                           |
+| **Trigonométricas**        | $\int \sin u\, u'\,dx$ / $\int \cos u\, u'\,dx$                   | $-\cos u + C$ / $\sin u + C$                                                        |
+| **Tangente**               | $\int \dfrac{u'}{\cos^2 u}\,dx = \int (1+\tan^2 u)u'\,dx$         | $\tan u + C$                                                                        |
+| **Arcotangente**           | $\int \dfrac{u'}{1 + u^2}\,dx$ / $\int \dfrac{u'}{a^2 + u^2}\,dx$ | $\arctan u + C$ / $\dfrac{1}{a}\arctan\!\left(\dfrac{u}{a}\right) + C$ ($a \neq 0$) |
+| **Arcoseno**               | $\int \dfrac{u'}{\sqrt{1 - u^2}}\,dx$                             | $\arcsin u + C$                                                                     |
 
-#### 2. Integración por partes
-
-De $(uv)' = u'v + uv'$ se obtiene:
+#### 2. Integración por partes (productos de funciones distintas)
 
 $$
-\int u\,dv = u \cdot v - \int v\,du \qquad \text{(en definidas: } \int_a^b u\,dv = [uv]_a^b - \int_a^b v\,du \text{)}
+\int u\,dv = u \cdot v - \int v\,du \qquad \text{(en definidas: } \int_a^b u\,dv = [uv]_a^b - \int_a^b v\,du\text{)}
 $$
 
-**Regla ALPES para elegir $u$** (lo primero que aparezca en la lista):
-**A**rcos ($\arcsin, \arctan$) $>$ **L**ogaritmos ($\ln$) $>$ **P**olinomios ($x^n$) $>$ **E**xponenciales ($e^x$) $>$ **S**enos/cosenos.
-*(Nota: Para $\int \ln x\,dx$ o $\int \arctan x\,dx$, se toma $u = \ln x$ y $dv = 1\,dx$).*
+* **Regla ALPES para elegir quién es $u$** (elige la primera que aparezca):
+  **A**rcos ($\arcsin, \arctan$) $\succ$ **L**ogaritmos ($\ln$) $\succ$ **P**olinomios ($x^n$) $\succ$ **E**xponenciales ($e^x$) $\succ$ **S**enos/cosenos.
+* *(Truco: para integrar $\ln x$ o $\arctan x$ solas, elige $u = \ln x$ y $dv = 1\,dx$).*
 
 #### 3. Integración por sustitución / cambio de variable (Teorema 16.3)
 
-Si hacemos $t = g(x)$, entonces $dt = g'(x)\,dx$ (o bien $x = \phi(t) \implies dx = \phi'(t)\,dt$).
+Cuando ves una raíz molesta (p. ej. $\sqrt{x+1}$ o $\sqrt{2x}$) o una expresión repetida, cámbiala por una letra nueva $t = g(x)$ y calcula $dt = g'(x)\,dx$.
 
-:::note[En integrales definidas: ¡cambia los límites!]
-
+:::note[Regla clave en integrales definidas]
+Si cambias de variable en una integral definida $\int_a^b$, **cambia también los límites** de $x = a, b$ a $t = g(a), g(b)$ (o bien deshaz el cambio al final antes de aplicar Barrow):
 
 $$
-\int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)} f(t)\,dt
+\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(t)\,dt
 $$
-
-*(Ejemplo Feb 2025 A: $\int e^{\sqrt{2x}}\,dx$ con $u = \sqrt{2x} \implies x = \frac{u^2}{2},\ dx = u\,du \implies \int u e^u\,du = (u-1)e^u + C = (\sqrt{2x}-1)e^{\sqrt{2x}} + C$).*
 
 :::
 
 #### 4. Integrales racionales $\int \frac{P(x)}{Q(x)}\,dx$
 
-1. **Si $\text{grado}(P) \ge \text{grado}(Q)$:** divide primero $P(x) = C(x)Q(x) + R(x)$, con lo que:
-
-   $$
-   \frac{P(x)}{Q(x)} = C(x) + \frac{R(x)}{Q(x)}, \qquad \text{grado}(R) < \text{grado}(Q)
-   $$
-
-   *(Ejemplo Feb 2024 A: $\frac{x^3-1}{1+x^2} = x + \frac{-x-1}{1+x^2}$).*
-2. **Factorizar $Q(x)$ y descomponer en fracciones simples:**
-   * Factor lineal simple $(x - r)$: añade $\dfrac{A}{x - r}$ ($\to \ln|x-r|$).
-   * Factor lineal múltiple $(x - r)^k$: añade $\dfrac{A_1}{x-r} + \dfrac{A_2}{(x-r)^2} + \dots + \dfrac{A_k}{(x-r)^k}$.
-   * Factor cuadrático irreducible $(ax^2 + bx + c)$: añade $\dfrac{Mx + N}{ax^2 + bx + c}$ (se separa en parte proporcional a la derivada $\to \ln$, más constante $\to \arctan$ completando cuadrados).
-     *(Ejemplo Feb 2022 A: $\frac{2}{x(x^2+2)} = \frac{1}{x} - \frac{x}{x^2+2} \implies \int \frac{2}{x(x^2+2)}\,dx = \ln|x| - \frac{1}{2}\ln(x^2+2) + C$).*
+1. **¿El grado de arriba $\ge$ grado de abajo?**
+   Primero **divide los polinomios**: $\frac{P(x)}{Q(x)} = C(x) + \frac{R(x)}{Q(x)}$, donde el resto $R(x)$ ya tiene grado menor que $Q(x)$.
+2. **Factoriza el denominador $Q(x)$** y separa en fracciones simples:
+   * Cada raíz **real simple** $(x - r)$ aporta $\dfrac{A}{x - r}$ (sale un $\ln|x-r|$).
+   * Cada raíz **real múltiple** $(x - r)^k$ aporta $\dfrac{A_1}{x-r} + \dfrac{A_2}{(x-r)^2} + \dots + \dfrac{A_k}{(x-r)^k}$.
+   * Cada factor **cuadrático irreducible** $(ax^2 + bx + c)$ aporta $\dfrac{Mx + N}{ax^2 + bx + c}$ (se parte en parte con $x$ para $\ln$ + parte constante para $\arctan$).
 
 ### 16.5 Nota breve sobre Integración Numérica (Regla del Trapecio)
 
 :::note[Aclaración de Evaluación (Orientaciones UD 6)]
-Según las *Orientaciones al estudio de la UD 6*, las fórmulas de integración numérica **no entran en evaluación**. Se incluye aquí la fórmula básica de la **Regla del Trapecio** únicamente como referencia de temario:
+Según las *Orientaciones al estudio de la UD 6*, las fórmulas de integración numérica **no entran en evaluación**. Se deja aquí la **Regla del Trapecio** únicamente como referencia del temario:
 
-* **Trapecio simple en $[a,b]$:** $\int_a^b f(x)\,dx \approx \frac{b-a}{2}\big(f(a) + f(b)\big)$.
+* **Trapecio simple en $[a, b]$:** $\int_a^b f(x)\,dx \approx \dfrac{b - a}{2}\big(f(a) + f(b)\big)$.
 * **Trapecio compuesta** ($n$ subintervalos de paso $h = \frac{b-a}{n}$ y nodos $x_k = a + kh$):
 
   $$
@@ -148,101 +149,119 @@ Según las *Orientaciones al estudio de la UD 6*, las fórmulas de integración 
 
 ## Capítulo 17: Introducción a la Integración en Dos Variables
 
+Si en 1D integrábamos sobre un intervalo para sacar el área bajo una curva, en 2D integramos $f(x, y)$ sobre una región plana $M \subset \mathbb{R}^2$ (lo que representa el **volumen** bajo la superficie $z = f(x, y)$; y si integramos la función $1$, $\iint_M 1\,dx\,dy$, da directamente el **área** de $M$).
+
 ### 17.1 Integración sobre un rectángulo $[a, b] \times [c, d]$ (Fubini)
 
-Si $f(x, y)$ es continua sobre el rectángulo $R = [a, b] \times [c, d]$, podemos calcular la integral doble mediante **integración reiterada** en cualquier orden:
+Para integrar sobre un rectángulo $R = [a, b] \times [c, d]$, simplemente haces **dos integrales de una variable seguidas** (**integración reiterada**), en el orden que te resulte más cómodo:
 
 $$
 \iint_R f(x, y)\,dx\,dy = \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx = \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy
 $$
 
-Al integrar respecto de $y$, la variable $x$ se trata como una **constante** (y viceversa).
+Cuando integras dentro respecto de $y$, tratas a la $x$ como un número constante (y al revés).
 
 ### 17.2 Integración sobre conjuntos proyectables (Tipo I y Tipo II)
 
-Para recintos no rectangulares $M \subset \mathbb{R}^2$, es **obligatorio dibujar el recinto** y describirlo en una de estas dos formas (o como unión finita de ellas):
+Cuando el recinto $M$ es un triángulo, una parábola o una región curva, **dibuja siempre el recinto primero** y descríbelo cortándolo en tiras verticales (**Tipo I**) u horizontales (**Tipo II**):
 
-| Tipo de recinto                           | Descripción matemática                                     | Integral reiterada                                                        |
-| :---------------------------------------- | :--------------------------------------------------------- | :------------------------------------------------------------------------ |
-| **Tipo I** *(proyectable sobre eje $X$)*  | $M = \{(x, y) : a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$ | $\displaystyle\int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\right)dx$ |
-| **Tipo II** *(proyectable sobre eje $Y$)* | $M = \{(x, y) : c \le y \le d,\ h_1(y) \le x \le h_2(y)\}$ | $\displaystyle\int_c^d \left(\int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\right)dy$ |
+| Tipo        | Cómo se corta el dibujo                                     | Descripción del recinto                                   | Integral reiterada                                                       |
+| :---------- | :---------------------------------------------------------- | :-------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **Tipo I**  | Tiras **verticales** (de curva inferior a curva superior)   | $M = \{(x,y) : a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$ | $\displaystyle\int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)dx$ |
+| **Tipo II** | Tiras **horizontales** (de curva izquierda a curva derecha) | $M = \{(x,y) : c \le y \le d,\ h_1(y) \le x \le h_2(y)\}$ | $\displaystyle\int_c^d \left(\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\right)dy$ |
 
-* **Regla de oro:** La integral **exterior** siempre lleva **límites constantes**, y la integral **interior** puede llevar funciones de la variable exterior.
-* **Área de un conjunto:** $\mathcal{A}(M) = \iint_M 1\,dx\,dy$.
+:::note[Regla de oro de los límites]
+La integral **de fuera** siempre tiene **números constantes** (de $a$ a $b$ o de $c$ a $d$); la integral **de dentro** es la que puede llevar funciones en sus límites. Elige el tipo (I o II) que te permita cubrir el dibujo **en una sola pieza** (o el que haga más fácil la integral interior).
+:::
 
-#### Receta para triángulos dados por 3 vértices (ej. Septiembre 2026 — Ej. 4.ii)
+#### Ejemplo guiado 1 — Triángulo en Tipo II (Septiembre 2026, Modelo A — Ej. 4.ii)
 
-Triángulo $T$ de vértices $(-1,0)$, $(0,-1)$ y $(1,0)$:
+:::note[Calcular $\iint_T x^2 y\,dx\,dy$ en el triángulo $T$ de vértices $(-1,0)$, $(0,-1)$ y $(1,0)$
 
-1. Dibujar los 3 puntos y unirlos. La base superior es el segmento horizontal $y = 0$ entre $x = -1$ y $x = 1$; el vértice inferior es $(0, -1)$.
-2. Hallar las rectas de los lados inclinados:
-   * Entre $(-1,0)$ y $(0,-1)$: $y = -x - 1 \iff x = -1 - y$.
-   * Entre $(0,-1)$ y $(1,0)$: $y = x - 1 \iff x = 1 + y$.
-3. Observando el dibujo:
-   * En **Tipo II** sale en **una sola pieza**: $-1 \le y \le 0$ y $-1 - y \le x \le 1 + y$.
-   * *(En Tipo I habría que partirlo en dos: $-1 \le x \le 0$ y $0 \le x \le 1$).*
-4. Integrar: $\int_{-1}^0 \int_{-1-y}^{1+y} x^2 y\,dx\,dy = \int_{-1}^0 y\left[\frac{x^3}{3}\right]_{-1-y}^{1+y} dy = \frac{2}{3}\int_{-1}^0 y(1+y)^3\,dy = -\frac{1}{30}$.
+1. **Dibujamos los 3 vértices:** La base superior es horizontal ($y=0$) y el pico inferior está en $(0,-1)$.
 
-#### Truco estrella: Cambio de orden de integración (Septiembre 2024 — Ej. 4.ii)
+2. **Rectas de los lados inclinados:**
+   * Izquierdo, entre $(-1,0)$ y $(0,-1)$: $y = -x - 1 \iff x = -1 - y$.
+   * Derecho, entre $(0,-1)$ y $(1,0)$: $y = x - 1 \iff x = 1 + y$.
 
-Si te dan $I = \int_0^1 \int_{\sqrt{y}}^1 \cos(x^3)\,dx\,dy$: la primitiva de $\cos(x^3)$ respecto a $x$ no es elemental.
+3. **Elegimos Tipo II** (sale en una sola pieza al cortar horizontalmente de $-1$ a $0$):
 
-* El recinto es Tipo II: $0 \le y \le 1,\ \sqrt{y} \le x \le 1$.
+   $$
+   T = \{(x, y) : -1 \le y \le 0,\ -1 - y \le x \le 1 + y\}
+   $$
 
-* Como $x \ge \sqrt{y} \iff y \le x^2$ (con $x,y \ge 0$), en **Tipo I** es:
+4. **Integramos primero en $x$ y luego en $y$:**
 
-  $$
-  M = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le x^2\}
-  $$
+   $$
+   \int_{-1}^0 y \left(\int_{-1-y}^{1+y} x^2\,dx\right)dy = \int_{-1}^0 y \left[\frac{x^3}{3}\right]_{-1-y}^{1+y} dy = \frac{2}{3}\int_{-1}^0 y(1+y)^3\,dy = -\frac{1}{30}
+   $$
 
-* Al cambiar el orden:
+:::
 
-  $$
-  I = \int_0^1 \int_0^{x^2} \cos(x^3)\,dy\,dx = \int_0^1 x^2 \cos(x^3)\,dx = \left[\frac{\sin(x^3)}{3}\right]_0^1 = \frac{\sin(1)}{3}
-  $$
+#### Ejemplo guiado 2 — Truco del cambio de orden (Septiembre 2024, Modelo A — Ej. 4.ii)
+
+:::note[Calcular $I = \int_0^1 \int_{\sqrt{y}}^1 \cos(x^3)\,dx\,dy$]
+Tal como está escrita (Tipo II), $\cos(x^3)$ **no tiene primitiva elemental** respecto de $x$. Hay que darle la vuelta al orden:
+
+1. El recinto dado es $0 \le y \le 1$ y $\sqrt{y} \le x \le 1$ (entre la curva $y = x^2$ y la vertical $x = 1$).
+2. Visto en **Tipo I** (tiras verticales): $0 \le x \le 1$ y $0 \le y \le x^2$.
+3. Cambiamos el orden (ahora integramos primero en $y$ y aparece el $x^2$ que necesitábamos):
+
+   $$
+   I = \int_0^1 \int_0^{x^2} \cos(x^3)\,dy\,dx = \int_0^1 x^2 \cos(x^3)\,dx = \left[\frac{\sin(x^3)}{3}\right]_0^1 = \frac{\sin(1)}{3}
+   $$
+
+:::
 
 ***
 
 ### 17.3 Teorema de Cambio de Variable en el Plano (Teorema 17.1)
 
-Si $\Phi(u, v) = (x(u, v), y(u, v))$ transforma biyectivamente un recinto $M^*$ en $M$, entonces:
+Cuando el recinto es circular o diagonal, conviene cambiar las coordenadas $(x, y)$ por otras $(u, v)$ más cómodas mediante $\Phi(u, v) = (x(u, v), y(u, v))$. Al deformar el plano, el tamaño de los cuadraditos cambia según el **jacobiano** $|\det \Phi'(u, v)|$:
 
 $$
-\iint_M f(x, y)\,dx\,dy = \iint_{M^*} f(x(u, v), y(u, v))\, \left|\det \Phi'(u, v)\right|\,du\,dv
+\iint_M f(x, y)\,dx\,dy = \iint_{M^*} f\big(x(u, v), y(u, v)\big)\, \left|\det \Phi'(u, v)\right|\,du\,dv
 $$
-
-donde $\det \Phi'(u,v) = \begin{vmatrix} \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\ \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{vmatrix}$ es el **jacobiano** de la transformación (¡en valor absoluto!).
 
 #### Caso 1: Coordenadas Polares (Sección 17.3.1 — ¡imprescindible!)
 
-$$
-x = r\cos\theta, \qquad y = r\sin\theta \qquad (r \ge 0,\ x^2 + y^2 = r^2)
-$$
-
-El jacobiano es:
+Perfectas cuando el recinto tiene círculos ($x^2+y^2 \le R^2$) o aparece $x^2 + y^2$ dentro de la integral:
 
 $$
-\det \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} = r(\cos^2\theta + \sin^2\theta) = r \implies \boxed{dx\,dy = r\,dr\,d\theta}
+x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2, \qquad \boxed{dx\,dy = r\,dr\,d\theta}
 $$
 
-**Cómo fijar los límites de $\theta$ y $r$ según el cuadrante:**
+*(Nunca olvides multiplicar por la **$r$** del jacobiano).*
 
-* Círculo completo $x^2 + y^2 \le R^2$: $0 \le r \le R$, $0 \le \theta \le 2\pi$.
-* 1.er cuadrante ($x \ge 0, y \ge 0$): $0 \le \theta \le \frac{\pi}{2}$.
-* **2.º cuadrante ($x \le 0, y \ge 0$, Febrero 2026 Modelo A):** $\frac{\pi}{2} \le \theta \le \pi$.
-* Semiplano superior ($y \ge 0$): $0 \le \theta \le \pi$; semiplano derecho ($x \ge 0$): $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$.
-* **Polares desplazadas** (círculo de centro $(x_0, y_0)$ y radio $R$, como en Febrero 2023 Modelo A):
+**Guía rápida de ángulos $\theta$:**
 
-  $$
-  x = x_0 + r\cos\theta,\quad y = y_0 + r\sin\theta \quad \text{con } 0 \le r \le R,\ 0 \le \theta \le 2\pi,\ \text{y } dx\,dy = r\,dr\,d\theta
-  $$
+| Región del plano                           |         Límites de $\theta$        |
+| :----------------------------------------- | :--------------------------------: |
+| Círculo completo                           |       $0 \le \theta \le 2\pi$      |
+| 1.er cuadrante ($x \ge 0,\ y \ge 0$)       |  $0 \le \theta \le \frac{\pi}{2}$  |
+| 2.º cuadrante ($x \le 0,\ y \ge 0$)        | $\frac{\pi}{2} \le \theta \le \pi$ |
+| Semiplano superior ($y \ge 0$)             |       $0 \le \theta \le \pi$       |
+| Sector bajo la bisectriz ($0 \le y \le x$) |  $0 \le \theta \le \frac{\pi}{4}$  |
+
+* **¿Y si el círculo NO está centrado en $(0,0)$ sino en $(x_0, y_0)$?** (ej. Febrero 2023 A):
+  Usa **polares desplazadas**: $x = x_0 + r\cos\theta$, $\ y = y_0 + r\sin\theta$, con $0 \le r \le R$, $\ 0 \le \theta \le 2\pi$. El jacobiano sigue siendo exactamente el mismo: **$dx\,dy = r\,dr\,d\theta$**.
 
 #### Caso 2: Transformaciones afines entre triángulos (Sección 17.3.2)
 
-Para transformar el triángulo unidad $T^* = \{(u, v) : u \ge 0,\ v \ge 0,\ u + v \le 1\}$ en un triángulo $T$ de vértices $P, Q, R \in \mathbb{R}^2$:
+Permite llevar el triángulo estándar $T^* = \{(u, v) : u \ge 0,\ v \ge 0,\ u + v \le 1\}$ a un triángulo cualquiera $T$ de vértices $P, Q, R$:
 
 $$
 \Phi(u, v) = P + u(Q - P) + v(R - P)
 $$
 
-Su jacobiano es constante: $|\det(Q - P \mid R - P)| = 2\,\text{\'Area}(T)$.
+Su jacobiano es constante e igual al doble del área del triángulo: $|\det(Q - P \mid R - P)| = 2\,\text{Área}(T)$.
+
+***
+
+## 📌 Resumen rápido de la UD 6
+
+* **1.er TFC:** $\frac{d}{dx}\int_{g(x)}^{h(x)} f(s)\,ds = f(h(x))h'(x) - f(g(x))g'(x)$.
+* **2.º TFC (Barrow):** $\int_a^b f(x)\,dx = G(b) - G(a)$.
+* **Integrales dobles:** dibuja siempre el recinto; la integral exterior lleva constantes y la interior funciones (Tipo I: $dy\,dx$; Tipo II: $dx\,dy$).
+* **Coordenadas polares:** $x = r\cos\theta$, $y = r\sin\theta$, y siempre $dx\,dy = r\,dr\,d\theta$.
+* 👉 **Para practicar con ejercicios reales resueltos:** [Chuleta Ficha 06](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/06_integrales_1d_y_integrales_dobles).

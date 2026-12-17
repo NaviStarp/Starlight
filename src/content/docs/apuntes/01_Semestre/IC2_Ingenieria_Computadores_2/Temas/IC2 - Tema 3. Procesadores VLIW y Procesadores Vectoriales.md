@@ -19,6 +19,13 @@ tags:
 
 # Tema 3. Procesadores VLIW y Procesadores Vectoriales
 
+:::note[¿De qué va este tema?]
+Los superescalares (Tema 2) pagan un coste altísimo en silicio por planificar en tiempo de ejecución. Este tema explora dos caminos alternativos: en **VLIW / EPIC (Parte I)** el **compilador** organiza de antemano un horario rígido con varias operaciones por ciclo (sin hardware OoO), mientras que en **Procesadores Vectoriales (Parte II)** una sola orden barre **vectores enteros** de datos como un pelotón sincronizado, disparando el rendimiento en cálculo científico y multimedia.
+
+🎧 [Podcast EP03](/apuntes/01_semestre/ic2_ingenieria_computadores_2/podcast/ep03---procesadores-vliw-y-procesadores-vectoriales) · ⚡ [Guía Rápida de Examen](/apuntes/01_semestre/ic2_ingenieria_computadores_2/notas/guia_rapida_examen) · 🗺️ [MOC](/apuntes/01_semestre/ic2_ingenieria_computadores_2/moc) · [← Tema 2](/apuntes/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-2-procesadores-superescalares) · [Tema 4 →](/apuntes/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-4-procesamiento-paralelo)
+
+:::
+
 :::note[Peso en el Examen (Guía de Estudio y Análisis 2022–2026)]
 **Tema estrella de las convocatorias de Septiembre y muy frecuente en Febrero (Problema 2, 4 puntos):**
 
@@ -29,11 +36,11 @@ tags:
 
 ***
 
-**PARTE I — Procesadores VLIW y EPIC**
+## Parte I: Procesadores VLIW y EPIC
 
-## 1. El Concepto Arquitectónico VLIW
+### 1. El Concepto Arquitectónico VLIW
 
-Un procesador **VLIW (*Very Long Instruction Word*)** emite **una única instrucción larga por ciclo**, compuesta por varios campos (*slots*) que especifican operaciones RISC independientes ejecutadas en paralelo sobre múltiples Unidades Funcionales (UFs) segmentadas.
+Un procesador **VLIW (*Very Long Instruction Word*)** emite **una única instrucción larga por ciclo**, compuesta por varios campos (*slots*) que especifican operaciones RISC independientes ejecutadas en paralelo sobre múltiples Unidades Funcionales (UFs) segmentadas. Piensa en un **calendario cerrado por el compilador**: el hardware confía ciegamente en que todo lo que viene en la misma fila es independiente y ya respeta las latencias.
 
 | Aspecto                     | Superescalar                                                           | VLIW                                                                                     |
 | :-------------------------- | :--------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
@@ -45,7 +52,7 @@ Un procesador **VLIW (*Very Long Instruction Word*)** emite **una única instruc
 
 ***
 
-## 2. Arquitectura VLIW Genérica y Planificación Estática
+### 2. Arquitectura VLIW Genérica y Planificación Estática
 
 * **Formato de instrucción:** Típicamente 256–512 bits (p. ej. *Multiflow Trace 7*: 7 ops $\times$ 32 bits + 32 bits utilidad = 256 bits). **Posiciones fijas por tipo de slot** simplifican el cableado entre decodificación y UFs.
 * **Regla de oro de latencias en VLIW (¡clave en examen!):**
@@ -59,35 +66,35 @@ Un procesador **VLIW (*Very Long Instruction Word*)** emite **una única instruc
 
 ***
 
-## 3. Técnicas de Planificación Local y Global en VLIW
+### 3. Técnicas de Planificación Local y Global en VLIW
 
-### 3.1 Desenrollamiento de Bucles (*Loop Unrolling*, 3.6)
+#### 3.1 Desenrollamiento de Bucles (*Loop Unrolling*, 3.6)
 
 Replica el cuerpo del bucle $k$ veces usando registros distintos para cada réplica y actualizando el contador de bucle una sola vez cada $k$ iteraciones.
 
 * **3 ventajas:** (1) reduce saltos y riesgos de control; (2) elimina instrucciones redundantes de índice/salto; (3) expone un bloque básico grande para rellenar más slots VLIW.
 * **Ajuste de desplazamientos por WAR:** Si `SUBI R1, R1, #32` (en 4 réplicas de 8 bytes) se adelanta antes de los `SD` para rellenar huecos, los desplazamientos de `SD` (`0, -8, -16, -24`) deben incrementarse en `+32` (`32, 24, 16, 8`) para escribir en las direcciones correctas.
 
-### 3.2 Segmentación Software / Planificación Policíclica (*Software Pipelining*, 3.7)
+#### 3.2 Segmentación Software / Planificación Policíclica (*Software Pipelining*, 3.7)
 
-Intercala instrucciones pertenecientes a **iteraciones distintas** del bucle original de forma que dentro del nuevo cuerpo estable no existan dependencias RAW entre sí. Se compone de tres partes:
+En lugar de ejecutar una iteración completa tras otra, intercala instrucciones pertenecientes a **iteraciones distintas** del bucle original de forma que dentro del nuevo cuerpo estable no existan dependencias RAW entre sí. Se compone de tres partes:
 
 1. **Prólogo:** instrucciones iniciales necesarias para ir arrancando las iteraciones solapadas hasta alcanzar el régimen estacionario.
-2. **Núcleo o Patrón (*Kernel*):** el nuevo bucle compacto donde conviven en paralelo operaciones de varias iteraciones distintas (típicamente 1 instrucción VLIW por iteración en el patrón ideal).
+2. **Núcleo o Patrón (*Kernel*):** el nuevo bucle compacto donde conviven en paralelo operaciones de varias iteraciones distintas (típicamente 1 instrucción VLIW por iteración en el patrón ideal, o 2 ciclos si una UF hace cuello de botella).
 3. **Epílogo:** instrucciones finales para drenar/completar las últimas iteraciones tras salir del núcleo.
 
 :::note[Método visual para construir la Segmentación Software (Fig. 3.10)]
 Dibuja columnas para `Iteración 1, Iteración 2, ...` y filas para los ciclos de reloj respetando las latencias (`LD` en fila $t$, `MULTD/ADDD` en $t+2$, `SD` en $t+5$). Desplaza cada iteración $j$ una fila hacia abajo respecto a la $j-1$ hasta que aparezca la primera fila horizontal llena con **una operación de cada tipo del cuerpo** (en Fig. 3.10, tras 6 iteraciones: `[SD iter 1 | ADDD iter 4 | LD iter 6]`). ¡Todo lo de arriba es el **prólogo**, esa fila repetible (+ salto) es el **patrón** y todo lo de abajo es el **epílogo**!
 :::
 
-### 3.3 Planificación de Trazas (*Trace Scheduling*, 3.8)
+#### 3.3 Planificación de Trazas (*Trace Scheduling*, 3.8)
 
 Planificación **global** sobre secuencias de bloques básicos con **múltiples entradas y múltiples salidas** (frente a *superbloque*/*hiperbloque*: una sola entrada y múltiples salidas).
 
 1. **Selección de traza:** Escoge la ruta acíclica más probable usando un DFC ponderado.
 2. **Compactación de traza:** Planifica la traza como un bloque único moviendo instrucciones por encima de saltos o uniones. Si mover un bloque $B_1$ de la rama probable hacia arriba altera la ruta menos probable, se inserta **código de compensación (`-B1`)** en la ruta secundaria (o se renombra un registro para evitar sobrescribir variables antes del salto, ¡eliminando así código de compensación!).
 
-### 3.4 Operaciones con Predicado (*if-conversion*, 3.9)
+#### 3.4 Operaciones con Predicado (*if-conversion*, 3.9)
 
 Convierte dependencias de control en **dependencias de datos RAW** sobre **registros predicado de 1 bit (`P1, P2`)**, fusionando ramas `if-then-else` en un único bloque básico.
 
@@ -95,12 +102,12 @@ Convierte dependencias de control en **dependencias de datos RAW** sobre **regis
 * **Instrucciones de predicado:** `PRED_CLEAR P1, P2`, `PRED_EQ P1, P2, reg, val` (pone `P1=1, P2=0` si `reg==val`, y `P1=0, P2=1` si no), `PRED_NE`, `PRED_LE`, `PRED_GE`.
 * **¿Cuándo conviene?** Cuando los saltos son difíciles de predecir y las ramas tienen **tamaño y probabilidad equilibrados**. Si una rama es rara y grande, desperdicia muchos recursos ejecutando operaciones que se anularán.
 
-### 3.5 Excepciones Especulativas (Centinelas) y EPIC (3.10–3.11)
+#### 3.5 Excepciones Especulativas (Centinelas) y EPIC (3.10–3.11)
 
 * **Tratamiento de excepciones con código especulativo:** Se usa un **buffer temporal** (similar al ROB) y **centinelas (*sentinels*)**. El compilador etiqueta las operaciones especulativas y coloca un centinela en su posición original; solo cuando el centinela se ejecuta sin excepción previa se consolidan los resultados. Si hay excepción, se vacía el buffer.
 * **EPIC (*Explicitly Parallel Instruction Computing*, IA-64 / Itanium):** Evolución de VLIW donde el **compilador agrupa** las instrucciones independientes explícitamente (`[2] LD...`, `[1] LD...`), pero el **hardware asigna UFs y controla emisión/dependencias** dinámicas. Resuelve la incompatibilidad binaria y los `NOP`s de VLIW.
 
-### 3.6 Fórmulas de Rendimiento en VLIW (Pregunta fija en examen `2024_Septiembre`)
+#### 3.6 Fórmulas de Rendimiento en VLIW (Pregunta fija en examen `2024_Septiembre`)
 
 * **Operaciones por ciclo (OPC):**
 
@@ -118,13 +125,16 @@ Convierte dependencias de control en **dependencias de datos RAW** sobre **regis
 
 ***
 
-**PARTE II — Procesadores Vectoriales**
+## Parte II: Procesadores Vectoriales
 
-## 4. Arquitectura Vectorial Básica y Repertorio
+### 4. Arquitectura Vectorial Básica y Repertorio
 
 Los **procesadores vectoriales** (tipo *registro-registro*: Cray-1, NEC SX) explotan el **paralelismo de datos (SIMD)** mediante instrucciones que operan sobre vectores completos almacenados en un **Banco de Registros Vectoriales (`V0, V1...`)**.
 
-* **Por qué rinden tan bien:** (1) El elemento $i$ es independiente del $i-1$ (sin riesgos RAW intra-instrucción, admite cauces profundos); (2) 1 instrucción sustituye a todo un bucle escalar (reduce accesos a I-caché y saltos); (3) Accesos regulares a memoria mediante bancos entrelazados.
+* **Por qué rinden tan bien:**
+  1. El elemento $i$ es independiente del $i-1$ (sin riesgos RAW intra-instrucción, admite cauces muy profundos).
+  2. Una sola instrucción sustituye a todo un bucle escalar (reduce accesos a I-caché y saltos).
+  3. Accesos regulares a memoria mediante **bancos entrelazados**.
 * **Carriles (*Lanes*):** Replicar una UF $k$ veces reparte los elementos de forma cíclica (carril $0$: `0, k, 2k...`), dividiendo el tiempo de ejecución entre $k$ sin saturar puertos del banco vectorial.
 * **Vectorial vs. Matricial (Array):** Ambos son SIMD. El **vectorial** procesa 1 (o $k$ carriles) elementos/ciclo de forma **segmentada en el tiempo**; el **matricial** (ej. Illiac IV, CM-2) tiene $n$ Elementos de Proceso (`EP` con memoria local `MEP`) que procesan $n$ elementos **simultáneamente en el mismo ciclo**.
 * **Registros especiales:**
@@ -134,9 +144,9 @@ Los **procesadores vectoriales** (tipo *registro-registro*: Cray-1, NEC SX) expl
 
 ***
 
-## 5. Medida del Rendimiento Vectorial: Convoyes, Encadenamiento y Solapamiento
+### 5. Medida del Rendimiento Vectorial: Convoyes, Encadenamiento y Solapamiento
 
-### 5.1 Tiempos Fundamentales y Convoyes
+#### 5.1 Tiempos Fundamentales y Convoyes
 
 Para una única instrucción vectorial sobre $n \le \text{MVL}$ elementos:
 
@@ -148,7 +158,9 @@ $$
 * **Sin solapamiento entre convoyes:** $T_{\text{elemento}} = \text{N.}^{\text{o}}\text{ de convoyes}$ y $T_{\text{arranque}} = \sum \text{arranques visibles}$.
   * Dentro de un convoy de instrucciones **independientes en paralelo**, el arranque visible del convoy es el **máximo** de sus arranques: $\max(T_{\text{arr}}(I_k))$.
 
-### 5.2 Encadenamiento (*Chaining*) y Solapamiento entre Convoyes
+#### 5.2 Encadenamiento (*Chaining*) y Solapamiento entre Convoyes
+
+Piensa en el **encadenamiento** como pasar cubos en cadena dentro de un mismo convoy (en cuanto sale el elemento 0 de `LV`, `MULTV` empieza a multiplicarlo sin esperar a los otros 47), y en el **solapamiento entre convoyes** como lanzar el siguiente convoy en la misma UF justo cuando acaba de emitir el último elemento del convoy anterior, ocultando el tiempo de arranque tras el drenado.
 
 | Técnica                         | Qué permite en el mismo convoy                                                                         | Efecto sobre $T_{\text{elemento}}$                                                                        | Efecto sobre $T_{\text{arranque}}$                                                                                                                             |
 | :------------------------------ | :----------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -156,7 +168,7 @@ $$
 | **Encadenamiento (*chaining*)** | Permite instrucciones con **dependencia RAW** en el mismo convoy (mientras no haya riesgo estructural) | **Reduce $T_{\text{elemento}}$** (menos convoyes)                                                         | **NO oculta $T_{\text{arranque}}$**: en una cadena `A -> B` se **suman** sus arranques ($T_{\text{arr},A} + T_{\text{arr},B}$)                                 |
 | **Solapamiento entre convoyes** | Permite a un convoy posterior reutilizar una UF antes de que el convoy anterior drene por completo     | Reduce $T_{\text{elemento}}$ efectivo si se mantiene $T_{\text{arranque}}$ acumulado (criterio Fig. 3.37) | O bien **oculta $T_{\text{arranque}}$** de convoyes posteriores manteniendo $T_{\text{elemento}} = \text{n.}^{\text{o}}\text{ convoyes}$ (criterio Fig. 3.29b) |
 
-### 5.3 Fórmula Completa de un Bucle Vectorizado (Seccionamiento)
+#### 5.3 Fórmula Completa de un Bucle Vectorizado (Seccionamiento)
 
 Cuando un bucle procesa $n$ elementos dividido en $\lceil n / \text{MVL} \rceil$ secciones:
 
@@ -169,7 +181,7 @@ $$
 
 ***
 
-## 6. Unidad Funcional de Carga/Almacenamiento Vectorial y Bancos de Memoria
+### 6. Unidad Funcional de Carga/Almacenamiento Vectorial y Bancos de Memoria
 
 * **Carga (`LV`) vs. Almacenamiento (`SV`):** Ambos tardan $T_a + n \cdot T_{\text{elemento}}$, pero en `LV` el tiempo de acceso $T_a$ ocurre al **principio** (hasta recibir el primer dato) y en `SV` ocurre al **final** (desde que se envía el último dato hasta que queda escrito en su banco).
 * **Entrelazado cíclico en $m$ bancos (de ancho 8 bytes, direccionados por bytes):**
@@ -199,7 +211,7 @@ $$
 
 ## 7. 🎯 Enfoque de Examen: Problemas Resueltos de Tema 3
 
-### 7.1 Ejemplo VLIW Completo: `2024_Septiembre` (Problema 2)
+### 7.1 Ejemplo VLIW Completo (Parte I): `2024_Septiembre` (Problema 2)
 
 **Código original:**
 
@@ -226,7 +238,7 @@ Respetando latencias (`LD`=2c $\Rightarrow$ `MULTD` en fila $1+2=3$; `MULTD`=3c 
 | **5** | `---`          | `---`              | `---`     | `SUBI R1, R1, #8`   |
 | **6** | `SD 8(R1), F4` | `---`              | `---`     | `BNEZ R1, Loop`     |
 
-*(Nota: Al ejecutar `SUBI R1, R1, #8` en el ciclo 5 antes de `SD` en el 6, ajustamos el desplazamiento de `SD` a `8(R1)`. También podría ponerse `SUBI` en ciclo 1 si todas las instrucciones usan `+8`, o `SD 0(R1), F4` en 6 y `SUBI` en 5 si no se solapara `R1`, etc.; ajustando `8(R1)` compactamos en 6 ciclos).*
+*(Nota sobre `SUBI`: Al ejecutar `SUBI R1, R1, #8` en el ciclo 5 antes de `SD` en el 6, ajustamos el desplazamiento de `SD` a `8(R1)`. Si `SUBI` fuese en el ciclo 1 junto a `LD`, `LD` mantendría `0(R1)` y solo `SD` usaría `8(R1)`; en cambio, para mantener `SD 0(R1), F4` sin cambiar desplazamientos, `SUBI` debe ir en el ciclo 6 junto a `SD` y `BNEZ` pasaría al ciclo 7, dando **7 ciclos**).*
 
 #### b) Desenrollamiento del bucle para llenar slots
 
@@ -252,27 +264,36 @@ Con **4 réplicas** ($800 / 4 = 200$ exactos): **9 ciclos / 4 elems** $\implies 
 
 ¡Atención a cuántas unidades L/S tiene la máquina!
 
-* En el ejemplo ideal del libro (Fig. 3.11, **2 unidades L/S** para emitir `LD` y `SD` a la vez), el núcleo dura **1 ciclo** (`LD | MULTD | SD | control`), dando $5 + 795 + 5 = 805$ ciclos (5 iteraciones en prólogo + 795 de núcleo + 5 de epílogo = 800 elementos).
-* En cambio, en **`2024_Septiembre`** solo hay **1 unidad L/S**, por lo que **no pueden coincidir `LD` y `SD` en la misma fila VLIW**. El núcleo mínimo ocupa **2 ciclos por iteración** (1 ciclo para `LD` y 1 ciclo para `SD`, con `SUBI` en el slot FP libre y `BNEZ` en Entera/Salto), alcanzando **2 ciclos/elemento** ($\approx 1\,600$ ciclos para 800 elementos):
+* En el ejemplo ideal del libro (Fig. 3.11, **2 unidades L/S** para emitir `LD` y `SD` a la vez), el núcleo dura **1 ciclo** (`LD | MULTD | SD | control`), dando $5 + 795 + 5 = 805$ ciclos (5 ciclos de prólogo + 795 ciclos de núcleo + 5 ciclos de epílogo = 805 ciclos para completar los 800 elementos).
+* En cambio, en **`2024_Septiembre`** solo hay **1 unidad L/S**, por lo que **no pueden coincidir `LD` y `SD` en la misma fila VLIW**. El intervalo de iniciación mínimo es **$\text{II} = 2$ ciclos por iteración** (nunca se sobrescribe el escalar constante `F2`!).
 
 ```text
-Prólogo (5 ciclos, con 1 L/S):
+Prólogo (5 ciclos, II = 2, sin tocar nunca F2):
   1: LD F0, 0(R1)    | ---              | ---             | ---
-  2: LD F2, -8(R1)   | ---              | ---             | ---
-  3: LD F0, -16(R1)  | MULTD F4, F0, F2 | ---             | ---
-  4: ---             | MULTD F6, F2, F2 | ---             | ---
-  5: LD F2, -24(R1)  | MULTD F4, F0, F2 | ---             | ---
-Núcleo (2 ciclos por iteración, ~2 ciclos/elem -> ~1 600 ciclos para 800 elems):
-  Loop: SD 0(R1), F4    | MULTD ...        | SUBI R1, R1, #8 | ---
-        LD F0, -24(R1)  | ---              | ---             | BNEZ R1, Loop
-Epílogo (drena las últimas iteraciones pendientes de MULTD y SD).
+  2: ---             | ---              | ---             | ---
+  3: LD F0, -8(R1)   | MULTD F4, F0, F2 | ---             | ---
+  4: ---             | ---              | ---             | ---
+  5: LD F0, -16(R1)  | MULTD F4, F0, F2 | ---             | ---
+
+Núcleo (2 ciclos por iteración, 797 iteraciones = 1 594 ciclos):
+  Loop: SD 0(R1), F4    | ---              | SUBI R1, R1, #8 | ---
+        LD F0, -16(R1)  | MULTD F4, F0, F2 | ---             | BNEZ R1, Loop
+
+Epílogo (5 ciclos, drena las 3 últimas iteraciones):
+  e1: SD 0(R1), F4   | ---              | ---             | ---
+  e2: ---            | MULTD F4, F0, F2 | ---             | ---
+  e3: SD -8(R1), F4  | ---              | ---             | ---
+  e4: ---            | ---              | ---             | ---
+  e5: SD -16(R1), F4 | ---              | ---             | ---
 ```
 
-*(Verificar siempre en el enunciado cuántas UFs L/S tiene la máquina —y si `FP` admite operaciones enteras y si `BNEZ` comprueba `R1` tras `SUBI`— es la clave de los apartados c y d).*
+**Total exacto:** $5 + 797 \times 2 + 5 = \mathbf{1\,604\text{ ciclos}}$ *(3 `LD` en prólogo + 797 en núcleo = 800; 2 `MULTD` en prólogo + 797 en núcleo + 1 en epílogo = 800; 797 `SD` en núcleo + 3 en epílogo = 800)*.
+
+*(Nota: si la máquina no permite operaciones enteras en el slot 3 `FP 2`, basta colocar `SUBI R1, R1, #8` en el slot 4 `Entera/Salto` de la fila 1 del núcleo, que está libre. Verificar siempre en el enunciado cuántas UFs L/S tiene la máquina y si `BNEZ` comprueba `R1` tras `SUBI` es la clave de los apartados c y d).*
 
 ***
 
-### 7.2 Ejemplo Vectorial Bancos de Memoria: `2025_Junio` y `2025_Septiembre` (VICTOR-1/2)
+### 7.2 Ejemplo Vectorial Bancos de Memoria (Parte II): `2025_Junio` y `2025_Septiembre` (VICTOR-1/2)
 
 **Datos:** $T_a = 6$ ciclos, $T_{\text{elem}} = 1$ ciclo, ancho de banco = 8 bytes (1 palabra), direccionamiento por bytes.
 
@@ -281,14 +302,15 @@ Epílogo (drena las últimas iteraciones pendientes de MULTD y SD).
 * **b) Ciclos para cargar 64 elementos con `stride = 20` palabras:**
   * Bancos efectivos visitados: $\gcd(8, 20) = 4 \implies m_{\text{ef}} = 8 / 4 = \mathbf{2}$ bancos (el elemento $i$ cae en el banco $(20i)\bmod 8$, alternando únicamente entre **banco 0** y **banco 4**).
   * Cronograma asíncrono con periodo de ocupación por banco $T_a = 6$ ciclos:
-    * Elem 0 (B0): pedido en $t=0$, transferido en $[6, 7]$.
-    * Elem 1 (B4): pedido en $t=1$, transferido en $[7, 8]$.
-    * Elem 2 (B0): pedido en $t=6$, transferido en $[12, 13]$.
-    * Elem 3 (B4): pedido en $t=7$, transferido en $[13, 14]$.
-    * ... Cada pareja de elementos $(2k, 2k+1)$ avanza 6 ciclos:
-    * Elem 62 ($k=31$, B0): pedido en $t = 31 \times 6 = 186$, transferido en $[192, 193]$.
-    * Elem 63 ($k=31$, B4): pedido en $t = 1 + 31 \times 6 = 187$, transferido en $[193, 194]$.
-  * **Tiempo total:** **$194$ ciclos** *(con $T_a=6$ ciclos de reutilización de banco).*
+
+| Pareja $k$ | Elem. (Banco)                           |      Petición     |        Banco ocupado        |             Entrega dato            |
+| :--------: | :-------------------------------------- | :---------------: | :-------------------------: | :---------------------------------: |
+|    $k=0$   | **Elem 0** (`B0`) / **Elem 1** (`B4`)   |   $t=0$ / $t=1$   |     $[0..6]$ / $[1..7]$     |     **$[6, 7]$** / **$[7, 8]$**     |
+|    $k=1$   | **Elem 2** (`B0`) / **Elem 3** (`B4`)   |   $t=6$ / $t=7$   |    $[6..12]$ / $[7..13]$    |   **$[12, 13]$** / **$[13, 14]$**   |
+|   $\dots$  | $\dots$                                 |  $+6$ por pareja  |           $\dots$           |               $\dots$               |
+|   $k=31$   | **Elem 62** (`B0`) / **Elem 63** (`B4`) | $t=186$ / $t=187$ | $[186..192]$ / $[187..193]$ | **$[192, 193]$** / **$[193, 194]$** |
+
+* **Tiempo total:** **$194$ ciclos** *(con $T_a=6$ ciclos de reutilización de banco).*
 * **c) Porcentaje de ancho de banda con `stride = 1` vs `stride = 20`:**
   * Con `stride = 1` (sin conflictos en 8 bancos): $T_{64}^{(1)} = T_a + 64 = 6 + 64 = \mathbf{70\text{ ciclos}}$ (en régimen, 1 elem/ciclo = $8\text{ B/ciclo}$).
   * Con `stride = 20`: $T_{64}^{(20)} = \mathbf{194\text{ ciclos}}$.
@@ -296,7 +318,7 @@ Epílogo (drena las últimas iteraciones pendientes de MULTD y SD).
 
 ***
 
-### 7.3 Ejemplo Vectorial Convoyes y Solapamiento: `2026_Junio` (Problema 2)
+### 7.3 Ejemplo Vectorial Convoyes y Solapamiento (Parte II): `2026_Junio` (Problema 2)
 
 **Código original:**
 
@@ -315,37 +337,47 @@ inicio: LD    F1, 0(R1)
 **Hardware:** `VLR = 48`, 1 L/S (`12c`), 2 `MULTV` (`5c` cada una), 1 `DIVV` (`9c`).
 
 * **a) Código vectorial equivalente (sin instrucciones escalares de control):**
+  Usando registros vectoriales intermedios distintos (`V4`, `V5`, `V6`) evitamos conflictos en puerto único de escritura y riesgos WAW sobre `V1`:
   ```text
   LV    V1, R1
   LV    V2, R2
   LV    V3, R3
-  MULTV V1, V1, V2
-  MULTV V1, V1, V3
-  DIVSV V1, V1, F4
-  SV    R1, V1
+  MULTV V4, V1, V2
+  MULTV V5, V4, V3
+  DIVSV V6, V5, F4
+  SV    R1, V6
   ```
 * **b) Cálculo de $T_{\text{arranque}}$ y $T_{\text{elemento}}$ (`VLR = 48`):**
   1. **Sin encadenamiento:**
-     * Convoy 1: `LV V1` (12)
-     * Convoy 2: `LV V2` (12)
-     * Convoy 3: `MULTV V1,V1,V2` (5) + `LV V3` (12) *(sin conflicto estructural ni RAW entre sí)* $\rightarrow \max(5, 12) = 12$
-     * Convoy 4: `MULTV V1,V1,V3` (5)
-     * Convoy 5: `DIVSV V1,V1,F4` (9)
-     * Convoy 6: `SV R1,V1` (12)
+     * Convoy 1: `LV V1, R1` (12)
+     * Convoy 2: `LV V2, R2` (12)
+     * Convoy 3: `MULTV V4, V1, V2` (5) + `LV V3, R3` (12) *(sin conflicto estructural ni RAW entre sí)* $\rightarrow \max(5, 12) = 12$
+     * Convoy 4: `MULTV V5, V4, V3` (5)
+     * Convoy 5: `DIVSV V6, V5, F4` (9)
+     * Convoy 6: `SV R1, V6` (12)
      * Resultado: **$T_{\text{elemento}} = 6\text{ ciclos}$**, **$T_{\text{arranque}} = 12+12+12+5+9+12 = 62\text{ ciclos}$**, $T_{48} = 62 + 6\times 48 = 350\text{ ciclos}$.
   2. **Con encadenamiento completo:**
-     * Convoy 1: `LV V1` (12) *(no cabe `LV V2` por 1 sola unidad L/S)*
-     * Convoy 2: `LV V2` (12) $\to$ `MULTV1` (5) *(arranque $= 12 + 5 = 17$)*
-     * Convoy 3: `LV V3` (12) $\to$ `MULTV2` (5) $\to$ `DIVSV` (9) *(arranque $= 12 + 5 + 9 = 26$)*
-     * Convoy 4: `SV R1,V1` (12) *(espera a la única unidad L/S tras `LV V3`)*
+     * Convoy 1: `LV V1, R1` (12) *(no cabe `LV V2` por 1 sola unidad L/S)*
+     * Convoy 2: `LV V2, R2` (12) $\to$ `MULTV V4, V1, V2` (5) *(arranque $= 12 + 5 = 17$)*
+     * Convoy 3: `LV V3, R3` (12) $\to$ `MULTV V5, V4, V3` (5) $\to$ `DIVSV V6, V5, F4` (9) *(arranque $= 12 + 5 + 9 = 26$)*
+     * Convoy 4: `SV R1, V6` (12) *(espera a la única unidad L/S tras `LV V3`)*
      * Resultado: **$T_{\text{elemento}} = 4\text{ ciclos}$**, **$T_{\text{arranque}} = 12 + 17 + 26 + 12 = 67\text{ ciclos}$**, $T_{48} = 67 + 4\times 48 = 259\text{ ciclos}$.
   3. **Con encadenamiento completo y solapamiento entre convoyes (criterio Fig. 3.29b y Fig. 3.37):**
-     * Solo queda visible el arranque del primer convoy (y el arranque final de `SV` si se analiza el ciclo exacto de fin); aplicando el esquema de solapamiento sobre la única unidad L/S (`LV` ocupa $12+48$ y las peticiones se emiten en los 48 ciclos, permitiendo que la siguiente operación L/S solape sus 12 ciclos de arranque tras el ciclo 48, al igual que en Fig. 3.37 donde `SV` empieza en `t=VLR=64` tras `LV`):
-       * C1 (`LV V1`): $[0..12]$ arr, $[12..60]$ transfiere 48 elem.
-       * C2 (`LV V2` + `MULTV1`): `LV V2` inicia en $48$ ($[48..60]$ arr, $[60..108]$ elem); `MULTV1` en $60$ ($[60..65]$ arr, $[65..113]$ elem).
-       * C3 (`LV V3` + `MULTV2` + `DIVSV`): `LV V3` inicia en $96$ ($[96..108]$ arr, $[108..156]$ elem); `MULTV2` en $108$ ($[108..113]$ arr, $[113..161]$ elem); `DIVSV` en $113$ ($[113..122]$ arr, $[122..170]$ elem).
-       * C4 (`SV`): inicia en $144$ ($[144..192]$ envía 48 elem, $[192..204]$ escribe último dato en banco).
-       * Total $T_{48} = \mathbf{204}$ ciclos, lo que admite dos formas equivalentes de expresarlo según el criterio del libro:
-         * **Criterio Fig. 3.29b:** $T_{\text{arranque}} = \mathbf{12}$ ciclos (solo visible el del primer convoy) y $T_{\text{elemento}} = (204 - 12)/48 = \mathbf{4\text{ ciclos}}$ (cuello de botella de los 4 accesos en la única unidad L/S).
-         * **Criterio Fig. 3.37:** manteniendo $T_{\text{arranque}} = \mathbf{67}$ ciclos (caso 2), resulta un $T_{\text{elemento}} = (204 - 67)/48 \approx \mathbf{2{,}85\text{ ciclos}}$.
-           *(En ambos casos ¡se ahorran **55 ciclos** respecto a los 259 del caso 2!)*.
+     Solo queda visible el arranque del primer convoy (y el arranque final de `SV` si se analiza el ciclo exacto de fin); la única unidad L/S emite las 48 peticiones durante 48 ciclos y solapa los 12 ciclos de arranque de la operación L/S siguiente tras el ciclo 48 (igual que en Fig. 3.37, donde `SV` empieza en `t=VLR=64` tras `LV`):
+
+| Convoy | Instrucción                   | Inicio |  Arranque ($T_{\text{arr}}$)  | Procesamiento (48 elem.) |    Fin    |
+| :----: | :---------------------------- | :----: | :---------------------------: | :----------------------: | :-------: |
+| **C1** | `LV V1, R1`                   |   $0$  |        $[0..12]$ (12c)        |        $[12..60]$        |    $60$   |
+| **C2** | `LV V2, R2`                   |  $48$  |        $[48..60]$ (12c)       |        $[60..108]$       |   $108$   |
+| **C2** | `MULTV V4, V1, V2` *(encad.)* |  $60$  |        $[60..65]$ (5c)        |        $[65..113]$       |   $113$   |
+| **C3** | `LV V3, R3`                   |  $96$  |       $[96..108]$ (12c)       |       $[108..156]$       |   $156$   |
+| **C3** | `MULTV V5, V4, V3` *(encad.)* |  $108$ |       $[108..113]$ (5c)       |       $[113..161]$       |   $161$   |
+| **C3** | `DIVSV V6, V5, F4` *(encad.)* |  $113$ |       $[113..122]$ (9c)       |       $[122..170]$       |   $170$   |
+| **C4** | `SV R1, V6`                   |  $144$ | $[192..204]$ *(fin en banco)* |  $[144..192]$ *(envío)*  | **$204$** |
+
+```
+ - Total $T_{48} = \mathbf{204}$ ciclos, lo que admite dos formas equivalentes de expresarlo según el criterio del libro:
+   - **Criterio Fig. 3.29b:** $T_{\text{arranque}} = \mathbf{12}$ ciclos (solo visible el del primer convoy) y $T_{\text{elemento}} = (204 - 12)/48 = \mathbf{4\text{ ciclos}}$ (cuello de botella de los 4 accesos en la única unidad L/S).
+   - **Criterio Fig. 3.37:** manteniendo $T_{\text{arranque}} = \mathbf{67}$ ciclos (caso 2), resulta un $T_{\text{elemento}} = (204 - 67)/48 \approx \mathbf{2{,}85\text{ ciclos}}$.
+   *(En ambos casos ¡se ahorran **55 ciclos** respecto a los 259 del caso 2!)*.
+```

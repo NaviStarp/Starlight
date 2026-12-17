@@ -15,9 +15,16 @@ tags:
 
 # Tema 6. Comunicación y sincronización de procesos en UNIX
 
+:::note[¿De qué va este tema?]
+Aquí vas a descubrir cómo consiguen hablar entre sí y no pisarse los procesos de UNIX, desde los mecanismos clásicos (señales y tuberías) hasta la tríada IPC de System V (semáforos, colas de mensajes y memoria compartida). También verás cómo se sincroniza el núcleo por dentro —tanto en un solo procesador como en multiprocesadores— y cómo depurar otro proceso con `ptrace`.
+
+* **Recursos:** 🎧 [Podcast EP06](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep06---comunicación-y-sincronización-de-procesos-en-unix) · ⚡ [Guía Rápida de Examen](/apuntes/01_semestre/das_diseño_administracion_sis/notas/guia_rapida_examen) · 🗺️ [MOC](/apuntes/01_semestre/das_diseño_administracion_sis/moc)
+
+:::
+
 ## 1. Introducción
 
-En un sistema multiproceso como UNIX, varios procesos concurren en el sistema y necesitan comunicarse y sincronizarse para cumplir cinco objetivos:
+En un sistema multiproceso como UNIX, los procesos no viven aislados: colaboran, compiten por recursos y necesitan coordinarse. Para lograrlo, la comunicación y sincronización entre procesos (**IPC**, *Inter-Process Communication*) persigue cinco objetivos:
 
 1. **Transferencia de datos**: enviar desde un byte hasta varios megabytes entre procesos.
 2. **Compartir datos**: operar sobre datos comunes haciendo visibles las modificaciones.
@@ -29,11 +36,13 @@ En un sistema multiproceso como UNIX, varios procesos concurren en el sistema y 
 
 ## 2. Servicios IPC universales
 
-Las primeras distribuciones de UNIX disponían de tres mecanismos universales de comunicación entre procesos (IPC): **señales**, **tuberías** y **seguimiento de procesos** (`ptrace`, desarrollado en el apartado 5).
+Las primeras distribuciones de UNIX disponían de tres mecanismos universales de comunicación entre procesos: **señales**, **tuberías** y **seguimiento de procesos** (`ptrace`, desarrollado en el apartado 5).
 
 ### 2.1 Señales
 
-Las señales notifican **eventos asíncronos** (originalmente diseñadas para tratamiento de errores). Las versiones modernas de UNIX reconocen **32 señales** distintas (**45 en Solaris**), la mayoría con significado predefinido, salvo **`SIGUSR1`** y **`SIGUSR2`**, reservadas para uso libre del programador. Un proceso puede enviar una señal a otro proceso o grupo mediante **`kill`**, y el núcleo también las genera internamente.
+Piensa en las señales como en un **timbre de aviso o un toque en el teléfono**: solo te dicen *«ha pasado algo»*, pero no llevan una carta adjunta explicando los detalles.
+
+Técnicamente, las señales notifican **eventos asíncronos** (diseñadas originalmente para tratar errores). Las versiones modernas de UNIX reconocen **32 señales** distintas (**45 en Solaris**), la mayoría con significado predefinido, salvo **`SIGUSR1`** y **`SIGUSR2`**, reservadas para uso libre del programador. Un proceso puede enviar una señal a otro proceso o grupo mediante **`kill`**, y el núcleo también las genera internamente.
 
 **Limitaciones como mecanismo IPC:**
 
@@ -43,9 +52,9 @@ Las señales notifican **eventos asíncronos** (originalmente diseñadas para tr
 
 ### 2.2 Tuberías (*Pipes* y ficheros FIFO)
 
-Una tubería es un canal de comunicación **unidireccional** que transmite un **flujo de bytes no estructurado**. Los procesos emisores escriben en un extremo y los receptores leen del otro; una vez leídos, **los datos se borran** de la tubería. En un instante dado solo un proceso la usa (para escribir o para leer).
+Una tubería funciona como una **manguera unidireccional de agua**: lo que un proceso vierte por un extremo sale por el otro en el mismo orden en que entró, y en cuanto el receptor lo lee, **desaparece de la tubería**.
 
-Proporcionan control de flujo automático: leer de una tubería vacía bloquea al lector; escribir en una tubería llena bloquea al emisor.
+Transmite un **flujo de bytes no estructurado** y, en un instante dado, solo un proceso la usa (para escribir o para leer). Además, ofrece control de flujo automático: leer de una tubería vacía bloquea al lector, y escribir en una tubería llena bloquea al emisor.
 
 #### A. Tuberías sin nombre (`pipe`)
 
@@ -71,6 +80,8 @@ resultado = pipe(tuberia);
 
 #### B. Tuberías con nombre o ficheros FIFO (`mknod` / `mkfifo`)
 
+Si una tubería normal es una manguera privada entre padre e hijo, un **FIFO** es una **tubería con dirección postal en el disco**: cualquiera que conozca la ruta y tenga permisos puede conectarse a ella.
+
 ```c
 resultado = mknod(ruta, modo, 0);
 ```
@@ -90,8 +101,8 @@ resultado = mknod(ruta, modo, 0);
 La E/S se realiza con `read` y `write`:
 
 * **`PIPE_BUF`**: tamaño límite definido por el núcleo (**5120 bytes** por defecto). Si se escribe más de `PIPE_BUF` bytes en una sola llamada, el núcleo **no garantiza la atomicidad** de la escritura.
-* **Lectura parcial**: si se piden más bytes de los disponibles, `read` lee los disponibles y devuelve esa cantidad; si está vacía, bloquea salvo que se abriera con **`O_NDELAY`** (modo no bloqueante).
-* **Cierre de extremos** (contadores de lectores y emisores activos):
+* **Lectura parcial**: si se piden más bytes de los disponibles, `read` lee los disponibles y devuelve esa cantidad; si está vacía, bloquea salvo que se abriera con **`O_NDELAY`** (modo no bloqueante; en el libro se menciona junto a `mknod`, aunque en POSIX/SVR4 `O_NDELAY`/`O_NONBLOCK` se pasa al abrir con `open()`).
+* **Cierre de extremos** (el núcleo mantiene contadores de lectores y emisores activos):
   * Cuando cierra el **último emisor**, el núcleo despierta a los receptores; una vez vacía la tubería, `read` devuelve **`0`** (fin de fichero).
   * Cuando cierra el **último receptor**, el núcleo envía **`SIGPIPE`** a los emisores bloqueados y las siguientes escrituras fallan con **`EPIPE`**.
 
@@ -99,11 +110,13 @@ La E/S se realiza con `read` y `write`:
 
 ## 3. Mecanismos IPC del System V
 
-System V introdujo tres mecanismos colectivos: **semáforos**, **colas de mensajes** y **memoria compartida**.
+System V introdujo tres mecanismos colectivos mucho más potentes: **semáforos**, **colas de mensajes** y **memoria compartida**. Todos comparten la misma arquitectura de permisos e identificación.
 
 ### 3.1 Conceptos, estructuras comunes y fórmulas de identificación
 
-* **Mecanismo IPC**: cada forma de comunicación (una tabla configurable en el espacio del núcleo por mecanismo).
+Para no confundir los términos de la tabla del núcleo:
+
+* **Mecanismo IPC**: cada forma de comunicación (tiene una tabla configurable en el espacio del núcleo por mecanismo, de tamaño $N_T$).
 * **Recurso**: realización concreta de un mecanismo (una entrada en su tabla, indexada por **$I_T$**).
 * **Instancia**: utilización de un recurso por un proceso mediante un descriptor numérico **$N_{\text{IPC}}$** *(identificador global del sistema compartido por los procesos que acceden al mismo recurso)*.
 
@@ -121,7 +134,7 @@ struct ipc_perm {
 };
 ```
 
-El número de secuencia `seq` evita que un proceso acceda a una entrada reciclada usando un descriptor viejo:
+¿Para qué sirve `seq`? Imagina que una entrada de la tabla se cierra y se recicla para otro recurso nuevo: si un proceso rezagado intenta usar el identificador antiguo, **`seq` impide el acceso accidental** porque cambia en cada reutilización. La relación entre el descriptor $N_{\text{IPC}}$, el índice $I_T$ y `seq` es:
 
 $$
 N_{\text{IPC}} = \text{seq} \cdot N_T + I_T
@@ -136,6 +149,11 @@ donde $N_T$ es el tamaño de la tabla del mecanismo IPC.
 #### Creación de llaves (`ftok`), llamadas `get`/`ctl` y comandos de consola
 
 * **`resultado = ftok(ruta, letra);`**: genera una llave `key_t` de 32 bits combinando `letra` (`char`), el número de nodo-i de `ruta` (el fichero **debe existir**) y el número de dispositivo. Devuelve `-1` si falla.
+
+:::note[Aclaración técnica sobre `ftok()`]
+Aunque en la pregunta de autoevaluación 6E del libro base se la denomina «llamada al sistema», **`ftok()` es en realidad una función de biblioteca C** declarada en `<sys/ipc.h>` (en espacio de usuario invoca internamente a `stat()` para leer el nodo-i y el dispositivo y componer la llave).
+:::
+
 * **Llamadas `get`** (`semget`, `msgget`, `shmget`):
   * Indicadores: **`IPC_CREAT`** (crear si no existe) y **`IPC_EXCL`** (junto con `IPC_CREAT`, falla si ya existía). Sin indicadores, busca la llave existente.
   * Llave **`IPC_PRIVATE`**: crea una instancia exclusiva sin llave compartida (solo accesible por el creador y sus hijos tras `fork`).
@@ -145,6 +163,10 @@ donde $N_T$ es el tamaño de la tabla del mecanismo IPC.
 ***
 
 ### 3.2 Semáforos (`semget`, `semop`, `semctl`)
+
+:::note[Analogía: fichas de acceso a una sala]
+Piensa en un semáforo como en una **cesta con fichas en la puerta de una sala**. Si quieres entrar a por $k$ recursos (`sem_op = -k`), coges $k$ fichas; si no hay suficientes en la cesta, esperas en la puerta hasta que alguien devuelva las suyas (`sem_op > 0`). En UNIX, además, no manejas una sola cesta sino un **estante con varias cestas a la vez** (un array de semáforos).
+:::
 
 En UNIX un recurso de semáforos es un **conjunto (array) de semáforos**. En la tabla de semáforos del núcleo cada entrada (`semid`) almacena `struct semid_ds` y apunta a un array de estructuras `struct sem`:
 
@@ -223,7 +245,11 @@ int signal_sem(int semid) {
 
 ### 3.3 Colas de mensajes (`msgget`, `msgsnd`, `msgrcv`, `msgctl`)
 
-Implementan el concepto de **buzón** gestionado por el núcleo: mensajes discretos e indivisibles formados por un **tipo** (entero positivo) y un **cuerpo/texto** (bytes sin interpretar por UNIX).
+:::note[Analogía: un buzón con sobres etiquetados por tipo]
+A diferencia de una tubería (donde los bytes se mezclan como un chorro continuo), una cola de mensajes es un **buzón gestionado por el núcleo donde cada carta va en su propio sobre cerrado y con una etiqueta numérica (`msg_type`)**. Quien recoge el correo puede pedir «el primer sobre que haya», «el primero con etiqueta 5» o «el más urgente hasta etiqueta 3».
+:::
+
+Cada mensaje es discreto e indivisible y consta de un **tipo** (entero positivo) y un **cuerpo/texto** (bytes sin interpretar por UNIX).
 
 El núcleo mantiene tres estructuras:
 
@@ -237,7 +263,13 @@ El núcleo mantiene tres estructuras:
 
 1. **`msqid = msgget(key, flags);`**: crea u obtiene una cola. Devuelve `msqid` o `-1`.
 2. **`resultado = msgsnd(msqid, &buffer, msgsz, msgflags);`**: envía un mensaje (`msgsz` es el tamaño del texto **excluyendo** `long msg_type`). Devuelve `0` o `-1`. Bloqueante por defecto (dormido interrumpible si llena); con **`IPC_NOWAIT`** devuelve `-1` y `errno = EAGAIN`.
-   * **Acciones del núcleo en `msgsnd`**: comprueba permiso de escritura → comprueba límites de longitud → comprueba tipo entero positivo → reserva espacio en área de datos del núcleo y copia desde espacio de usuario → asigna cabecera y la enlaza al final → guarda tipo, tamaño y puntero al texto → actualiza estadísticas de `msqid_ds` → despierta lectores dormidos (si excede límite de bytes de la cola, duerme al emisor salvo `IPC_NOWAIT`).
+   * **Secuencia cronológica real del núcleo en `msgsnd`**:
+     1. Comprueba permiso de escritura para la cola `msqid`.
+     2. Comprueba límites de longitud del sistema y que el tipo de mensaje (`msg_type`) sea entero positivo.
+     3. Comprueba si añadir este mensaje excede el límite de bytes de la cola (`msg_qbytes`): si lo excede, **duerme** al emisor hasta que se libere espacio (o devuelve `-1` inmediatamente si está activo **`IPC_NOWAIT`**).
+     4. Reserva espacio en el área de datos del núcleo y copia el texto desde el espacio de usuario.
+     5. Asigna una cabecera `struct msg`, la enlaza al final de la cola, guarda tipo, tamaño y puntero al texto, y actualiza las estadísticas de `msqid_ds`.
+     6. Despierta a los procesos lectores que estaban dormidos esperando mensajes en la cola.
 3. **`resultado = msgrcv(msqid, &buffer, msgsz, msgtipo, msgflags);`**: extrae un mensaje y devuelve el número de bytes recibidos (sin el tipo) o `-1`.
    * **`msgtipo == 0`**: extrae el primer mensaje (más antiguo).
    * **`msgtipo > 0`**: extrae el primer mensaje de tipo igual a `msgtipo`.
@@ -252,6 +284,10 @@ El núcleo mantiene tres estructuras:
 ***
 
 ### 3.4 Memoria compartida (`shmget`, `shmat`, `shmdt`, `shmctl`)
+
+:::note[Analogía: una pizarra compartida en la oficina]
+En vez de pasarse notas a través de un cartero (el núcleo), los procesos acuerdan mirar exactamente **la misma pizarra física**. Uno escribe con tiza y el otro lo ve al instante sin copiar nada; eso sí, si dos escriben a la vez en el mismo sitio sin turnarse (sin semáforos), se pisarán los datos.
+:::
 
 Es el mecanismo IPC **más rápido**: los procesos comparten directamente páginas físicas mapeadas en sus espacios de direcciones virtuales, evitando copias al núcleo en cada lectura o escritura.
 
@@ -274,10 +310,10 @@ Cada entrada (`shmid`) en la tabla de memoria compartida almacena `struct shmid_
 
 ## 4. Mecanismos de sincronización tradicionales en el núcleo
 
-Usados exclusivamente por el núcleo en sistemas **monoprocesador**:
+Usados exclusivamente por el núcleo en sistemas **monoprocesador** (donde solo una CPU ejecuta código del núcleo en cada instante):
 
 1. **Núcleo no expropiable**: un proceso ejecutándose en modo núcleo continúa aunque expire su cuanto hasta que vuelve a modo usuario o entra en estado dormido. Así protege las estructuras del núcleo entre llamadas al sistema.
-2. **Bloqueo (enmascaramiento) de interrupciones**: un proceso en modo núcleo sí puede ser interrumpido. Cuando código del núcleo y un manipulador de interrupciones comparten estructuras (p. ej., cola de buffers de disco), el núcleo **eleva el `npi`** antes de la sección crítica y lo restaura al salir.
+2. **Bloqueo (enmascaramiento) de interrupciones**: un proceso en modo núcleo sí puede ser interrumpido por hardware. Cuando código del núcleo y un manipulador de interrupciones comparten estructuras (p. ej., cola de buffers de disco), el núcleo **eleva el `npi`** antes de la sección crítica y lo restaura al salir.
 3. **Indicadores `bloqueado` y `deseado`**: permiten mantener exclusión mutua sobre un recurso aunque el proceso entre en estado **dormido** (p. ej., esperando E/S de disco sobre un buffer).
    * Al solicitar el recurso: si `bloqueado` está libre, se activa y se usa. Si está activo, el segundo proceso activa **`deseado`** y duerme.
    * Al liberar el recurso: se desactiva `bloqueado`; si `deseado` está activo, despierta a los procesos dormidos, que vuelven a comprobar `bloqueado`.
@@ -332,7 +368,9 @@ Garantizan operaciones atómicas incluso en multiprocesador. Tres patrones de us
 
 ### 6.2 Cerrojos con bucle de espera (*Spin locks*)
 
-Primitiva de bajo nivel con **espera ocupada**: variable escalar (`0` = libre, `1` = cerrado) manipulada con una instrucción atómica hardware **`test_and_set`**:
+Si un semáforo es dormir esperando a que te llamen, un *spin lock* es **quedarse en la puerta preguntando sin parar «¿ya?, ¿ya?, ¿ya?»**. Compensa únicamente cuando sabes que el ocupante va a tardar microsegundos en salir.
+
+Es una primitiva de bajo nivel con **espera ocupada**: una variable escalar (`0` = libre, `1` = cerrado) manipulada mediante una instrucción atómica hardware **`test_and_set`**:
 
 ```c
 void spin_lock(spinlock_t *s) {
@@ -352,7 +390,20 @@ void spin_unlock(spinlock_t *s) {
 
 Mecanismo asociado a un **predicado lógico** sobre un dato compartido, útil para **esperar un evento** (p. ej., un servidor esperando peticiones en una cola no vacía).
 
-Para evitar perder notificaciones entre la comprobación del predicado y el bloqueo del proceso, la función `wait(cerrojo)` recibe un cerrojo y **atómicamente bloquea al proceso y abre el cerrojo**. Cuando ocurre el evento y el proceso despierta, `wait()` **vuelve a cerrar el cerrojo antes de retornar**.
+Para evitar perder notificaciones entre la comprobación del predicado y el bloqueo del proceso, la función `wait(lock)` recibe un cerrojo y **atómicamente bloquea al proceso y abre el cerrojo**. Cuando ocurre el evento y el proceso despierta, `wait()` **vuelve a cerrar el cerrojo antes de retornar**.
+
+```c
+/* Mini-patrón estándar con variable de condición */
+spin_lock(&lock);
+while (!condicion_cumplida()) {
+    wait(&lock); /* Libera lock y duerme atómicamente; al despertar, lo readquiere */
+}
+/* Aquí tienes exclusión mutua y la condición es verdadera */
+procesar_evento();
+spin_unlock(&lock);
+```
+
+*(Nota: se usa siempre `while` y no `if` porque entre el despertar y la readquisición del cerrojo otro proceso podría haber consumido el recurso y vuelto falsa la condición).*
 
 ***
 
@@ -378,107 +429,146 @@ En el libro original existe un desfase de numeración a partir de la pregunta **
 
 ### 6A) Describe las principales limitaciones que presentan las señales.
 
-> **Respuesta oficial (6A):** Como mecanismo IPC, las señales poseen varias limitaciones:
->
-> * Las señales resultan costosas en relación con las tareas que suponen para el sistema. El proceso que envía la señal debe realizar una llamada al sistema; el núcleo debe interrumpir al proceso receptor y manipular la pila de usuario de dicho proceso, para invocar al manipulador de la señal y posteriormente poder retomar la ejecución del proceso interrumpido.
-> * Tienen un ancho de banda limitado, ya que solamente existen 32 tipos de señales distintas.
-> * Una señal puede transportar una cantidad limitada de información.
+:::note[Respuesta oficial]
+Como mecanismo IPC, las señales poseen varias limitaciones:
+
+* Las señales resultan costosas en relación con las tareas que suponen para el sistema. El proceso que envía la señal debe realizar una llamada al sistema; el núcleo debe interrumpir al proceso receptor y manipular la pila de usuario de dicho proceso, para invocar al manipulador de la señal y posteriormente poder retomar la ejecución del proceso interrumpido.
+* Tienen un ancho de banda limitado, ya que solamente existen 32 tipos de señales distintas.
+* Una señal puede transportar una cantidad limitada de información.
+
+:::
 
 ### 6B) Describe las principales limitaciones que presentan las tuberías.
 
-> **Respuesta oficial (6B):** Como mecanismo IPC, las tuberías proporcionan una forma eficiente de transferir datos de un proceso a otro. Sin embargo poseen algunas limitaciones importantes:
->
-> * Una tubería no puede ser utilizada para transmitir datos a múltiples procesos receptores de forma simultánea, ya que al leer los datos de la tubería estos son borrados.
-> * Si existen varios procesos que desean leer en un extremo de la tubería, un proceso que escriba en el otro extremo no puede dirigir los datos a un proceso en concreto. Asimismo, si existen varios procesos que desean escribir en la tubería, no existe forma de determinar cuál de ellos envía los datos.
-> * Si un proceso envía varios mensajes de diferente longitud en una sola operación de escritura en la tubería, el proceso que lee el otro extremo de la tubería no puede determinar cuántos mensajes han sido enviados, o dónde termina un mensaje y dónde empieza el otro, ya que los datos en la tubería son tratados como un flujo de bytes no estructurados.
+:::note[Respuesta oficial]
+Como mecanismo IPC, las tuberías proporcionan una forma eficiente de transferir datos de un proceso a otro. Sin embargo poseen algunas limitaciones importantes:
+
+* Una tubería no puede ser utilizada para transmitir datos a múltiples procesos receptores de forma simultánea, ya que al leer los datos de la tubería estos son borrados.
+* Si existen varios procesos que desean leer en un extremo de la tubería, un proceso que escriba en el otro extremo no puede dirigir los datos a un proceso en concreto. Asimismo, si existen varios procesos que desean escribir en la tubería, no existe forma de determinar cuál de ellos envía los datos.
+* Si un proceso envía varios mensajes de diferente longitud en una sola operación de escritura en la tubería, el proceso que lee el otro extremo de la tubería no puede determinar cuántos mensajes han sido enviados, o dónde termina un mensaje y dónde empieza el otro, ya que los datos en la tubería son tratados como un flujo de bytes no estructurados.
+
+:::
 
 ### 6C) Explica las principales ventajas y desventajas que presentan los ficheros FIFO frente a las tuberías sin nombre.
 
-> **Respuesta oficial (6C):** Los ficheros FIFO poseen las siguientes ventajas sobre las tuberías sin nombre:
->
-> * Tienen un nombre en el sistema de archivos.
-> * Pueden ser accedidos por procesos sin ninguna relación familiar.
-> * Son persistentes, es decir, continúan existiendo hasta que un proceso los desenlaza explícitamente usando la llamada al sistema `unlink`. Por tanto son útiles para mantener datos que deban sobrevivir a los usuarios activos.
->
-> Asimismo, poseen las siguientes desventajas:
->
-> * Deben ser borrados de forma explícita cuando no son usados.
-> * Son menos seguros que las tuberías, puesto que cualquier proceso con los privilegios adecuados puede acceder a ellos.
-> * Son difíciles de configurar y consumen más recursos.
+:::note[Respuesta oficial]
+Los ficheros FIFO poseen las siguientes ventajas sobre las tuberías sin nombre:
+
+* Tienen un nombre en el sistema de archivos.
+* Pueden ser accedidos por procesos sin ninguna relación familiar.
+* Son persistentes, es decir, continúan existiendo hasta que un proceso los desenlaza explícitamente usando la llamada al sistema `unlink`. Por tanto son útiles para mantener datos que deban sobrevivir a los usuarios activos.
+
+Asimismo, poseen las siguientes desventajas:
+
+* Deben ser borrados de forma explícita cuando no son usados.
+* Son menos seguros que las tuberías, puesto que cualquier proceso con los privilegios adecuados puede acceder a ellos.
+* Son difíciles de configurar y consumen más recursos.
+
+:::
 
 ### 6D) Describe cómo es el tratamiento de la operación de lectura en las tuberías.
 
-> **Respuesta oficial (6D):** El tratamiento de la operación distingue dos casos:
->
-> * Si el tamaño requerido es mayor que la cantidad de datos existentes actualmente en la tubería, el núcleo lee los datos que están disponibles y retorna el número de bytes leídos al proceso solicitante.
-> * Si no existe disponible ningún dato, el proceso receptor se bloqueará hasta que otro proceso escriba en la tubería. La especificación de la opción `O_NDELAY` *(en el texto figura en `mknod`, aunque en POSIX/SVR4 `O_NDELAY`/`O_NONBLOCK` se pasa realmente al abrir el FIFO con `open()`)* pone a la tubería en modo no bloqueante, es decir, las lecturas y escrituras se completarán sin bloquear, transfiriendo tantos datos como sea posible.
+:::note[Respuesta oficial]
+El tratamiento de la operación distingue dos casos:
+
+* Si el tamaño requerido es mayor que la cantidad de datos existentes actualmente en la tubería, el núcleo lee los datos que están disponibles y retorna el número de bytes leídos al proceso solicitante.
+* Si no existe disponible ningún dato, el proceso receptor se bloqueará hasta que otro proceso escriba en la tubería. La especificación de la opción `O_NDELAY` *(en el texto figura en `mknod`, aunque en POSIX/SVR4 `O_NDELAY`/`O_NONBLOCK` se pasa realmente al abrir el FIFO con `open()`)* pone a la tubería en modo no bloqueante, es decir, las lecturas y escrituras se completarán sin bloquear, transfiriendo tantos datos como sea posible.
+
+:::
 
 ### 6E) Explica brevemente qué es una llave numérica.
 
-> **Respuesta oficial (6E):** Cada entrada de una tabla de un determinado tipo de mecanismo IPC tiene una llave numérica, que permite controlar el acceso a dicha instancia del mecanismo IPC. La llamada al sistema `ftok` permite a un usuario crear una llave. Su sintaxis es la siguiente:
-> `resultado=ftok(ruta,letra);`
-> Esta llamada tiene dos parámetros de entrada, `ruta` que es la ruta de acceso de un fichero que ya debe estar creado y `letra` que es un carácter. Si la llamada se ejecuta con éxito en `resultado`, que es una variable del tipo predefinido `key_t`, se almacenará una llave. En caso de error en `resultado` se almacenará el valor `-1`.
-> En general `ftok` produce una llave de 32 bits combinando el parámetro `letra` con el número del nodo-i del fichero del parámetro `ruta` y con el número de dispositivo del sistema de archivos al que pertenece este fichero.
+:::note[Respuesta oficial]
+Cada entrada de una tabla de un determinado tipo de mecanismo IPC tiene una llave numérica, que permite controlar el acceso a dicha instancia del mecanismo IPC. La llamada al sistema `ftok` permite a un usuario crear una llave. Su sintaxis es la siguiente:
+`resultado=ftok(ruta,letra);`
+Esta llamada tiene dos parámetros de entrada, `ruta` que es la ruta de acceso de un fichero que ya debe estar creado y `letra` que es un carácter. Si la llamada se ejecuta con éxito en `resultado`, que es una variable del tipo predefinido `key_t`, se almacenará una llave. En caso de error en `resultado` se almacenará el valor `-1`.
+En general `ftok` produce una llave de 32 bits combinando el parámetro `letra` con el número del nodo-i del fichero del parámetro `ruta` y con el número de dispositivo del sistema de archivos al que pertenece este fichero.
+
+*(Nota técnica: aunque el texto oficial del libro denomina a `ftok()` «llamada al sistema», en realidad es una **función de la biblioteca estándar C** definida en `<sys/ipc.h>`).*
+
+:::
 
 ### 6F) Explica la llamada al sistema `semget` en los semáforos.
 
-> **Respuesta oficial (6F):** La llamada al sistema `semget` crea u obtiene un array o conjunto de semáforos. Su sintaxis es:
-> `semid=semget(key,count,flags);`
-> donde `key` es una llave numérica del tipo predefinido `key_t` o bien la constante `IPC_PRIVATE`, `count` es el número entero de semáforos del conjunto o array asociados a `key` y `flags` es una máscara de indicadores (máscara de bits). Estos indicadores permiten especificar, de forma similar a como se hace para los ficheros, los permisos de acceso al conjunto de semáforos. Asimismo en `flags` también se pueden introducir los indicadores `IPC_CREAT` e `IPC_EXCL`.
-> Si la llamada al sistema `semget` se ejecuta con éxito entonces en `semid` se almacenará el identificador entero de un array o conjunto de `count` semáforos asociados a la llave `key`. Si no existe un conjunto de semáforos asociado a la llave la orden fallará y en `semid` se almacenará el valor `-1` a menos que se haya realizado con el indicador `IPC_CREAT` de `flags` activo, lo que fuerza a crear un nuevo conjunto de semáforos. También se crea un nuevo conjunto de semáforos si el parámetro `key` se configura al valor `IPC_PRIVATE`.
+:::note[Respuesta oficial]
+La llamada al sistema `semget` crea u obtiene un array o conjunto de semáforos. Su sintaxis es:
+`semid=semget(key,count,flags);`
+donde `key` es una llave numérica del tipo predefinido `key_t` o bien la constante `IPC_PRIVATE`, `count` es el número entero de semáforos del conjunto o array asociados a `key` y `flags` es una máscara de indicadores (máscara de bits). Estos indicadores permiten especificar, de forma similar a como se hace para los ficheros, los permisos de acceso al conjunto de semáforos. Asimismo en `flags` también se pueden introducir los indicadores `IPC_CREAT` e `IPC_EXCL`.
+Si la llamada al sistema `semget` se ejecuta con éxito entonces en `semid` se almacenará el identificador entero de un array o conjunto de `count` semáforos asociados a la llave `key`. Si no existe un conjunto de semáforos asociado a la llave la orden fallará y en `semid` se almacenará el valor `-1` a menos que se haya realizado con el indicador `IPC_CREAT` de `flags` activo, lo que fuerza a crear un nuevo conjunto de semáforos. También se crea un nuevo conjunto de semáforos si el parámetro `key` se configura al valor `IPC_PRIVATE`.
+:::
 
 ### *(Adicional en Apéndice A — 6G)* ¿Cómo se implementa un mensaje?
 
-> **Respuesta oficial (Apéndice A, 6G):** De forma general un mensaje se implementa mediante una estructura que consta de dos campos: el tipo del mensaje y el texto o cuerpo del mensaje. El tipo del mensaje es un entero positivo que permite identificar al mensaje de acuerdo con una tipificación previamente establecida por el programador. Por su parte, el texto del mensaje es un array de caracteres que contiene el mensaje propiamente dicho.
+:::note[Respuesta oficial]
+*(Apéndice A, 6G)* De forma general un mensaje se implementa mediante una estructura que consta de dos campos: el tipo del mensaje y el texto o cuerpo del mensaje. El tipo del mensaje es un entero positivo que permite identificar al mensaje de acuerdo con una tipificación previamente establecida por el programador. Por su parte, el texto del mensaje es un array de caracteres que contiene el mensaje propiamente dicho.
+:::
 
 ### 6G) ¿Qué estructuras de datos mantiene el núcleo para implementar las colas de mensajes?
 
-> **Respuesta oficial (Apéndice A, 6H):** El núcleo mantiene básicamente tres tipos de estructuras de datos para implementar las colas de mensajes: la tabla de colas de mensajes, la lista enlazada de cabeceras de mensajes asociadas a una cola y un área de datos.
+:::note[Respuesta oficial]
+*(Apéndice A, 6H)* El núcleo mantiene básicamente tres tipos de estructuras de datos para implementar las colas de mensajes: la tabla de colas de mensajes, la lista enlazada de cabeceras de mensajes asociadas a una cola y un área de datos.
+:::
 
 ### 6H) Enumera las acciones que realiza el núcleo en la llamada al sistema `msgsnd`.
 
-> **Respuesta oficial (Apéndice A, 6I):** Cuando se realiza la llamada al sistema `msgsnd` el núcleo realiza la siguiente secuencia de acciones:
->
-> * Comprueba que el proceso emisor tiene permiso de escritura para la cola `msqid`.
-> * Comprueba que la longitud del mensaje no excede los límites del sistema y que no contiene demasiados bytes.
-> * Comprueba que el tipo de mensaje es un entero positivo.
-> * Si todas las comprobaciones anteriores son superadas con éxito, asigna espacio para el mensaje en el área de datos del núcleo y copia los datos desde el espacio de direcciones del usuario al espacio de direcciones del núcleo.
-> * Asigna una cabecera de mensaje y la coloca al final de la lista enlazada de cabeceras de mensajes de la cola de mensajes `msqid`.
-> * Salva el tipo de mensaje y su tamaño en la cabecera del mensaje.
-> * Configura la cabecera del mensaje para que apunte al texto de mensaje en el área de datos del núcleo.
-> * Actualiza varios campos de tipo estadístico en la entrada de la tabla de colas asignada a la cola `msqid`.
-> * El núcleo despierta a los procesos que estaban dormidos esperando por la llegada de un mensaje en dicha cola.
-> * Si el número de bytes en la cola excede el límite de la cola, el proceso emisor dormirá hasta que otros mensajes sean eliminados de la cola.
-> * Si el proceso estableció en su llamada a `msgsnd` (indicador `IPC_NOWAIT` del campo `msgflags`) que no desea esperar, entonces la llamada devolverá el valor `-1`.
+:::note[Respuesta oficial]
+*(Apéndice A, 6I)* Cuando se realiza la llamada al sistema `msgsnd` el núcleo realiza la siguiente secuencia de acciones:
+
+* Comprueba que el proceso emisor tiene permiso de escritura para la cola `msqid`.
+* Comprueba que la longitud del mensaje no excede los límites del sistema y que no contiene demasiados bytes.
+* Comprueba que el tipo de mensaje es un entero positivo.
+* Si todas las comprobaciones anteriores son superadas con éxito, asigna espacio para el mensaje en el área de datos del núcleo y copia los datos desde el espacio de direcciones del usuario al espacio de direcciones del núcleo.
+* Asigna una cabecera de mensaje y la coloca al final de la lista enlazada de cabeceras de mensajes de la cola de mensajes `msqid`.
+* Salva el tipo de mensaje y su tamaño en la cabecera del mensaje.
+* Configura la cabecera del mensaje para que apunte al texto de mensaje en el área de datos del núcleo.
+* Actualiza varios campos de tipo estadístico en la entrada de la tabla de colas asignada a la cola `msqid`.
+* El núcleo despierta a los procesos que estaban dormidos esperando por la llegada de un mensaje en dicha cola.
+* Si el número de bytes en la cola excede el límite de la cola, el proceso emisor dormirá hasta que otros mensajes sean eliminados de la cola.
+* Si el proceso estableció en su llamada a `msgsnd` (indicador `IPC_NOWAIT` del campo `msgflags`) que no desea esperar, entonces la llamada devolverá el valor `-1`.
+
+*(Nota sobre el orden: el Apéndice A lista los dos últimos puntos sobre el límite de bytes de la cola al final fuera de orden; cronológicamente, como se detalla en el apartado 3.3, esa comprobación y el posible bloqueo/error con `IPC_NOWAIT` ocurren **antes** de asignar memoria en el núcleo, copiar el mensaje, encolarlo y despertar a los lectores).*
+
+:::
 
 ### 6I) ¿En qué consiste la llamada al sistema `msgrcv`?
 
-> **Respuesta oficial (Apéndice A, 6J):** La llamada al sistema `msgrcv` permite que un proceso pueda extraer un mensaje de una determinada cola de mensajes. Su sintaxis es:
-> `resultado=msgrcv(msqid,&buffer,msgsz,msgtipo,msgflags);`
-> donde `msqid` es un identificador de una cola de mensajes, `buffer` es la variable del espacio de direcciones del usuario donde se va a almacenar el mensaje, `msgsz` es la longitud del texto del mensaje en bytes, `msgtipo` indica el tipo del mensaje que se desea extraer y `msgflags` es una máscara de indicadores que permite especificar el comportamiento del proceso receptor en caso de que no pueda extraerse ningún mensaje del tipo especificado. Si la llamada al sistema tiene éxito en `resultado` se almacenará el número de bytes del mensaje recibido (este número no incluye los bytes asociados al tipo de mensaje). En caso de error en `resultado` se almacenará el valor `-1`.
+:::note[Respuesta oficial]
+*(Apéndice A, 6J)* La llamada al sistema `msgrcv` permite que un proceso pueda extraer un mensaje de una determinada cola de mensajes. Su sintaxis es:
+`resultado=msgrcv(msqid,&buffer,msgsz,msgtipo,msgflags);`
+donde `msqid` es un identificador de una cola de mensajes, `buffer` es la variable del espacio de direcciones del usuario donde se va a almacenar el mensaje, `msgsz` es la longitud del texto del mensaje en bytes, `msgtipo` indica el tipo del mensaje que se desea extraer y `msgflags` es una máscara de indicadores que permite especificar el comportamiento del proceso receptor en caso de que no pueda extraerse ningún mensaje del tipo especificado. Si la llamada al sistema tiene éxito en `resultado` se almacenará el número de bytes del mensaje recibido (este número no incluye los bytes asociados al tipo de mensaje). En caso de error en `resultado` se almacenará el valor `-1`.
+:::
 
 ### 6J) Explica en qué consiste la llamada `shmat`.
 
-> **Respuesta oficial (Apéndice A, 6K):** Antes de que un proceso pueda usar la región de memoria compartida `shmid`, es necesario asignarle un espacio de direcciones virtuales de dicho proceso. Esto es lo que se conoce como unirse o enlazarse al segmento de memoria compartida.
-> La llamada `shmat` asigna un espacio de direcciones virtuales al segmento de memoria cuyo identificador `shmid` ha sido dado por `shmget`. Por lo tanto `shmat` enlaza una región de memoria compartida de la tabla de regiones con el espacio de direcciones de un proceso.
-> La llamada al sistema `shmat` tiene la siguiente sintaxis:
-> `resultado=shmat(shmid,shmdir,shmflags);`
+:::note[Respuesta oficial]
+*(Apéndice A, 6K)* Antes de que un proceso pueda usar la región de memoria compartida `shmid`, es necesario asignarle un espacio de direcciones virtuales de dicho proceso. Esto es lo que se conoce como unirse o enlazarse al segmento de memoria compartida.
+La llamada `shmat` asigna un espacio de direcciones virtuales al segmento de memoria cuyo identificador `shmid` ha sido dado por `shmget`. Por lo tanto `shmat` enlaza una región de memoria compartida de la tabla de regiones con el espacio de direcciones de un proceso.
+La llamada al sistema `shmat` tiene la siguiente sintaxis:
+`resultado=shmat(shmid,shmdir,shmflags);`
+:::
 
 ### 6K) Explica en qué consiste la no expropiabilidad del núcleo.
 
-> **Respuesta oficial (Apéndice A, 6L):** El núcleo no expropiable es un mecanismo de sincronización tradicional. En multiprogramación, la primera medida de seguridad que utiliza UNIX es asegurar la no expropiabilidad del núcleo. Es decir, cualquier proceso ejecutándose en modo núcleo continuará ejecutándose, incluso aunque su cuanto haya expirado, hasta que vuelva a modo usuario o entre en el estado dormido en espera de algún recurso que se encuentra ocupado. Esto permite al código del núcleo manipular las estructuras de datos sin necesidad de bloquearlas, sabiendo que ningún otro proceso podrá acceder a ellas hasta que el proceso actual haya terminado de utilizarlas y esté listo para ceder el núcleo en un estado consistente.
+:::note[Respuesta oficial]
+*(Apéndice A, 6L)* El núcleo no expropiable es un mecanismo de sincronización tradicional. En multiprogramación, la primera medida de seguridad que utiliza UNIX es asegurar la no expropiabilidad del núcleo. Es decir, cualquier proceso ejecutándose en modo núcleo continuará ejecutándose, incluso aunque su cuanto haya expirado, hasta que vuelva a modo usuario o entre en el estado dormido en espera de algún recurso que se encuentra ocupado. Esto permite al código del núcleo manipular las estructuras de datos sin necesidad de bloquearlas, sabiendo que ningún otro proceso podrá acceder a ellas hasta que el proceso actual haya terminado de utilizarlas y esté listo para ceder el núcleo en un estado consistente.
+:::
 
 ### 6L) ¿Qué limitaciones presenta la llamada `ptrace`?
 
-> **Respuesta oficial (Apéndice A, 6M):** Aunque `ptrace` ha permitido el desarrollo de muchos depuradores, tiene varios inconvenientes y limitaciones:
->
-> * Un proceso solo puede controlar la ejecución de su hijo. Si este hijo crea otro proceso, el depurador no puede controlar la ejecución de este nuevo proceso o sus descendientes.
-> * `ptrace` es extremadamente ineficiente, requiere de varios cambios de contexto para transferir una sola palabra desde el hijo al padre. Estos cambios de contexto son necesarios porque el depurador no tiene acceso directo al espacio de direcciones del hijo.
-> * Un depurador no puede seguir a un proceso que ya se está ejecutando, puesto que el hijo primero necesita llamar a `ptrace` para informar al núcleo de que desea ser seguido.
->
-> Durante mucho tiempo, `ptrace` era la única herramienta para depurar programas. Los sistemas UNIX modernos tales como SVR4 o Solaris suministran servicios de depuración más eficientes.
+:::note[Respuesta oficial]
+*(Apéndice A, 6M)* Aunque `ptrace` ha permitido el desarrollo de muchos depuradores, tiene varios inconvenientes y limitaciones:
+
+* Un proceso solo puede controlar la ejecución de su hijo. Si este hijo crea otro proceso, el depurador no puede controlar la ejecución de este nuevo proceso o sus descendientes.
+* `ptrace` es extremadamente ineficiente, requiere de varios cambios de contexto para transferir una sola palabra desde el hijo al padre. Estos cambios de contexto son necesarios porque el depurador no tiene acceso directo al espacio de direcciones del hijo.
+* Un depurador no puede seguir a un proceso que ya se está ejecutando, puesto que el hijo primero necesita llamar a `ptrace` para informar al núcleo de que desea ser seguido.
+
+Durante mucho tiempo, `ptrace` era la única herramienta para depurar programas. Los sistemas UNIX modernos tales como SVR4 o Solaris suministran servicios de depuración más eficientes.
+
+:::
 
 ### 6M) Explica qué es un cerrojo con bucle de espera y cuáles son sus principales ventajas.
 
-> **Respuesta oficial (Apéndice A, 6N):** Un cerrojo con bucle de espera (*spin lock*) es una primitiva muy simple que permite el acceso en exclusiva a un recurso. Si un recurso está protegido por un cerrojo, un proceso intentando acceder a un recurso no disponible estará ejecutando un bucle, lo que se denomina espera ocupada, hasta que el recurso esté disponible. Un cerrojo suele ser una variable escalar que vale `0` si el recurso está disponible y que vale `1` si el recurso no está disponible. Poner a `1` el cerrojo significa "cerrar el cerrojo" y ponerlo a `0` significa "abrir el cerrojo". La variable es manipulada usando un bucle sobre una instrucción atómica del tipo comprobar-configurar.
-> La mayor ventaja de los cerrojos es que son muy económicos en cuanto a tiempo de ejecución. Cuando no hay disputa por un cerrojo, tanto la operación de cierre como la de apertura típicamente requieren únicamente una instrucción cada una. Resultan ideales para estructuras de datos de uso exclusivo que necesitan ser accedidas rápidamente, como por ejemplo la eliminación de un elemento en una lista doblemente enlazada o mientras se realiza una operación del tipo carga-modificación-almacenamiento de una variable. Por tanto, los cerrojos son utilizados para proteger aquellas estructuras de datos que no necesitaban de protección en un sistema monoprocesador. Los semáforos utilizan un cerrojo para garantizar la atomicidad de sus operaciones.
+:::note[Respuesta oficial]
+*(Apéndice A, 6N)* Un cerrojo con bucle de espera (*spin lock*) es una primitiva muy simple que permite el acceso en exclusiva a un recurso. Si un recurso está protegido por un cerrojo, un proceso intentando acceder a un recurso no disponible estará ejecutando un bucle, lo que se denomina espera ocupada, hasta que el recurso esté disponible. Un cerrojo suele ser una variable escalar que vale `0` si el recurso está disponible y que vale `1` si el recurso no está disponible. Poner a `1` el cerrojo significa "cerrar el cerrojo" y ponerlo a `0` significa "abrir el cerrojo". La variable es manipulada usando un bucle sobre una instrucción atómica del tipo comprobar-configurar.
+La mayor ventaja de los cerrojos es que son muy económicos en cuanto a tiempo de ejecución. Cuando no hay disputa por un cerrojo, tanto la operación de cierre como la de apertura típicamente requieren únicamente una instrucción cada una. Resultan ideales para estructuras de datos de uso exclusivo que necesitan ser accedidas rápidamente, como por ejemplo la eliminación de un elemento en una lista doblemente enlazada o mientras se realiza una operación del tipo carga-modificación-almacenamiento de una variable. Por tanto, los cerrojos son utilizados para proteger aquellas estructuras de datos que no necesitaban de protección en un sistema monoprocesador. Los semáforos utilizan un cerrojo para garantizar la atomicidad de sus operaciones.
+:::

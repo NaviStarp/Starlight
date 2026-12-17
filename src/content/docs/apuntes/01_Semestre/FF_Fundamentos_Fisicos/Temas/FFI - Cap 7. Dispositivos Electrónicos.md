@@ -66,7 +66,7 @@ Analiza **dos valores extremos** de la entrada $v_i = \pm V_m$ (suponiendo diodo
 1. **Semiciclo positivo ($v_i = +V_m$):** mira si el diodo queda en directa (conduce) o en inversa (abierto). Si conduce como cortocircuito en serie con $R$, $v_o = v_i$ (o $v_i \pm V$ si hay pila en la rama); si está en paralelo hacia tierra/pila $V$, fija $v_o = V$ (¡recorta la cresta!).
 2. **Semiciclo negativo ($v_i = -V_m$):** repite exactamente igual.
 3. **Compruébalo en $v_i = 0$:** si hay una pila $V$ en serie con el diodo en paralelo (*2025 Sep*, circuito 2), el diodo solo conduce cuando la tensión supera $V$; mientras tanto, ¡$v_o = v_i$!
-   *(Nota sobre el caso 3 de 2025 Sep: si el diodo está con la pila $V$ ayudando a conducir en la rama serie — o desplazando el umbral a $v_i > -V$ — conduce desde $v_i = -V$ hacia arriba, dando salida de $0$ a $V_m+V$ en los picos según la orientación de la pila).*
+   *(Nota sobre los circuitos 3 y 4 de 2025 Sep: en el circuito 3 la pila $V$ se opone a $v_i$ y conduce desde $v_i > V$, dando salida de $0$ a $V_m - V$; en el circuito 4 la pila $V$ ayuda a conducir desplazando el umbral a $v_i > -V$, dando salida de $0$ a $V_m + V$, correspondiente a la gráfica 3).*
 
 :::
 

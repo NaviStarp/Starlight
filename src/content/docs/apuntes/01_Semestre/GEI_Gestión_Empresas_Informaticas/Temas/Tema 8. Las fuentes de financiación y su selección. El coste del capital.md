@@ -19,6 +19,13 @@ tags:
 
 # Tema 8. Las fuentes de financiación y su selección. El coste del capital
 
+:::note[¿De qué va este tema?]
+En el tema anterior aprendimos a elegir inversiones rentables; aquí damos la vuelta a la moneda para ver **de dónde sacar el dinero** para pagarlas y **cuánto nos cuesta** cada fuente (préstamos, crédito de proveedores, acciones o beneficios retenidos). La idea central es sencilla: ninguna inversión merece la pena si rinde menos de lo que cuesta financiarla.
+
+🎧 [Podcast EP08](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep08---las-fuentes-de-financiación-y-su-selección-el-coste-del-capital) · ⚡ [Guía Rápida de Examen](/apuntes/01_semestre/gei_gestión_empresas_informaticas/notas/guia_rapida_examen) · 🗺️ [MOC](/apuntes/01_semestre/gei_gestión_empresas_informaticas/moc)
+
+:::
+
 :::note[Fuente base]
 Apuntes elaborados a partir de `Resumen Tema 08.pdf`.
 :::
@@ -27,9 +34,9 @@ Apuntes elaborados a partir de `Resumen Tema 08.pdf`.
 
 ## 1. Concepto y clasificación de las fuentes de financiación
 
-La **financiación** es la consecución de los medios financieros necesarios para realizar inversiones. Las decisiones de financiación e inversión se condicionan mutuamente y determinan la rentabilidad, el riesgo y el valor de las acciones.
+La **financiación** consiste en conseguir los medios financieros necesarios para llevar a cabo las inversiones de la empresa. Financiación e inversión son dos caras de la misma moneda: se condicionan mutuamente y juntas determinan la rentabilidad, el riesgo y el valor de las acciones.
 
-Las fuentes financieras se clasifican según tres criterios: **duración** ($C_P$ o $P_C$), **titularidad** ($K$ propios o $D$ ajenos) y **procedencia** ($E$ externos o $I$ internos):
+Para ordenar las fuentes financieras se utilizan tres criterios clásicos: **duración** ($C_P$ o $P_C$), **titularidad** ($K$ propios o $D$ ajenos) y **procedencia** ($E$ externos o $I$ internos):
 
 | Fuente financiera                      | Duración                      | Titularidad   | Procedencia    |
 | -------------------------------------- | ----------------------------- | ------------- | -------------- |
@@ -39,23 +46,27 @@ Las fuentes financieras se clasifican según tres criterios: **duración** ($C_P
 | **Otras deudas a medio y largo plazo** | Capitales permanentes ($C_P$) | Ajenos ($D$)  | Externos ($E$) |
 | **Deudas a corto plazo**               | Pasivo a corto plazo ($P_C$)  | Ajenos ($D$)  | Externos ($E$) |
 
-### Importancia del coste de capital
+:::note[Cuidado con la letra $D$ en este tema]
+En esta tabla clasificatoria, **$D$** significa **recursos ajenos (Deudas)**, frente a $K$ (capitales propios). En la Sección 3 (crédito comercial), en cambio, **$D$** se reutiliza para indicar los **días de aplazamiento** del pago al proveedor; y en la Sección 5 ($WACC$), el valor de mercado de la deuda se denota con **$B$**.
+:::
 
-1. **Selección de inversiones**: la rentabilidad requerida nunca puede ser inferior al coste de su financiación.
-2. **Nivel de endeudamiento**: el endeudamiento eleva la $RF$ (y el valor de la acción) **solo cuando la rentabilidad operativa ($RE$) es mayor que el coste de las deudas**.
-3. **Selección de fuentes**: son preferibles las fuentes financieras menos costosas.
+### ¿Por qué es vital calcular el coste del capital?
+
+1. **Selección de inversiones**: la rentabilidad exigida a un proyecto nunca puede ser inferior al coste de financiarlo.
+2. **Nivel de endeudamiento**: pedir deuda solo eleva la rentabilidad financiera ($RF$) y el valor de la acción **cuando la rentabilidad económica ($RE$) supera al coste de las deudas** (apalancamiento positivo).
+3. **Selección de fuentes**: a igualdad de condiciones, siempre preferiremos las fuentes financieras más baratas.
 
 ***
 
 ## 2. Cálculo general del coste de una fuente de financiación
 
-Si la empresa recibe $A$ u.m. y debe pagar sucesivamente $Q_1, Q_2, \dots, Q_n$:
+Piensa en una financiación como una inversión vista al revés: hoy **entra** dinero en caja ($A$ u.m.) y en el futuro **salen** pagos ($Q_1, Q_2, \dots, Q_n$):
 
 $$
 A \; / \; -Q_1 \; / \; -Q_2 \; / \; \dots \; / \; -Q_n
 $$
 
-El **coste de financiación ($k_f$)** es la tasa de descuento que iguala a cero el $VAN$ de los flujos:
+El **coste de financiación ($k_f$)** es exactamente la tasa de descuento que iguala a cero el $VAN$ de esa operación (es decir, la $TIR$ desde el punto de vista de quien devuelve el dinero):
 
 $$
 0 = A - \frac{Q_1}{1 + k_f} - \frac{Q_2}{(1 + k_f)^2} - \dots - \frac{Q_n}{(1 + k_f)^n}
@@ -63,35 +74,37 @@ $$
 
 ### 2.1 Préstamos y empréstitos
 
-$A$ es el principal neto de gastos y $Q_i$ los pagos de devolución e intereses. Sin gastos de intermediación ni impuestos, con emisión y reembolso por el nominal e intereses anuales, el coste coincide con el tipo de interés $i$.
+Aquí $A$ es el principal recibido **neto de gastos** (descontando comisiones iniciales) y $Q_i$ son las cuotas de devolución más intereses. Si no hay gastos de intermediación ni impuestos, la emisión y reembolso se hacen por el nominal y los intereses son anuales, el coste $k_i$ coincide directamente con el tipo de interés nominal $i$.
 
-* **Sistema americano**: cada año se pagan intereses $iA$ y al final se devuelve el principal $A$:
+* **Sistema americano**: cada año se pagan solo los intereses ($iA$) y en el último año se devuelve todo el principal junto con el último interés:
 
   $$
   A \; / \; -iA \; / \; -iA \; / \; \dots \; / \; -(iA + A) \implies 0 = A - iA\,a_{n\rceil k_i} - \frac{A}{(1+k_i)^n}
   $$
 
-* **Sistema de cuotas constantes**: en todos los períodos se abona una cuota fija $Q$ (disminuye progresivamente la parte de intereses y aumenta la de devolución del principal):
+* **Sistema de cuotas constantes (francés)**: todos los períodos se paga una misma cuota fija $Q$ (al principio la mayor parte de $Q$ son intereses y poco capital; al final casi todo es devolución de principal):
 
   $$
   A \; / \; -Q \; / \; -Q \; / \; \dots \; / \; -Q \implies 0 = A - Q\,a_{n\rceil k_i}
   $$
 
+*(Recuerda que $a_{n\rceil k_i} = \dfrac{1 - (1+k_i)^{-n}}{k_i}$ es el factor de actualización de una renta constante de $n$ términos al tipo $k_i$.)*
+
 ### 2.2 Efecto de los impuestos y de la inflación
 
-* **Impuestos**: los intereses y gastos financieros son **fiscalmente deducibles** en el Impuesto de Sociedades (tipo $t$). Por cada u.m. pagada en intereses se ahorran $t$ u.m. de impuestos:
+* **Impuestos (ahorro fiscal de la deuda)**: en el Impuesto sobre Sociedades (tipo impositivo $t$), los intereses y gastos financieros son **fiscalmente deducibles**. Por cada euro pagado de intereses, Hacienda nos cobra $t$ euros menos de impuestos, así que el coste efectivo neto se reduce a:
 
   $$
   k_i' = k_i(1 - t)
   $$
 
-* **Inflación ($g$)**: la inflación favorece a los deudores y perjudica a los acreedores. Relación entre coste aparente ($k_A$) y coste real ($k_R$):
+* **Inflación ($g$)**: cuando los precios suben, el dinero que devolvemos en el futuro vale menos que el que recibimos hoy; por tanto, la inflación favorece al deudor y perjudica al acreedor. La relación entre el **coste aparente ($k_A$)** y el **coste real ($k_R$)** es:
 
   $$
   k_R = \frac{k_A - g}{1 + g}
   $$
 
-* **Cálculo según valores de mercado**: conocida la cotización bursátil del título $P_i$ y sus pagos futuros $Q_1, \dots, Q_n$:
+* **Cálculo según valores de mercado**: si una obligación cotiza en bolsa al precio $P_i$ y promete unos pagos futuros $Q_1, \dots, Q_n$, su coste implícito $k_i$ se obtiene resolviendo:
 
   $$
   P_i = \sum_{t=1}^{n} \frac{Q_t}{(1 + k_i)^t}
@@ -101,28 +114,48 @@ $A$ es el principal neto de gastos y $Q_i$ los pagos de devolución e intereses.
 
 ## 3. El coste del crédito comercial
 
-Es la financiación concedida por proveedores al aplazar pagos $D$ días ofreciendo un descuento por pronto pago $s$ sobre el precio nominal $C$.
+Muchas veces un proveedor nos ofrece pagar en $D$ días el importe nominal $C$, o pagar hoy con un **descuento por pronto pago $s$**. Aunque parezca financiación «gratis», renunciar a ese descuento tiene un coste financiero oculto muy alto:
 
-* Precio al contado (verdadero precio): $C(1 - s)$.
-* Coste financiero por aplazar $D$ días: $sC$. Tipo de interés en el período de $D$ días:
+* **Precio al contado** (el verdadero valor del producto): $C(1 - s)$.
+* **Coste financiero por aplazar $D$ días**: el descuento que dejamos de aprovechar, $sC$.
+* **Tipo de interés en el período de $D$ días** ($h$):
 
   $$
   h = \frac{sC}{C(1 - s)} = \frac{s}{1 - s}
   $$
 
-:::note[Procedimiento correcto vs. incorrecto]
+Para compararlo con otras fuentes anuales, hay que anualizar $h$ usando capitalización compuesta sobre el **año comercial de 360 días**:
+
+:::note[Procedimiento correcto vs. incorrecto (y ojo al año de 360 días)]
 
 
 * **Incorrecto** (interés simple): $\dfrac{360}{D} h = \dfrac{360}{D}\cdot \dfrac{s}{1-s}$.
 * **Correcto** (tasa anual equivalente compuesta $k_c$): $k_c = (1 + h)^{360/D} - 1$.
 
+**Nota de examen**: en el crédito comercial (Tema 8) se emplea el **año comercial de 360 días**, a diferencia de los períodos medios de maduración del [Tema 6](/apuntes/01_semestre/gei_gestión_empresas_informaticas/temas/tema-6-elementos-financieros), donde se utilizan **365 días**.
+
 :::
 
-* **Con impuestos** (al aplazar, el descuento perdido reduce el beneficio fiscal en $s \cdot C \cdot t$, y la tasa anual neta es $k_c' = (1 + h')^{360/D} - 1$):
+* **Efecto fiscal con impuestos**: al aplazar el pago, pagamos el importe completo $C$ en lugar de $C(1-s)$; es decir, el descuento perdido $s \cdot C$ aumenta el gasto deducible, reduce la base imponible en $s \cdot C$ y genera un ahorro de impuestos de $s \cdot C \cdot t$. Por tanto, el coste neto tras impuestos es $sC(1-t)$, el tipo neto del período es:
 
   $$
   h' = \frac{sC(1 - t)}{C(1 - s)} = \frac{s(1 - t)}{1 - s} = h(1 - t)
   $$
+
+  y la **tasa anual equivalente neta** es $k_c' = (1 + h')^{360/D} - 1$.
+
+:::note[Mini-ejemplo numérico: crédito comercial]
+Un proveedor factura $C = 1\,000\,€$ a $D = 60$ días, pero ofrece un descuento por pronto pago del $s = 2\%$ ($0{,}02$). El Impuesto de Sociedades es $t = 25\%$ ($0{,}25$).
+
+1. **Sin impuestos**: si pagas hoy abonas $1\,000(1 - 0{,}02) = 980\,€$. Aplazar 60 días cuesta $20\,€$ sobre $980\,€$:
+   $h = \frac{0{,}02}{1 - 0{,}02} \approx 0{,}020408 \;(2{,}04\% \text{ en 60 días})$
+   $k_c = (1 + 0{,}020408)^{360/60} - 1 = (1{,}020408)^6 - 1 \approx 0{,}1288 \;(12{,}88\% \text{ anual})$
+2. **Con impuestos ($t = 25\%$)**: el descuento perdido de $20\,€$ ahorra $20 \cdot 0{,}25 = 5\,€$ de impuestos, así que el coste neto es $15\,€$:
+   $h' = h(1 - 0{,}25) = 0{,}020408 \cdot 0{,}75 \approx 0{,}015306$
+   $k_c' = (1 + 0{,}015306)^6 - 1 \approx 0{,}0954 \;(9{,}54\% \text{ anual neto})$
+   Fíjate en la lección práctica: ¡renunciar a un pequeño 2% a 60 días equivale a pedir un préstamo al 12,88% bruto!
+
+:::
 
 ***
 
@@ -130,45 +163,50 @@ Es la financiación concedida por proveedores al aplazar pagos $D$ días ofrecie
 
 ### 4.1 Emisión de acciones
 
-Las acciones tienen duración ilimitada y se remuneran con dividendos $d_t$. Si $k_e$ es la rentabilidad exigida por los accionistas, la cotización es:
+A diferencia de un préstamo, las acciones no vencen nunca (tienen duración ilimitada) y remuneran al socio mediante dividendos $d_t$. Si los accionistas exigen una rentabilidad $k_e$, el precio actual de la acción $P_e$ es el valor actualizado de todos sus dividendos futuros:
 
 $$
 P_e = \sum_{t=1}^{\infty} \frac{d_t}{(1 + k_e)^t}
 $$
 
-Si el dividendo anual es constante ($d_t = d$):
+Si el dividendo anual es constante ($d_t = d$), la serie geométrica infinita se simplifica a:
 
 $$
-P_e \to \frac{d}{k_e} \implies k_e = \frac{d}{P_e}
+P_e = \frac{d}{k_e} \implies k_e = \frac{d}{P_e}
 $$
 
 :::note[¿Por qué la emisión de acciones es más cara que la deuda?]
 
 
-1. Las acciones **no garantizan** pago de dividendos ni devolución de capital (mayor riesgo para el inversor).
+1. Las acciones **no garantizan** pago de dividendos ni devolución del capital (mayor riesgo para el inversor, que exige mayor rentabilidad).
 2. En caso de **quiebra**, primero cobran los acreedores y solo el remanente va a los accionistas.
 3. La cotización de las acciones **oscila mucho más** que la de las obligaciones.
-4. Los intereses de las deudas son **gastos deducibles**, mientras que los dividendos son reparto de beneficios (no deducibles).
+4. Los intereses de las deudas son **gastos deducibles**, mientras que los dividendos son reparto de beneficios (no reducen impuestos).
 
 :::
 
 ### 4.2 Autofinanciación y política de dividendos
 
-Si la empresa tiene $m$ u.m. de beneficio por acción y puede repartirlas ($R = P_e + m = \frac{d}{k_e} + m$) o retenerlas para invertir al rendimiento $r$ ($R' = \frac{d + r\cdot m}{k_e}$):
+La **autofinanciación** (beneficios retenidos en reservas) no es dinero «gratuito», porque tiene un coste de oportunidad para el accionista. Supongamos que la empresa obtiene $m$ u.m. de beneficio por acción:
+
+* **Si los reparte**: la riqueza del accionista es $R = P_e + m = \dfrac{d}{k_e} + m$.
+* **Si los retiene** para invertirlos internamente a una rentabilidad $r$: el dividendo futuro crece en $r \cdot m$, por lo que la nueva riqueza del accionista es $R' = \dfrac{d + r\cdot m}{k_e}$.
+
+Comparando ambas opciones:
 
 $$
 R' \ge R \iff \frac{d + rm}{k_e} \ge \frac{d}{k_e} + m \iff r \ge k_e
 $$
 
 * **Conclusión clave**: el **coste de los recursos propios es independiente de su procedencia** ($k_e$, tanto si vienen de nuevas acciones como de beneficios retenidos).
-* **Política óptima de dividendos**: repartir beneficios siempre que la rentabilidad esperada de las inversiones de la empresa ($r$) sea inferior a la requerida por los accionistas ($k_e$).
-* **Políticas prácticas de dividendos**: dividendo nominal constante; dividendo real constante; coeficiente de reparto estable $b$; combinaciones flexibles; dividendos variables según necesidades de inversión.
+* **Política óptima de dividendos**: repartir beneficios siempre que la rentabilidad esperada de las inversiones de la empresa ($r$) sea inferior a la requerida por los accionistas ($k_e$). Si $r > k_e$, conviene retenerlos e invertirlos en la empresa.
+* **Políticas prácticas de dividendos**: dividendo nominal constante; dividendo real constante; coeficiente de reparto estable $b$; combinaciones flexibles; y dividendos variables según necesidades de inversión.
 
 ***
 
 ## 5. El Coste Medio Ponderado del Capital ($WACC$ / $k_0$)
 
-Es la media aritmética ponderada de los costes de las distintas fuentes financieras, ponderando según sus **valores de mercado**:
+Cuando la empresa combina deuda y recursos propios, el coste global de su financiación es la media aritmética ponderada de ambos costes, usando como pesos sus **valores de mercado** (no los valores contables):
 
 $$
 k_0 = \frac{k_e S + k_i' B}{S + B}
@@ -177,6 +215,25 @@ $$
 donde:
 
 * $S$: valor de mercado de los recursos propios.
-* $k_e$: coste de los recursos propios.
+* $k_e$: coste de los recursos propios (sin ajuste fiscal).
 * $B$: valor de mercado de los recursos ajenos.
 * $k_i'$: coste anual de los recursos ajenos **neto de impuestos**.
+
+### Cuadro resumen: ¿qué fuente ajusta por $(1 - t)$ y cuál no?
+
+| Fuente de financiación      | ¿Ajusta por $(1 - t)$? | Motivo fiscal                                                | Fórmula de coste neto                          |
+| --------------------------- | ---------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| **Préstamos y empréstitos** | **Sí**                 | Los intereses y gastos financieros son gasto deducible.      | $k_i' = k_i(1 - t)$                            |
+| **Crédito comercial**       | **Sí**                 | El descuento perdido aumenta el gasto deducible en $sC$.     | $h' = h(1 - t)$, $k_c' = (1 + h')^{360/D} - 1$ |
+| **Emisión de acciones**     | **No**                 | Los dividendos son reparto de beneficio, no gasto deducible. | $k_e = d / P_e$ (div. constante)               |
+| **Autofinanciación**        | **No**                 | Mismo coste de oportunidad que las acciones ($k_e$).         | $k_e$                                          |
+
+:::note[Mini-ejemplo numérico: cálculo del WACC ( $k_0$)]
+Una empresa informática se financia con acciones cuyo valor de mercado es $S = 600\,000\,€$ (exigen $k_e = 12\%$) y con deuda bancaria por valor de $B = 400\,000\,€$ al $8\%$ de interés anual ($k_i = 0{,}08$). Si el Impuesto de Sociedades es $t = 25\%$:
+
+1. Coste neto de la deuda: $k_i' = 0{,}08 \cdot (1 - 0{,}25) = 0{,}06$ ($6\%$).
+2. Coste medio ponderado ($k_0$):
+   $k_0 = \frac{0{,}12 \cdot 600\,000 + 0{,}06 \cdot 400\,000}{600\,000 + 400\,000} = \frac{72\,000 + 24\,000}{1\,000\,000} = 0{,}096 \;(9{,}6\%)$
+   Cualquier nuevo proyecto de inversión de la empresa deberá ofrecer una $TIR > 9{,}6\%$ (y un $VAN > 0$ descontando al $9{,}6\%$) para crear valor.
+
+:::

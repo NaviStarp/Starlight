@@ -15,60 +15,83 @@ tags:
 
 # 📈 UD 4. Funciones de una Variable Real
 
-:::note[Orientación de la Unidad (Capítulos 8, 9, 10 y 11)]
-Cubre todo el **cálculo diferencial en una variable**: propiedades de $\mathbb{R}$ y sucesiones, método de inducción, límites, continuidad y teoremas de existencia (Bolzano, Weierstrass), cálculo de derivadas, función inversa, L'Hôpital, estudio completo de funciones (monotonía, extremos, concavidad), **Polinomio de Taylor**, y **Métodos Numéricos** (bisección, Newton-Raphson y diferencias finitas).
+:::note[¿De qué va esta unidad?]
+Aquí empieza el bloque de **Cálculo en una variable**. Repasas la estructura de los números reales, las **sucesiones** y el método de **inducción**, para pasar luego a **límites**, **continuidad** (Bolzano y Weierstrass), **derivadas** (L'Hôpital, extremos, función inversa y **Polinomio de Taylor**) y una introducción a los **métodos numéricos**.
+
+* **Recursos:** 🎧 [Podcast EP04](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep04---funciones-de-una-variable-real) · 🖨️ [Chuleta Ficha 04 (Ejercicios resueltos)](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/04_calculo_1d_limites_derivadas_taylor_y_numerico)
+
 :::
 
 ***
 
 ## Capítulo 8: El Conjunto $\mathbb{R}$, Sucesiones e Inducción
 
-### 8.1 Los números reales $\mathbb{R}$: orden, acotación e infinitos
+### 8.1 Los números reales $\mathbb{R}$: cotas, supremo/ínfimo e infinitos
 
-Dado un subconjunto no vacío $A \subset \mathbb{R}$:
+Imagina un conjunto $A \subset \mathbb{R}$ dibujado sobre la recta real. Queremos ponerle "topes" por la derecha y por la izquierda:
 
-* **Acotado superiormente / inferiormente:** Existe $M \in \mathbb{R}$ tal que $x \le M$ $\forall x \in A$ (cota superior), o $m \in \mathbb{R}$ tal que $m \le x$ $\forall x \in A$ (cota inferior).
-* **Supremo ($\sup A$):** La **menor** de las cotas superiores (si existe en $\mathbb{R}$, garantizado por el Axioma del Supremo si $A$ está acotado superiormente).
-* **Ínfimo ($\inf A$):** La **mayor** de las cotas inferiores.
-* **Máximo ($\max A$) y Mínimo ($\min A$):** Es el supremo (o ínfimo) **cuando además pertenece al conjunto $A$**.
-  * *Ejemplo:* Para $A = \{x \in \mathbb{R} : 1 < x^2 \le 2\} = [-\sqrt{2}, -1) \cup (1, \sqrt{2}]$, $\inf A = -\sqrt{2} = \min A$ y $\sup A = \sqrt{2} = \max A$; si la desigualdad fuera estricta $x^2 < 2$, tendría $\inf A = -\sqrt{2}$ y $\sup A = \sqrt{2}$, pero **no tendría ni máximo ni mínimo**.
-* **Intervalo compacto $[a, b]$:** Intervalo cerrado y acotado ($a, b \in \mathbb{R}$, $a \le b$).
+| Concepto                                  | Qué significa                                                                        | ¿Tiene que estar dentro de $A$? |
+| :---------------------------------------- | :----------------------------------------------------------------------------------- | :-----------------------------: |
+| **Cota superior / inferior**              | Cualquier número $M$ mayor o igual que todo $x \in A$ (o $m \le x\ \forall x \in A$) |        No necesariamente        |
+| **Supremo ($\sup A$)**                    | El tope derecho **más ajustado** posible (la menor cota superior)                    |        No necesariamente        |
+| **Ínfimo ($\inf A$)**                     | El tope izquierdo **más ajustado** posible (la mayor cota inferior)                  |        No necesariamente        |
+| **Máximo ($\max A$) / Mínimo ($\min A$)** | Es el supremo (o el ínfimo) **cuando SÍ pertenece al conjunto $A$**                  |       **Sí, obligatorio**       |
 
-**Cálculo con infinitos en $\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$:**
+:::note[Mini-ejemplo visual: intervalo abierto vs. cerrado]
+Sea $A = \{x \in \mathbb{R} : 1 < x^2 \le 2\} = [-\sqrt{2}, -1) \cup (1, \sqrt{2}]$.
 
-* **Operaciones determinadas:** $\infty + \infty = \infty$; $k + \infty = \infty$; $k \cdot (+\infty) = \pm\infty$ según el signo de $k \neq 0$; $\frac{k}{\pm\infty} = 0$; $a^{+\infty} = +\infty$ si $a > 1$ y $0$ si $0 \le a < 1$.
+* El tope izquierdo más pegado es $-\sqrt{2}$ y está incluido en $A$ $\implies \inf A = \min A = -\sqrt{2}$.
+* El tope derecho más pegado es $\sqrt{2}$ y está incluido en $A$ $\implies \sup A = \max A = \sqrt{2}$.
+* *¿Qué cambiaría si fuera $1 < x^2 < 2$?* Seguiría teniendo $\inf = -\sqrt{2}$ y $\sup = \sqrt{2}$, pero **no tendría ni mínimo ni máximo** porque los extremos quedarían fuera.
+
+:::
+
+* **Intervalo compacto $[a, b]$:** es cualquier intervalo **cerrado y acotado** ($a, b \in \mathbb{R}$ con $a \le b$).
+
+#### Operaciones con $\pm\infty$ frente a indeterminaciones
+
+Cuando calculas límites, muchas expresiones con infinito tienen resultado directo, pero hay **7 indeterminaciones** donde a priori "hay pelea" y no sabes quién gana:
+
+* **Directas:** $\infty + \infty = \infty$; $\ k + \infty = \infty$; $\ \frac{k}{\pm\infty} = 0$; $\ a^{+\infty} = +\infty$ si $a > 1$ (y $0$ si $0 \le a < 1$).
 * **Las 7 indeterminaciones:**
 
   $$
-  \frac{0}{0}, \quad \frac{\infty}{\infty}, \quad 0 \cdot \infty, \quad \infty - \infty, \quad 1^\infty, \quad 0^0, \quad \infty^0
+  \frac{0}{0}, \qquad \frac{\infty}{\infty}, \qquad 0 \cdot \infty, \qquad \infty - \infty, \qquad 1^\infty, \qquad 0^0, \qquad \infty^0
   $$
 
 ### 8.2 Sucesiones de números reales
 
-* **Definición de límite:** $\lim_{n\to\infty} a_n = L \iff \forall \varepsilon > 0,\ \exists n_0 \in \mathbb{N}$ tal que $\forall n \ge n_0,\ |a_n - L| < \varepsilon$.
-* **Criterios de cálculo habituales:**
-  1. **Cociente de polinomios / potencias:** dividir por la mayor potencia del denominador (o comparar órdenes para $p > 0$ y $a > 1$: $\ln n \ll n^p \ll a^n \ll n! \ll n^n$).
-  2. **Diferencia de raíces ($\infty - \infty$):** multiplicar y dividir por el conjugado.
-  3. **Teorema del emparedado (sándwich):** si $b_n \le a_n \le c_n$ y $\lim b_n = \lim c_n = L \implies \lim a_n = L$. (Útil cuando hay $\sin n$, $(-1)^n$, etc. multiplicando a algo que tiende a $0$).
-  4. **Límites del número $e$ (indeterminación $1^\infty$):**
+Una sucesión $(a_n)$ es una lista infinita de números $a_1, a_2, a_3, \dots$ Decimos que $\lim_{n\to\infty} a_n = L$ si, avanzando lo suficiente ($n \ge n_0$), los términos se acercan a $L$ tanto como queramos ($|a_n - L| < \varepsilon$).
 
-     $$
-     \lim_{n\to\infty} \left(1 + \frac{1}{u_n}\right)^{u_n} = e \quad (\text{si } |u_n|\to \infty)
-     $$
+**Los 4 trucos principales para calcular límites de sucesiones:**
 
-     **Fórmula general práctica:** Si $a_n \to 1$ y $b_n \to \pm\infty$, entonces:
+1. **Cociente de potencias / infinitos:**
+   Divide arriba y abajo por la mayor potencia del denominador, o compara qué crece más rápido cuando $n \to \infty$ (para $p > 0$ y $a > 1$):
 
-     $$
-     \lim_{n\to\infty} a_n^{b_n} = \exp\!\left(\lim_{n\to\infty} b_n (a_n - 1)\right)
-     $$
+   $$
+   \ln n \;\ll\; n^p \;\ll\; a^n \;\ll\; n! \;\ll\; n^n
+   $$
+
+2. **Resta de raíces ($\infty - \infty$):**
+   Multiplica y divide por el conjugado ($\sqrt{A} - \sqrt{B} \to \frac{A - B}{\sqrt{A} + \sqrt{B}}$).
+
+3. **Teorema del emparedado (sándwich):**
+   Si $b_n \le a_n \le c_n$ y tanto $b_n$ como $c_n$ tienden a $L$, entonces $a_n \to L$. Muy útil cuando aparece $\sin(n)$ o $(-1)^n$ (acotados entre $-1$ y $1$) multiplicado por algo que tiende a $0$.
+
+4. **Límites del número $e$ (indeterminación $1^\infty$):**
+   Recuerda que $\lim_{n\to\infty} \left(1 + \frac{1}{u_n}\right)^{u_n} = e$ si $|u_n| \to \infty$. En la práctica, siempre que veas $a_n \to 1$ y $b_n \to \pm\infty$, usa esta fórmula directa:
+
+   $$
+   \lim_{n\to\infty} a_n^{b_n} = \exp\!\left(\lim_{n\to\infty} b_n\,(a_n - 1)\right)
+   $$
 
 ### 8.3 Método de inducción matemática
 
-Sirve para demostrar que una proposición $P(n)$ es cierta para todo número natural $n \ge n_0$:
+Sirve para demostrar que una fórmula o desigualdad $P(n)$ vale para **todos** los naturales $n \ge n_0$. Funciona como tirar una fila infinita de fichas de dominó:
 
-1. **Caso base:** Comprobar que $P(n_0)$ es verdadera (normalmente $n_0 = 1$ o $n_0 = 0$).
-2. **Hipótesis de inducción (HI):** Suponer que $P(k)$ es verdadera para un $k \ge n_0$ arbitrario.
-3. **Paso inductivo:** Demostrar $P(k+1)$ usando obligatoriamente la Hipótesis de Inducción.
+1. **Caso base:** Comprueba a mano que la primera ficha cae ($P(n_0)$ es cierta, normalmente $n_0 = 1$).
+2. **Hipótesis de inducción (HI):** Supón que la ficha $k$ cae (das por cierta $P(k)$).
+3. **Paso inductivo:** Demuestra que, si cae la $k$, empuja a la $k+1$ (prueba $P(k+1)$ usando obligatoriamente la HI).
 
 ***
 
@@ -76,62 +99,67 @@ Sirve para demostrar que una proposición $P(n)$ es cierta para todo número nat
 
 ### 9.1 Propiedades de las funciones y Función Inversa
 
-Dada $f: D \subset \mathbb{R} \to \mathbb{R}$:
+Dada una función $f: D \subset \mathbb{R} \to \mathbb{R}$:
 
-* **Inyectiva:** $f(x_1) = f(x_2) \implies x_1 = x_2$ (toda recta horizontal corta al grafo como máximo una vez; en particular, toda función **estrictamente monótona** es inyectiva).
-* **Suprayectiva (sobreyectiva):** $\text{Im}(f) =$ codominio. **Biyectiva:** inyectiva y suprayectiva.
-* **Composición:** $(g \circ f)(x) = g(f(x))$ (primero actúa $f$, luego $g$).
+* **Inyectiva:** cada valor de salida viene de un único $x$ ($f(x_1) = f(x_2) \implies x_1 = x_2$). Gráficamente, ninguna recta horizontal corta la gráfica dos veces. *(Truco: si es estrictamente creciente o decreciente, es automáticamente inyectiva).*
+* **Suprayectiva:** cubre todo el codominio ($\text{Im}(f) =$ codominio).
+* **Biyectiva:** es inyectiva y suprayectiva a la vez (solo entonces tiene inversa global).
+* **Composición $(g \circ f)(x) = g(f(x))$:** primero actúa $f$ y luego $g$ sobre el resultado.
 
-**Cálculo de la función inversa $f^{-1}$ (Sección 9.5.2 / Ejemplo 9.7):**
+#### Cómo calcular la función inversa $f^{-1}$ (Sección 9.5.2)
 
-1. Comprobar que $f$ es inyectiva en su dominio $D$ (por ejemplo viendo que $f'(x) > 0$ o $f'(x) < 0$ en todo el intervalo).
-2. El **dominio de $f^{-1}$** es exactamente la **imagen de $f$**: $\text{Dom}(f^{-1}) = \text{Im}(f)$.
-3. Escribir $y = f(x)$, despejar $x$ en función de $y$ (e intercambiar $x \leftrightarrow y$ si se quiere escribir como $f^{-1}(x)$).
+1. Comprueba que $f$ es inyectiva en su dominio (p. ej., si el dominio es un intervalo, viendo que $f'(x) > 0$ o $f'(x) < 0$).
+2. Apunta su dominio real: el **dominio de $f^{-1}$ es la imagen de $f$** ($\text{Dom}(f^{-1}) = \text{Im}(f)$).
+3. Escribe $y = f(x)$ y **despeja $x$** en función de $y$. Si te piden escribirla como $f^{-1}(x)$, cambia al final $y$ por $x$.
 
-:::note[Ejemplo de Examen (Febrero 2026 Modelo B — Ej. 3.i)]
-Sea $f(x) = \sqrt{x - 2} + 1$ con $x \ge 2$.
+:::note[Ejemplo real de Examen (Febrero 2026, Modelo B — Ej. 3.i)]
+Sea $f(x) = \sqrt{x - 2} + 1$ para $x \ge 2$.
 
-* Como $x \ge 2$, $\sqrt{x-2} \ge 0 \implies f(x) \ge 1$, luego $\text{Im}(f) = [1, +\infty) = \text{Dom}(f^{-1})$.
-* Despejando: $y - 1 = \sqrt{x - 2} \implies x = (y - 1)^2 + 2$. Por tanto, $f^{-1}(x) = (x - 1)^2 + 2$ para $x \in [1, +\infty)$.
+* Como $\sqrt{x-2} \ge 0$, entonces $f(x) \ge 1$. Por tanto, $\text{Dom}(f^{-1}) = \text{Im}(f) = [1, +\infty)$.
+
+* Despejamos $x$ de $y = \sqrt{x-2} + 1$:
+
+  $$
+  y - 1 = \sqrt{x - 2} \implies (y - 1)^2 = x - 2 \implies x = (y - 1)^2 + 2
+  $$
+
+* Resultado: $f^{-1}(x) = (x - 1)^2 + 2$ definida para $x \in [1, +\infty)$.
 
 :::
 
 ### 9.2 Límites y Asíntotas
 
-* **Caracterización por sucesiones (Proposición 9.3):** $\lim_{x \to a} f(x) = L \iff$ para toda sucesión $x_n \to a$ ($x_n \neq a$) se cumple $f(x_n) \to L$. (Muy útil para demostrar que **no existe** límite buscando dos sucesiones con distinto resultado).
-
 * **Límites laterales:** Existe $\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L$.
-
-* **Infinitésimos equivalentes (cuando $u(x) \to 0$):**
+* **Caracterización por sucesiones (Proposición 9.3):** $\lim_{x\to a} f(x) = L$ si y solo si para cualquier sucesión $x_n \to a$ ($x_n \neq a$) se cumple $f(x_n) \to L$. *(Muy útil para probar que un límite **no existe**: basta encontrar dos sucesiones que den resultados distintos).*
+* **Infinitésimos equivalentes** (solo válidos multiplicando/dividiendo cuando $u(x) \to 0$):
 
   $$
   \sin u \sim u, \qquad \tan u \sim u, \qquad 1 - \cos u \sim \frac{u^2}{2}, \qquad e^u - 1 \sim u, \qquad \ln(1+u) \sim u
   $$
 
-* **Asíntotas de $y = f(x)$:**
-  * **Vertical ($x = a$):** si $\lim_{x \to a^+} f(x) = \pm\infty$ o $\lim_{x \to a^-} f(x) = \pm\infty$.
-  * **Horizontal ($y = L$):** si $\lim_{x \to +\infty} f(x) = L$ (o para $-\infty$).
-  * **Oblicua ($y = mx + n$, $m \neq 0$):** si no hay horizontal en ese infinito y existen finitos:
+#### Resumen de Asíntotas de $y = f(x)$
 
-    $$
-    m = \lim_{x \to \pm\infty} \frac{f(x)}{x}, \qquad n = \lim_{x \to \pm\infty} \big(f(x) - mx\big)
-    $$
+| Tipo de asíntota | Cuándo aparece                                                             | Ecuación                                                                                                         |
+| :--------------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| **Vertical**     | Algún límite lateral en $x = a$ da $+\infty$ o $-\infty$                   | $x = a$                                                                                                          |
+| **Horizontal**   | $\lim_{x \to +\infty} f(x) = L$ (o cuando $x \to -\infty$), con $L$ finito | $y = L$                                                                                                          |
+| **Oblicua**      | No hay horizontal en ese infinito y existen finitos $m \neq 0$ y $n$       | $y = mx + n$, donde $m = \lim\limits_{x\to\pm\infty}\frac{f(x)}{x}$ y $n = \lim\limits_{x\to\pm\infty}(f(x)-mx)$ |
 
 ### 9.3 Continuidad y Teoremas de Existencia
 
-$f$ es continua en $a$ si $\lim_{x\to a} f(x) = f(a)$.
+Una función es **continua** en $a$ cuando no hay saltos ni agujeros: $\lim_{x\to a} f(x) = f(a)$.
 
 * **Tipos de discontinuidad en $a$:**
-  * *Evitable:* existe el límite finito $L$, pero $L \neq f(a)$ (o $f(a)$ no existe).
-  * *Salto finito:* existen los límites laterales finitos pero no coinciden.
-  * *Esencial (o de salto infinito):* algún límite lateral es $\pm\infty$ o no existe (ej. oscilación $\sin(1/x)$).
+  * *Evitable:* existe el límite finito $L$, pero $f(a)$ no existe o vale distinto de $L$ (un "agujero").
+  * *Salto finito:* existen los dos límites laterales finitos, pero son distintos.
+  * *Esencial / Salto infinito:* al menos un límite lateral es $\pm\infty$ o no existe (por ejemplo $\sin(1/x)$ en $0$).
 
-:::note[Los dos teoremas estrella de funciones continuas]
+:::note[Los 2 teoremas estrella de funciones continuas]
 
 
-1. **Teorema de Bolzano:** Si $f$ es continua en $[a, b]$ y $f(a) \cdot f(b) < 0$ (signos opuestos), entonces **existe al menos un $c \in (a, b)$ tal que $f(c) = 0$**.
-   * *Aplicación a unicidad de raíces:* Si además $f$ es estrictamente monótona (por ej. $f'(x) > 0$ o $f'(x) < 0$ en $(a,b)$), la raíz es **única**.
-2. **Teorema de Weierstrass (Teorema 9.6):** Si $f$ es continua en un intervalo compacto $[a, b]$, entonces **$f$ alcanza máximo absoluto y mínimo absoluto en $[a, b]$**.
+1. **Teorema de Bolzano (buscar raíces):** Si $f$ es continua en $[a, b]$ y cambia de signo en los extremos ($f(a)\cdot f(b) < 0$), entonces **corta al eje $X$ al menos una vez** en $(a, b)$ ($\exists c \in (a, b) : f(c) = 0$).
+   * *¿Cuándo es raíz única?* Si además $f$ es estrictamente monótona (p. ej. $f'(x) > 0$ o $f'(x) < 0$ en $(a, b)$).
+2. **Teorema de Weierstrass (Teorema 9.6 — optimizar):** Si $f$ es continua en un intervalo compacto $[a, b]$, entonces **$f$ alcanza seguro su máximo absoluto y su mínimo absoluto** dentro de $[a, b]$.
 
 :::
 
@@ -141,71 +169,82 @@ $f$ es continua en $a$ si $\lim_{x\to a} f(x) = f(a)$.
 
 ### 10.1 Derivada, Diferenciabilidad y Derivada de la Inversa
 
+La derivada $f'(a)$ mide la **pendiente** de la recta tangente a la gráfica en el punto $(a, f(a))$:
+
 $$
-f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h} = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}
+f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h} \qquad \text{(recta tangente: } y = f(a) + f'(a)(x - a)\text{)}
 $$
 
-* Interpretación geométrica: pendiente de la recta tangente $y = f(a) + f'(a)(x - a)$.
-* **Proposición 10.5 (funciones a trozos / valor absoluto):** $f$ es derivable en $a \iff$ es **continua** en $a$ **y** las derivadas laterales $f'(a^-)$ y $f'(a^+)$ existen finitas y coinciden.
-* **Regla de la cadena:** $(g \circ f)'(x) = g'(f(x)) \cdot f'(x)$.
-* **Derivada de la función inversa:** Si $f$ es derivable en $x_0$ con $f'(x_0) \neq 0$ y $y_0 = f(x_0)$, entonces:
+* **¿Cuándo es derivable en un punto de empalme o valor absoluto? (Proposición 10.5):**
+  $f$ es derivable en $a$ $\iff$ es **continua** en $a$ **y** las dos derivadas laterales $f'(a^-)$ y $f'(a^+)$ existen finitas y **coinciden**. *(Si hay un "pico" con distinta pendiente a izquierda y derecha, no es derivable ahí).*
+* **Regla de la cadena:** $(g \circ f)'(x) = g'(f(x)) \cdot f'(x)$ *(se deriva "de fuera hacia dentro")*.
+* **Derivada de la función inversa:** Si $y_0 = f(x_0)$ y $f'(x_0) \neq 0$:
 
   $$
   (f^{-1})'(y_0) = \frac{1}{f'(x_0)}
   $$
 
-  *(También puedes calcular $f^{-1}(y)$ explícitamente y derivarla, como en Septiembre 2026 Modelo A).*
+  *(En el examen también puedes despejar directamente $f^{-1}(y)$ y derivarla de forma normal).*
 
 ### 10.2 Teoremas fundamentales del Cálculo Diferencial
 
-* **Teorema de Rolle:** Si $f$ es continua en $[a, b]$, derivable en $(a, b)$ y $f(a) = f(b)$, entonces $\exists c \in (a, b)$ tal que $f'(c) = 0$.
+* **Teorema de Rolle:** Si $f$ es continua en $[a, b]$, derivable en $(a, b)$ y empieza y acaba a la misma altura ($f(a) = f(b)$), en algún punto interior $c \in (a, b)$ la tangente es horizontal: $f'(c) = 0$.
 
-* **Teorema del Valor Medio (Lagrange):** Si $f$ es continua en $[a, b]$ y derivable en $(a, b)$, entonces $\exists c \in (a, b)$ tal que:
+* **Teorema del Valor Medio (Lagrange):** Si $f$ es continua en $[a, b]$ y derivable en $(a, b)$, hay al menos un $c \in (a, b)$ cuya pendiente instantánea coincide con la pendiente media entre los extremos:
 
   $$
   f'(c) = \frac{f(b) - f(a)}{b - a}
   $$
 
-* **Regla de L'Hôpital:** Si $\lim_{x\to a} \frac{f(x)}{g(x)}$ es indeterminación $\frac{0}{0}$ o $\frac{\infty}{\infty}$, y existe $\lim_{x\to a} \frac{f'(x)}{g'(x)} = L$, entonces el límite original vale $L$.
-  * *Para $0 \cdot \infty$:* reescribir como $\frac{f}{1/g}$.
-  * *Para $1^\infty, 0^0, \infty^0$:* tomar logaritmo natural $L = e^{\lim g \ln f}$ (o usar $e^{\lim g(f-1)}$ si es $1^\infty$).
+* **Regla de L'Hôpital (para límites):**
+  Si $\lim_{x\to a} \frac{f(x)}{g(x)}$ da $\frac{0}{0}$ o $\frac{\infty}{\infty}$ y existe $\lim_{x\to a} \frac{f'(x)}{g'(x)} = L$, entonces el límite original también vale $L$.
+  * *Si da $0 \cdot \infty$:* reescribe $f \cdot g = \frac{f}{1/g}$ para pasarlo a $\frac{0}{0}$ o $\frac{\infty}{\infty}$.
+  * *Si da $1^\infty, 0^0, \infty^0$:* toma logaritmo y calcula $\exp\!\big(\lim g \ln f\big)$.
 
 ### 10.3 Estudio completo: Monotonía, Extremos y Convexidad
 
-1. **Monotonía:**
-   * $f'(x) > 0$ en un intervalo $\implies f$ estrictamente creciente.
-   * $f'(x) < 0$ en un intervalo $\implies f$ estrictamente decreciente.
-2. **Candidatos a extremos en un intervalo $[a, b]$:**
-   * Puntos críticos interiores: $f'(x) = 0$.
-   * Puntos donde $f$ no sea derivable (picos, p. ej. valor absoluto).
-   * Los extremos del intervalo $a$ y $b$.
-3. **Clasificación de extremos relativos (locales):**
-   * **Por el signo de $f'$:** si pasa de $+$ a $-$ es **máximo local**; de $-$ a $+$ es **mínimo local**.
-   * **Por $f''$:** si $f'(c) = 0$ y $f''(c) > 0 \implies$ **mínimo local estricto**; si $f''(c) < 0 \implies$ **máximo local estricto**.
-   * **Si $f''(c) = 0$ (Criterio de derivadas sucesivas, Teorema 10.12):** Calcula la primera derivada en $c$ distinta de cero, $f^{(n)}(c) \neq 0$:
-     * Si $n$ es **impar** $\implies$ **no es extremo** (punto de silla / inflexión con tangente horizontal).
-     * Si $n$ es **par** $\implies$ si $f^{(n)}(c) > 0$ es **mínimo local**; si $f^{(n)}(c) < 0$ es **máximo local**.
-4. **Extremos globales (absolutos) en $[a, b]$:** Garantizados por Weierstrass si $f$ es continua. Evalúa $f$ en **todos** los puntos candidatos (críticos interiores + no derivabilidad + extremos $a, b$) y compara los valores numéricos.
-5. **Concavidad, Convexidad y Puntos de Inflexión (Teorema 10.6):**
-   * $f''(x) \ge 0$ en un intervalo $\implies f$ **convexa** ($\cup$).
-   * $f''(x) \le 0$ en un intervalo $\implies f$ **cóncava** ($\cap$).
-   * **Punto de inflexión:** punto donde cambia la curvatura (de convexa a cóncava o viceversa); si $f''$ es continua, se busca resolviendo $f''(x) = 0$ y comprobando cambio de signo.
+1. **Crecimiento y decrecimiento en un intervalo (signo de $f'$):**
+   * $f'(x) > 0 \implies f$ **creciente**.
+   * $f'(x) < 0 \implies f$ **decreciente**.
+
+2. **Dónde buscar los extremos en un intervalo $[a, b]$:**
+   Haz siempre una lista con **todos** los candidatos:
+   * Puntos críticos interiores donde $f'(x) = 0$.
+   * Puntos interiores donde $f$ no sea derivable (picos).
+   * Los dos bordes del intervalo: $a$ y $b$.
+
+3. **Cómo clasificar un punto crítico $c$ ($f'(c) = 0$):**
+   * **Por cambio de signo de $f'$:** de $+$ a $-$ es **máximo local**; de $-$ a $+$ es **mínimo local**.
+   * **Por la segunda derivada $f''(c)$:** $f''(c) > 0 \implies$ **mínimo local estricto**; $f''(c) < 0 \implies$ **máximo local estricto**.
+   * **¿Y si $f''(c) = 0$? (Teorema 10.12):** Sigue derivando hasta encontrar la primera derivada no nula $f^{(n)}(c) \neq 0$:
+     * Si el orden $n$ es **impar**: **no es extremo** (es punto de inflexión con tangente horizontal).
+     * Si el orden $n$ es **par**: es extremo ($>0$ mínimo local, $<0$ máximo local).
+
+4. **Extremos globales (absolutos) en $[a, b]$:**
+   Evalúa $f(x)$ en **todos** los candidatos de tu lista (críticos + picos + bordes $a, b$). El mayor valor es el **máximo global** y el menor es el **mínimo global**.
+
+5. **Concavidad, Convexidad (en un intervalo) y Puntos de Inflexión (Teorema 10.6):**
+   * $f''(x) \ge 0 \implies f$ **convexa** ($\cup$, forma de valle).
+   * $f''(x) \le 0 \implies f$ **cóncava** ($\cap$, forma de montaña).
+   * **Punto de inflexión:** punto donde cambia la curvatura (de $\cup$ a $\cap$ o al revés). Se busca resolviendo $f''(x) = 0$ y comprobando cambio de signo.
 
 ### 10.4 Teorema de Taylor y Resto de Lagrange
 
-Si $f$ es $n+1$ veces derivable cerca de $a$, el **polinomio de Taylor de orden $n$ centrado en $a$** es:
+La idea del **Polinomio de Taylor** es muy sencilla: cerca de un punto $x = a$, podemos imitar cualquier función complicada usando un polinomio $p_n(x)$ que tenga el mismo valor, la misma pendiente, la misma curvatura, etc. en $a$:
 
 $$
 p_n(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k
 $$
 
-**Resto de Lagrange (cota de error):** $f(x) = p_n(x) + R_n(x)$, donde para algún $c$ entre $a$ y $x$:
+#### ¿Cuánto error cometemos al aproximar? (Resto de Lagrange)
+
+La diferencia entre la función real y el polinomio es $f(x) - p_n(x) = R_n(x)$, donde para algún punto intermedio $c$ entre $a$ y $x$:
 
 $$
-R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1} \implies |f(x) - p_n(x)| \le \frac{\max_{c} |f^{(n+1)}(c)|}{(n+1)!}|x - a|^{n+1}
+R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1} \implies |f(x) - p_n(x)| \le \frac{\max_{c} |f^{(n+1)}(c)|}{(n+1)!}\,|x - a|^{n+1}
 $$
 
-**Desarrollos de Maclaurin ($a = 0$) imprescindibles:**
+**Desarrollos de Maclaurin ($a = 0$) que conviene tener a mano:**
 
 * $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$
 * $\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots$
@@ -213,50 +252,59 @@ $$
 * $\frac{1}{1 - x} = 1 + x + x^2 + x^3 + \dots \quad (|x| < 1)$
 * $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots \quad (-1 < x \le 1)$
 
-:::note[Truco de Examen: Polinomio en potencias de $(x-a)$ (PEC 2021-22 Ej. 3.i)]
-Si te piden expresar un polinomio $p(x)$ de grado $n$ como $a_0 + a_1(x-a) + \dots + a_n(x-a)^n$, **coincide exactamente con su polinomio de Taylor de orden $n$ en $a$**: basta calcular $a_k = \frac{p^{(k)}(a)}{k!}$.
+:::note[Truco de Examen: Reescribir un polinomio en potencias de $(x - a)$]
+Si te piden escribir un polinomio $p(x)$ de grado $n$ como $a_0 + a_1(x-a) + \dots + a_n(x-a)^n$, ese desarrollo **es exactamente su polinomio de Taylor de orden $n$ en $x = a$**: basta calcular $a_k = \frac{p^{(k)}(a)}{k!}$.
 :::
 
 ***
 
 ## Capítulo 11: Métodos Numéricos
 
+Cuando una ecuación $f(x) = 0$ no se puede despejar a mano (por ejemplo $x^3 - x - 1 = 0$ o $\cos x = x$), usamos algoritmos iterativos para aproximar la solución con calculadora.
+
 ### 11.1 Resolución aproximada de ecuaciones $f(x) = 0$
 
-#### A. Método de la Bisección
+#### A. Método de la Bisección (seguro pero lento)
 
-Basado en el Teorema de Bolzano. Se parte de un intervalo $[a_0, b_0]$ donde $f$ es continua y $f(a_0)\cdot f(b_0) < 0$:
+Parte de un intervalo $[a_0, b_0]$ donde $f$ es continua y cambia de signo ($f(a_0)f(b_0) < 0$):
 
-1. Calcula el punto medio $c_k = \frac{a_k + b_k}{2}$.
-2. Si $f(c_k) = 0$, ya es la raíz.
-3. Si $f(a_k) \cdot f(c_k) < 0$, la raíz está en $[a_k, c_k]$ ($a_{k+1}=a_k,\ b_{k+1}=c_k$); si no, en $[c_k, b_k]$ ($a_{k+1}=c_k,\ b_{k+1}=b_k$).
+1. Toma el punto medio: $c_k = \frac{a_k + b_k}{2}$.
+2. Si $f(c_k) = 0$, encontraste la raíz exacta.
+3. Si $f(a_k)\cdot f(c_k) < 0$, la raíz está en la mitad izquierda $[a_k, c_k]$; si no, en la mitad derecha $[c_k, b_k]$.
 
-* **Cota de error tomando el punto medio $c_n$** (con $c_0 = \frac{a_0 + b_0}{2}$ en la iteración inicial):
+**Cota de error garantizada tras el paso $c_n$** (empezando en $c_0 = \frac{a_0+b_0}{2}$):
 
-  $$
-  |c_n - r| \le \frac{b_0 - a_0}{2^{n+1}}
-  $$
+$$
+|c_n - r| \le \frac{b_0 - a_0}{2^{n+1}}
+$$
 
-  *(Permite saber de antemano cuántas iteraciones hacen falta para garantizar error $< \varepsilon$).*
+#### B. Método de Newton-Raphson (muy rápido)
 
-#### B. Método de Newton-Raphson
-
-Partiendo de una aproximación inicial $x_0$ cercana a la raíz (donde $f'(x) \neq 0$):
+Usa la recta tangente en un punto inicial $x_0$ cercano a la raíz (con $f'(x) \neq 0$) para saltar hacia el eje $X$:
 
 $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
 $$
 
-* Tiene convergencia **cuadrática** (duplica aproximadamente los decimales exactos en cada paso si $f'(r) \neq 0$).
-* Puede fallar si $f'(x_n) = 0$ o si $x_0$ está lejos de la raíz.
+Tiene **convergencia cuadrática** (en cada iteración suele duplicar el número de decimales exactos), aunque puede fallar si $f'(x_n) = 0$ o si $x_0$ está mal elegido.
 
-### 11.2 Derivación numérica: Fórmulas de Diferencias Finitas
+### 11.2 Derivación numérica: Diferencias Finitas
 
-Para aproximar derivadas de $f$ usando un paso $h > 0$ pequeño:
+Si solo conoces valores de $f$ en puntos separados por un paso pequeño $h > 0$, puedes aproximar la derivada sustituyendo el límite por un cociente finito:
 
-| Fórmula                                | Expresión                                             |      Orden del error     |
-| :------------------------------------- | :---------------------------------------------------- | :----------------------: |
-| **Diferencia progresiva (adelante)**   | $f'(x) \approx \dfrac{f(x+h) - f(x)}{h}$              |          $O(h)$          |
-| **Diferencia regresiva (atrás)**       | $f'(x) \approx \dfrac{f(x) - f(x-h)}{h}$              |          $O(h)$          |
-| **Diferencia centrada (1.ª derivada)** | $f'(x) \approx \dfrac{f(x+h) - f(x-h)}{2h}$           | $O(h^2)$ *(más precisa)* |
-| **Diferencia centrada (2.ª derivada)** | $f''(x) \approx \dfrac{f(x+h) - 2f(x) + f(x-h)}{h^2}$ |         $O(h^2)$         |
+| Fórmula                         | Expresión                                             |          Precisión          |
+| :------------------------------ | :---------------------------------------------------- | :-------------------------: |
+| **Progresiva (hacia adelante)** | $f'(x) \approx \dfrac{f(x+h) - f(x)}{h}$              |            $O(h)$           |
+| **Regresiva (hacia atrás)**     | $f'(x) \approx \dfrac{f(x) - f(x-h)}{h}$              |            $O(h)$           |
+| **Centrada (1.ª derivada)**     | $f'(x) \approx \dfrac{f(x+h) - f(x-h)}{2h}$           | $O(h^2)$ *(la más precisa)* |
+| **Centrada (2.ª derivada)**     | $f''(x) \approx \dfrac{f(x+h) - 2f(x) + f(x-h)}{h^2}$ |           $O(h^2)$          |
+
+***
+
+## 📌 Resumen rápido de la UD 4
+
+* **Supremo/Ínfimo** son las cotas más ajustadas; solo son **máximo/mínimo** si pertenecen al conjunto.
+* **Bolzano** garantiza raíces (por cambio de signo); **Weierstrass** garantiza extremos absolutos en $[a, b]$.
+* Para extremos globales en $[a, b]$: compara $f$ en **críticos ($f'=0$) + no derivables + bordes $a, b$**.
+* **Polinomio de Taylor** aproxima $f(x)$ cerca de $a$; el **Resto de Lagrange** acota el error máximo cometido.
+* 👉 **Para practicar con ejercicios reales resueltos:** [Chuleta Ficha 04](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/04_calculo_1d_limites_derivadas_taylor_y_numerico).

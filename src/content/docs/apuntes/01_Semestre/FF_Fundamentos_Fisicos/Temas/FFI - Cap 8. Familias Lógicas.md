@@ -131,7 +131,7 @@ $$
 ## 8.5 Familia Lógica ECL (Emisores Acoplados)
 
 * **Principio:** Basada en el **amplificador diferencial** con fuente de corriente constante en el emisor común. Los BJT trabajan siempre entre **corte y región activa** (¡**nunca saturan**!), lo que la convierte en la familia bipolar **más rápida**.
-* **Inconvenientes:** Alto consumo estático constante y pequeño margen de ruido ($\Delta V \approx 0.8\ \text{V}$, trabaja con alimentación negativa $V_{EE} = -5.2\ \text{V}$).
+* **Inconvenientes:** Alto consumo estático constante y pequeño margen de ruido ($\approx 0.2\ \text{V}$, con una excursión lógica reducida $\Delta V \approx 0.8\ \text{V}$; trabaja con alimentación negativa $V_{EE} = -5.2\ \text{V}$).
 * **Puerta OR/NOR ECL:** Los transistores de entrada en paralelo comparten el colector para dar la salida **NOR**, y el transistor de referencia ($V_{BB}$) da simultáneamente la salida complementaria **OR** a través de seguidores de emisor.
 
 ***

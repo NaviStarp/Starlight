@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  starlight-obsidian@0.15.0: 5218073f9ce36e5259f6750c87f3f958192b9ca54f9e55ff9ebb119694f281bf
+
 importers:
 
   .:
@@ -19,7 +22,7 @@ importers:
         version: 0.35.6(@types/node@26.6.12)
       starlight-obsidian:
         specifier: ^0.15.0
-        version: 0.15.0(@astrojs/starlight@0.43.3(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1)))
+        version: 0.15.0(patch_hash=5218073f9ce36e5259f6750c87f3f958192b9ca54f9e55ff9ebb119694f281bf)(@astrojs/starlight@0.43.3(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1)))
     devDependencies:
       playwright:
         specifier: ^1.66.0
@@ -4977,7 +4980,7 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  starlight-obsidian@0.15.0(@astrojs/starlight@0.43.3(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))):
+  starlight-obsidian@0.15.0(patch_hash=5218073f9ce36e5259f6750c87f3f958192b9ca54f9e55ff9ebb119694f281bf)(@astrojs/starlight@0.43.3(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))):
     dependencies:
       '@astro-community/astro-embed-twitter': 0.5.11
       '@astro-community/astro-embed-youtube': 0.5.10

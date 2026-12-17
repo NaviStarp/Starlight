@@ -10,16 +10,22 @@ Sitio web estático generado con [Astro Starlight](https://starlight.astro.build
 
 ## Uso
 
-1. **Sincronizar los apuntes desde GitHub (`./vault`):**
+1. **Sincronizar los apuntes desde GitHub (`./vault`) y publicar en GitHub Pages:**
 
    ```bash
    pnpm sync
    ```
 
-   Por defecto sincroniza los archivos `.md` mediante sparse-checkout (sin descargar los PDFs pesados) y genera `vault/.obsidian/app.json`. Si también quieres descargar los PDFs:
+   Sincroniza los archivos `.md` de `NaviStarp/II_2` mediante sparse-checkout (sin descargar los PDFs pesados), asegura `vault/.obsidian/app.json`, regenera las páginas y valida el build (`astro build`), hace commit de `src/content/docs/apuntes/` y ejecuta `git push` para disparar el despliegue en GitHub Pages.
+
+   Opciones adicionales:
 
    ```bash
-   node scripts/sync-vault.mjs --with-pdfs
+   # Sincronizar y regenerar solo en local (sin commit ni git push)
+   pnpm sync --no-push
+
+   # Incluir también los archivos PDF del vault
+   pnpm sync --with-pdfs
    ```
 
 2. **Servidor de desarrollo:**
