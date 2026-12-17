@@ -61,6 +61,18 @@ tags:
 
 * [⚡ Guía Rápida de Examen (Chuleta Integral: Estructuras, Fórmulas, Syscalls y Trampas)](/apuntes/01_semestre/das_diseño_administracion_sis/notas/guia_rapida_examen)
 
+### 🎧 Podcast
+
+* [EP01 - Diseño del sistema operativo UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep01---diseño-del-sistema-operativo-unix) *(\~17 min)*
+* [EP02 - Administración Básica del sistema operativo UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep02---administración-básica-del-sistema-operativo-unix) *(\~17 min)*
+* [EP03 - Estructuras de datos de control de procesos en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep03---estructuras-de-datos-de-control-de-procesos-en-unix) *(\~17 min)*
+* [EP04 - Algoritmos de control de procesos en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep04---algoritmos-de-control-de-procesos-en-unix) *(\~17 min)*
+* [EP05 - Planificación de procesos en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep05---planificación-de-procesos-en-unix) *(\~17 min)*
+* [EP06 - Comunicación y sincronización de procesos en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep06---comunicación-y-sincronización-de-procesos-en-unix) *(\~17 min)*
+* [EP07 - Gestión de memoria en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep07---gestión-de-memoria-en-unix) *(\~17 min)*
+* [EP08 - Sistemas de archivos en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep08---sistemas-de-archivos-en-unix) *(\~17 min)*
+* [EP09 - Gestión de Entrada y Salida en UNIX](/apuntes/01_semestre/das_diseño_administracion_sis/podcast/ep09---gestión-de-entrada-y-salida-en-unix) *(\~17 min)*
+
 ***
 
 ## 📅 Checklist de Preparación para el Examen

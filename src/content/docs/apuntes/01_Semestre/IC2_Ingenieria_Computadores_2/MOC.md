@@ -60,6 +60,13 @@ $$
 
 * [⚡ Guía Rápida de Examen (IC2)](/apuntes/01_semestre/ic2_ingenieria_computadores_2/notas/guia_rapida_examen) — Radiografía de los 14 exámenes (2022–2026), recetarios paso a paso y qué anotar a mano en el libro oficial.
 
+### 🎧 Podcast
+
+* [EP01 - Procesadores Segmentados](/apuntes/01_semestre/ic2_ingenieria_computadores_2/podcast/ep01---procesadores-segmentados) *(\~17 min)*
+* [EP02 - Procesadores Superescalares](/apuntes/01_semestre/ic2_ingenieria_computadores_2/podcast/ep02---procesadores-superescalares) *(\~17 min)*
+* [EP03 - Procesadores VLIW y Procesadores Vectoriales](/apuntes/01_semestre/ic2_ingenieria_computadores_2/podcast/ep03---procesadores-vliw-y-procesadores-vectoriales) *(\~17 min)*
+* [EP04 - Procesamiento Paralelo](/apuntes/01_semestre/ic2_ingenieria_computadores_2/podcast/ep04---procesamiento-paralelo) *(\~14 min)*
+
 ***
 
 ## 🛠️ Práctica / PED

@@ -70,6 +70,15 @@ tags:
   * [Ficha 05 · Varias Variables, Regla de la Cadena y Extremos](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/05_calculo_varias_variables_y_optimizacion)
   * [Ficha 06 · Integrales 1D e Integrales Dobles (Tipo I/II y Polares)](/apuntes/01_semestre/fm_fundamentos_matematicos/chuletas/06_integrales_1d_y_integrales_dobles)
 
+### 🎧 Podcast
+
+* [EP01 - Operaciones Algebraicas, Matrices y Determinantes](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep01---operaciones-algebraicas-matrices-y-determinantes) *(\~14 min)*
+* [EP02 - Espacio de Coordenadas Rn](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep02---espacio-de-coordenadas-rn) *(\~14 min)*
+* [EP03 - Espacios Vectoriales y Aplicaciones Lineales](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep03---espacios-vectoriales-y-aplicaciones-lineales) *(\~14 min)*
+* [EP04 - Funciones de una Variable Real](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep04---funciones-de-una-variable-real) *(\~14 min)*
+* [EP05 - Funciones de Varias Variables Reales](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep05---funciones-de-varias-variables-reales) *(\~14 min)*
+* [EP06 - Introducción a la Integración](/apuntes/01_semestre/fm_fundamentos_matematicos/podcast/ep06---introducción-a-la-integración) *(\~12 min)*
+
 ***
 
 ## 🛠️ Entregas y Nivelación

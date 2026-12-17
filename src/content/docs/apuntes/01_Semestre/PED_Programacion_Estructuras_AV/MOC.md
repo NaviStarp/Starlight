@@ -51,6 +51,16 @@ $$
 * [Matriz y lista de adyacencia](/apuntes/01_semestre/ped_programacion_estructuras_av/notas/matriz-y-lista-de-adyacencia)
 * [Dudas](/apuntes/01_semestre/ped_programacion_estructuras_av/notas/dudas)
 
+### 🎧 Podcast
+
+* [EP01 - Introducción y Esquemas Algorítmicos](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep01---introducción-y-esquemas-algorítmicos) *(\~12 min)*
+* [EP02 - Estructuras de Datos Avanzadas](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep02---estructuras-de-datos-avanzadas) *(\~14 min)*
+* [EP03 - Algoritmos Voraces (Greedy)](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep03---algoritmos-voraces-greedy) *(\~14 min)*
+* [EP04 - Divide y Vencerás](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep04---divide-y-vencerás) *(\~12 min)*
+* [EP05 - Programación Dinámica](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep05---programación-dinámica) *(\~14 min)*
+* [EP06 - Vuelta Atrás (Backtracking)](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep06---vuelta-atrás-backtracking) *(\~12 min)*
+* [EP07 - Ramificación y Poda (Branch and Bound)](/apuntes/01_semestre/ped_programacion_estructuras_av/podcast/ep07---ramificación-y-poda-branch-and-bound) *(\~12 min)*
+
 ***
 
 ## 📅 Lista de tareas

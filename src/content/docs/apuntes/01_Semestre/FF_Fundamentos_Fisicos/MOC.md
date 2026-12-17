@@ -34,6 +34,22 @@ tags:
 
 ***
 
+## 🪜 Curso Desde Cero (Para empezar sin base previa)
+
+* [🧭 00. Ruta de Estudio y Base Matemática desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/00_ffi_ruta_y_base_matematica) *(Unidades, vectores, integrales, logaritmos y complejos)*
+* [⚡ 01. Campos Electrostáticos desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/01_ffi_cap1_campos_electrostaticos)
+* [⚡ 02. Potencial Eléctrico, Condensadores y Dieléctricos desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/02_ffi_cap2_potencial_electrico)
+* [⚡ 03. Campos Magnéticos e Inducción desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/03_ffi_cap3_campos_magneticos)
+* [⚡ 04. Circuitos de Corriente Continua desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/04_ffi_cap4_circuitos_cc)
+* [⚡ 05. Fenómenos Transitorios desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/05_ffi_cap5_fenomenos_transitorios)
+* [⚡ 06. Circuitos de Corriente Alterna desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/06_ffi_cap6_circuitos_ca)
+* [⚡ 07. Dispositivos Electrónicos desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/07_ffi_cap7_dispositivos_electronicos)
+* [⚡ 08. Familias Lógicas desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/08_ffi_cap8_familias_logicas)
+* [⚡ 09. Dispositivos Fotónicos desde Cero](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/09_ffi_cap9_dispositivos_fotonicos)
+* [🏆 10. Plan de Aprobado y Simulacro Formato 2026/27](/apuntes/01_semestre/ff_fundamentos_fisicos/desde_cero/10_ffi_plan_de_aprobado_y_simulacro)
+
+***
+
 ## 🗺️ Mapa de Contenidos (Temario)
 
 ### Parte I: Campos Electromagnéticos
@@ -59,6 +75,18 @@ tags:
 * [⚡ Guía Rápida y Formulario de Examen (FFI)](/apuntes/01_semestre/ff_fundamentos_fisicos/notas/guia_rapida_examen)
 * [📝 Problemas Tipo de Examen Resueltos (2022–2026)](/apuntes/01_semestre/ff_fundamentos_fisicos/notas/problemas_tipo_examen)
 * [📝 Clase 19.10.2026 (Repaso de Derivadas, EDOs e Integrales)](/apuntes/01_semestre/ff_fundamentos_fisicos/clase/clase-19102026)
+
+### 🎧 Podcast
+
+* [EP01 - Campos Electrostáticos](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep01---campos-electrostáticos) *(\~12 min)*
+* [EP02 - Potencial Eléctrico](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep02---potencial-eléctrico) *(\~12 min)*
+* [EP03 - Campos Magnéticos](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep03---campos-magnéticos) *(\~12 min)*
+* [EP04 - Circuitos de Corriente Continua](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep04---circuitos-de-corriente-continua) *(\~12 min)*
+* [EP05 - Fenómenos Transitorios](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep05---fenómenos-transitorios) *(\~12 min)*
+* [EP06 - Circuitos de Corriente Alterna](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep06---circuitos-de-corriente-alterna) *(\~12 min)*
+* [EP07 - Dispositivos Electrónicos](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep07---dispositivos-electrónicos) *(\~12 min)*
+* [EP08 - Familias Lógicas](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep08---familias-lógicas) *(\~14 min)*
+* [EP09 - Dispositivos Fotónicos](/apuntes/01_semestre/ff_fundamentos_fisicos/podcast/ep09---dispositivos-fotónicos) *(\~12 min)*
 
 ***
 

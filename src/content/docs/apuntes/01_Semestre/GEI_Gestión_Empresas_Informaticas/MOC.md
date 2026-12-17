@@ -81,6 +81,23 @@ $$
 
 * [⚡ Guía Rápida de Examen (Fórmulas y Reglas Clave)](/apuntes/01_semestre/gei_gestión_empresas_informaticas/notas/guia_rapida_examen)
 
+### 🎧 Podcast
+
+* [EP01 - Empresa y empresario](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep01---empresa-y-empresario) *(\~12 min)*
+* [EP02 - El proceso de dirección de la empresa](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep02---el-proceso-de-dirección-de-la-empresa) *(\~12 min)*
+* [EP03 - La dirección de recursos humanos](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep03---la-dirección-de-recursos-humanos) *(\~12 min)*
+* [EP04 - Análisis de problemas y toma de decisiones](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep04---análisis-de-problemas-y-toma-de-decisiones) *(\~12 min)*
+* [EP05 - Técnicas instrumentales de planificación, programación y control](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep05---técnicas-instrumentales-de-planificación-programación-y-control) *(\~12 min)*
+* [EP06 - Elementos financieros](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep06---elementos-financieros) *(\~12 min)*
+* [EP07 - Las inversiones y su selección. La rentabilidad de las inversiones](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep07---las-inversiones-y-su-selección-la-rentabilidad-de-las-inversiones) *(\~12 min)*
+* [EP08 - Las fuentes de financiación y su selección. El coste del capital](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep08---las-fuentes-de-financiación-y-su-selección-el-coste-del-capital) *(\~12 min)*
+* [EP09 - Elementos productivos. El proceso de producción y el factor humano](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep09---elementos-productivos-el-proceso-de-producción-y-el-factor-humano) *(\~12 min)*
+* [EP10 - La capacidad de producción](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep10---la-capacidad-de-producción) *(\~12 min)*
+* [EP11 - La logística](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep11---la-logística) *(\~12 min)*
+* [EP12 - Elementos de marketing, el mercado, la demanda y el presupuesto mercadotécnico](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep12---elementos-de-marketing-el-mercado-la-demanda-y-el-presupuesto-mercadotécnico) *(\~12 min)*
+* [EP13 - Investigación de mercados, segmentación y experimentación comercial](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep13---investigación-de-mercados-segmentación-y-experimentación-comercial) *(\~12 min)*
+* [EP14 - Las variables del marketing](/apuntes/01_semestre/gei_gestión_empresas_informaticas/podcast/ep14---las-variables-del-marketing) *(\~12 min)*
+
 ***
 
 ## 🛠️ Prácticas / PECs
