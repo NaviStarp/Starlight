@@ -111,48 +111,12 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Fundamentos Físicos (FFI)',
-          collapsed: true,
-          items: [
-            {
-              autogenerate: {
-                directory: 'apuntes/01_Semestre/FF_Fundamentos_Fisicos',
-                collapsed: true,
-              },
-            },
-          ],
-        },
-        {
-          label: 'Fundamentos Matemáticos (FMI)',
-          collapsed: true,
-          items: [
-            {
-              autogenerate: {
-                directory: 'apuntes/01_Semestre/FM_Fundamentos_Matematicos',
-                collapsed: true,
-              },
-            },
-          ],
-        },
-        {
           label: 'Redes de Computadores (RC)',
           collapsed: true,
           items: [
             {
               autogenerate: {
-                directory: 'apuntes/01_Semestre/RC_Redes_De_Copmputadoras',
-                collapsed: true,
-              },
-            },
-          ],
-        },
-        {
-          label: 'Diseño y Admón. de SO (DASO)',
-          collapsed: true,
-          items: [
-            {
-              autogenerate: {
-                directory: 'apuntes/01_Semestre/DAS_Diseño_Administracion_Sis',
+                directory: 'apuntes/01_Semestre/01_RC_Redes_de_Computadores',
                 collapsed: true,
               },
             },
@@ -164,19 +128,19 @@ export default defineConfig({
           items: [
             {
               autogenerate: {
-                directory: 'apuntes/01_Semestre/PED_Programacion_Estructuras_AV',
+                directory: 'apuntes/01_Semestre/02_PREDA_Programacion_ED_Avanzadas',
                 collapsed: true,
               },
             },
           ],
         },
         {
-          label: 'Ingeniería de Computadores II (IC2)',
+          label: 'Diseño y Admón. de SO (DASO)',
           collapsed: true,
           items: [
             {
               autogenerate: {
-                directory: 'apuntes/01_Semestre/IC2_Ingenieria_Computadores_2',
+                directory: 'apuntes/01_Semestre/03_DASO_Diseno_Admin_SO',
                 collapsed: true,
               },
             },
@@ -188,7 +152,43 @@ export default defineConfig({
           items: [
             {
               autogenerate: {
-                directory: 'apuntes/01_Semestre/GEI_Gestión_Empresas_Informaticas',
+                directory: 'apuntes/01_Semestre/04_GEI_Gestion_Empresas',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Fundamentos Físicos (FFI)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/05_FFI_Fundamentos_Fisicos',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Ingeniería de Computadores II (IC2)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/06_IC2_Ingenieria_Computadores_2',
+                collapsed: true,
+              },
+            },
+          ],
+        },
+        {
+          label: 'Fundamentos Matemáticos (FMI)',
+          collapsed: true,
+          items: [
+            {
+              autogenerate: {
+                directory: 'apuntes/01_Semestre/07_FMI_Fundamentos_Matematicos',
                 collapsed: true,
               },
             },
