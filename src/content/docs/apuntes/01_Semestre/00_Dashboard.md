@@ -1,32 +1,55 @@
 ---
 title: Dashboard — 1.er Cuatrimestre
 editUrl: false
+head:
+  - tag: link
+    attrs:
+      rel: stylesheet
+      href: https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css
 ---
 
-| Asignatura                                    | Índice                                                                | Cuatrimestre |   Código   |
-| :-------------------------------------------- | :-------------------------------------------------------------------- | :----------: | :--------: |
-| **Fundamentos Físicos de la Informática**     | [Acceder](/apuntes/01_semestre/ff_fundamentos_fisicos/moc)            |      1C      | `71011013` |
-| **Fundamentos Matemáticos de la Informática** | [Acceder](/apuntes/01_semestre/fm_fundamentos_matematicos/moc)        |      1C      | `7101102-` |
-| **Redes de Computadores**                     | [Acceder](/apuntes/01_semestre/rc_redes_de_copmputadoras/moc)         |      1C      | `71012030` |
-| **Diseño y Admón. de Sistemas Operativos**    | [Acceder](/apuntes/01_semestre/das_diseño_administracion_sis/moc)     |      1C      | `71013012` |
-| **Prog. y Estructuras de Datos Avanzadas**    | [Acceder](/apuntes/01_semestre/ped_programacion_estructuras_av/moc)   |      1C      | `71902019` |
-| **Ingeniería de Computadores II**             | [Acceder](/apuntes/01_semestre/ic2_ingenieria_computadores_2/moc)     |      1C      | `71902025` |
-| **Gestión de Empresas Informáticas**          | [Acceder](/apuntes/01_semestre/gei_gestión_empresas_informaticas/moc) |      1C      | `71902031` |
+# 🗂️ Dashboard — 1.er Cuatrimestre (Convocatoria Febrero)
+
+:::note[Estructura homogénea de las 7 asignaturas]
+Todas las carpetas siguen el mismo flujo numerado de estudio:
+`00_MOC_<SIGLA>.md` → `01_Temario/` → `02_Repaso_y_Chuletas/` → `03_Practica_y_Examenes/` → `04_Material_Oficial/` → `05_Podcast/`.
+:::
+
+|  Pri. | Asignatura                        |   Código   |                                     MOC                                     |                                                  Guía Rápida                                                  | Formato y Material Oficial (2026/27)                                                    |                Mínimo sin PEC/PED               |
+| :---: | :-------------------------------- | :--------: | :-------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------- | :---------------------------------------------: |
+| **1** | **Redes de Computadores (RC)**    | `71012030` |      [MOC](/apuntes/01_semestre/01_rc_redes_de_computadores/00_moc_rc)      |      [Guía](/apuntes/01_semestre/01_rc_redes_de_computadores/02_repaso_y_chuletas/rc_guia_rapida_examen)      | Test 20 preg. (4 opc., $+0{,}5/-0{,}1667$), 120 min · **Calc. no prog.**                |  **6,3** (máx. 8; 2 PECs oblig. 20%, mín. 4,0)  |
+| **2** | **Prog. y ED Avanzadas (PREDA)**  | `71902019` | [MOC](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/00_moc_preda) | [Guía](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/02_repaso_y_chuletas/preda_guia_rapida_examen) | 6 test ($+1/-0{,}3$, **corte $\ge 3$**) + 1 desarrollo, 120 min · **Sin material**      | **Prácticas Java OBLIG.** + Ex. **$\ge 4{,}5$** |
+| **3** | **Diseño y Admón. SO (DASO)**     | `71013012` |       [MOC](/apuntes/01_semestre/03_daso_diseno_admin_so/00_moc_daso)       |       [Guía](/apuntes/01_semestre/03_daso_diseno_admin_so/02_repaso_y_chuletas/daso_guia_rapida_examen)       | **Desarrollo** (4–6 preg.), 120 min · **Solo calc. no prog.**                           |        **6,25** (máx. 8; 2 PEDs vol. 20%)       |
+| **4** | **Gestión de Empresas (GEI)**     | `71902031` |        [MOC](/apuntes/01_semestre/04_gei_gestion_empresas/00_moc_gei)       |        [Guía](/apuntes/01_semestre/04_gei_gestion_empresas/02_repaso_y_chuletas/gei_guia_rapida_examen)       | Test 20 preg. (\~50% num., $+0{,}5/-0{,}15$), 120 min · **Calc. no prog., sin form.**   |      **5,6** (mín. para sumar PEC = **0**)      |
+| **5** | **Fundamentos Físicos (FFI)**     | `71011013` |      [MOC](/apuntes/01_semestre/05_ffi_fundamentos_fisicos/00_moc_ffi)      |      [Guía](/apuntes/01_semestre/05_ffi_fundamentos_fisicos/02_repaso_y_chuletas/ffi_guia_rapida_examen)      | 6 miniprob. (3 pts, **corte 4/6**) + 2 prob. (6 pts), 120 min · **Libro orig. + calc.** |        **5,0** (mín. 4,5 para sumar PECs)       |
+| **6** | **Ing. de Computadores II (IC2)** | `71902025` |   [MOC](/apuntes/01_semestre/06_ic2_ingenieria_computadores_2/00_moc_ic2)   |   [Guía](/apuntes/01_semestre/06_ic2_ingenieria_computadores_2/02_repaso_y_chuletas/ic2_guia_rapida_examen)   | 3 prob. desarrollo, 120 min · **Libro anotado + calc. no prog.**                        |      **5,56** (mín. para sumar PED = **0**)     |
+| **7** | **Fundamentos Matemáticos (FMI)** | `7101102-` |    [MOC](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/00_moc_fmi)    |    [Guía](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/02_repaso_y_chuletas/fmi_guia_rapida_examen)    | 4 ejerc. (1–2 oblig., 3–4 opt. 1/2; /9), 120 min · **1 ejemplar escrito, SIN calc.**    |    **5,6/10** ($5/9$; PEC+NAA desde **3,6**)    |
 
 ***
 
-### ⏳ Pendientes por Asignatura
+## 🧭 Plan Maestro de Estudio Paso a Paso
 
-Consulta las listas de verificación de cada asignatura directamente desde su MOC en la tabla superior.
+* **Paso 1 — Riesgos excluyentes y huecos críticos (empezar hoy):**
+  * [ ] **PREDA:** confirmar asistencia presencial y estado de las **2 prácticas Java obligatorias** (sin ellas no corrigen el examen).
+  * [ ] **RC:** estudiar Módulos 1–6 (Forouzan 5.ª ed., Caps. 1–19), entrenar los 20 ejercicios numéricos y verificar estado/plazos de las **2 PECs obligatorias** (20%).
+* **Paso 2 — Asignaturas sin material permitido en examen:**
+  * [ ] **DASO:** dominar permisos/`umask`, `fork`/`exec`/`wait`/`exit`, planificación `p_usrpri`, IPC System V, memoria SVR3 y `s5fs`/`FFS` + practicar 4–6 preguntas de desarrollo.
+  * [ ] **GEI:** memorizar formulario base (sin formulario en examen), priorizar Decisiones/PERT (T4–T5), Finanzas (T6–T8) y Marketing cuantitativo (T12–T13), y vigilar plazos PEC 1/2.
+* **Paso 3 — Asignaturas con libro o material permitido (preparar soporte físico):**
+  * [ ] **FFI:** conseguir/marcar el **libro original de Margarita Bachiller Mayoral (`ISBN 978-84-362-6977-2`)** y entrenar miniproblemas exactos (corte 4/6).
+  * [ ] **IC2:** descargar la **lista oficial de erratas de Ágora**, añadir anotaciones manuscritas permitidas en el libro y blindar P1 (ASG) + P3 (Redes) + P2 (Smith histéresis / Vectorial / VLIW).
+  * [ ] **FMI:** compilar e imprimir el **único cuaderno encuadernado** (`Chuletas/00–07`) y practicar todos los simulacros **sin calculadora**.
+* **Paso 4 — Simulacros cronometrados finales (120 min reales por asignatura):**
+  * [ ] Mínimo 2–3 simulacros por asignatura usando `03_Practica_y_Examenes/Examenes/` (los exámenes de FFI, IC2 y FMI ya están correctamente renombrados a `Febrero` / `Septiembre`).
+
+***
 
 ### ⚡ Acciones Rápidas & Enlaces
 
-* 🌐 [Campus Virtual UNED / Universidad](https://campusvirtual.uned.es)
+* 🌐 [Campus Virtual UNED](https://campusvirtual.uned.es)
 * 🐙 [GitHub / Repositorios](https://github.com)
 * 📌 [📝 Scratchpad / Notas Rápidas](/apuntes/bloc_notas_rapidas)
 
 ### 🎯 Tareas Sueltas del Día
 
 * *(Sin tareas sueltas pendientes.)*
-
-***
