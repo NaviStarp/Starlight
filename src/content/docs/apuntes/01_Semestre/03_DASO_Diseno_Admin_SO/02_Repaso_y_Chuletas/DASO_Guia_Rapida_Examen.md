@@ -56,7 +56,7 @@ tags:
   * `s` si `x` está activo; `S` si `x` **no** está activo.
   * `t` si `x` está activo para otros; `T` si `x` **no** está activo.
 
-* **Permisos en directorios:** `r` = listar contenido; `w` = crear/borrar/renombrar entradas; `x` = atravesar/`cd`. Con *sticky bit* en un directorio, aunque otros tengan `w`, solo el propietario o `root` pueden borrar/renombrar sus ficheros.
+* **Permisos en directorios:** `r` = listar nombres; `w` = crear/borrar/renombrar entradas *(requiere también `x`)*; `x` = atravesar/`cd`/buscar entradas. Con *sticky bit* en un directorio, aunque otros tengan `wx`, solo el propietario del archivo, el propietario del directorio o `root` pueden borrar/renombrar sus ficheros.
 
 ### 1.3 Descriptores, Ficheros Abiertos y Nodos-i
 
@@ -94,7 +94,7 @@ tags:
 
 ### 2.2 Operaciones con Regiones y Reglas de Identificadores
 
-* **7 operaciones con regiones:** `allocreg()` (asigna), `attachreg()` (enlaza al proceso), `growreg()` (crece/decrece **solo datos o pila**, con `brk`/`sbrk` o pila), `loadreg()` (carga desde fichero en `exec`), `detachreg()` (desliga en `exec`/`exit`/`shmdt`), `freereg()` (libera si refcount=0), `dupreg()` (duplica en `fork`).
+* **8 operaciones con regiones:** **bloquear y desbloquear una región** (evita accesos concurrentes mientras el núcleo opera sobre ella; independiente de asignar/liberar), `allocreg()` (asigna), `attachreg()` (liga al proceso), `growreg()` (crece/decrece **solo datos o pila**, con `brk`/`sbrk` o pila), `loadreg()` (carga desde fichero en `exec`), `detachreg()` (desliga en `exec`/`exit`/`shmdt`), `freereg()` (libera si refcount=0), `dupreg()` (duplica en `fork`).
 * **Identificadores y `setuid(par)`:**
   * `pid = 0`: proceso intercambiador (*swapper*); `pid = 1`: `init` (adopta huérfanos).
   * Si `euid == 0` (`root`): `setuid(par)` cambia **tanto `uid` como `euid`** a `par` (irreversible; para poder volver a `root` usar `seteuid()`).
@@ -106,8 +106,8 @@ tags:
 * **5 causas de cambio de contexto:** dormir esperando evento, fin de cuanto, retorno de llamada al sistema cuando hay otro más prioritario, fin de interrupción cuando despierta otro más prioritario, o `exit()`.
 * **Interfaz `syscall()`:** `trap` → cambia a modo núcleo → busca rutina en tabla de llamadas según código → si error, activa **bit de acarreo** del `PS` y devuelve el código de error en `R0`; la librería copia `R0` a `errno` y devuelve **`-1`** al programa.
 * **Estado dormido y `PZERO = 25`:**
-  * **Prioridad $\le 25$ (no interrumpible por señales):** espera E/S de disco (`PRIBIO`), espera de bloque/buffer/nodo-i y espera de memoria/intercambio (`PSWP`).
-  * **Prioridad $> 25$ (interrumpible por señales):** espera terminal, tubería, `pause()`, `wait()`.
+  * **Prioridad $\le 25$ *(valor numérico $\le 25$, mayor prioridad; no interrumpible por señales)*:** espera E/S de disco (`PRIBIO`), espera de bloque/buffer/nodo-i y espera de memoria/intercambio (`PSWP`).
+  * **Prioridad $> 25$ *(valor numérico $> 25$, menor prioridad; interrumpible por señales)*:** espera terminal, tubería, `pause()`, `wait()`.
   * **2 anomalías de `sleep`/`wakeup`:** (1) despierta a **todos** los procesos en un mismo canal aunque solo uno obtenga el recurso; (2) varios eventos distintos pueden mapearse al mismo canal.
 
 ### 2.4 Algoritmos `fork`, Señales, `sleep/wakeup`, `exit/wait`, `exec` y Hebras (Tema 4)
@@ -121,9 +121,10 @@ tags:
 * **`exit()` + `wait()`:** `exit()` libera memoria y ficheros, cierra recursos, pasa **todos sus hijos (vivos y zombis)** a `init` (`pid=1`, enviando `SIGCHLD` a `init` si había zombis), envía `SIGCHLD` al padre y entra en estado **zombi** (`SZOMB`). Su entrada en la tabla de procesos **no se borra hasta que el padre ejecuta `wait()`**.
 * **`exec()`:** Mantiene el **mismo `pid`**, actualiza `euid`/`egid` si `S_ISUID`/`S_ISGID`, desliga regiones antiguas y carga nuevas, **restablece a `SIG_DFL` las señales capturadas**, pero **conserva** las señales ignoradas y bloqueadas, y cierra descriptores con `FCLOSEXEC`.
 * **Hebras:**
-  * *Núcleo:* máximo paralelismo (SMP), bloqueo independiente, pero cambio de modo en cada operación.
-  * *Usuario:* rápidas (sin cambio de modo), pero si una hace llamada bloqueante bloquea todo el proceso y no aprovechan multiprocesadores.
-  * *Procesos ligeros (LWP):* combinan ambos mundos (múltiples hebras de usuario multiplexadas sobre uno o varios LWP del núcleo).
+  * *Hebras del núcleo:* objetos internos del núcleo invisibles directamente al usuario; muy baratas de crear/conmutar (sin cambio de modo usuario↔núcleo en cada operación), planificables independientemente y con máximo paralelismo en SMP.
+  * *Hebras de usuario:* gestionadas por biblioteca en espacio de usuario; rápidas (sin cambio de modo), pero una llamada bloqueante bloquea todo el proceso y no aprovechan SMP (salvo si se multiplexan sobre varios LWP; sin protección del núcleo entre ellas).
+  * *Procesos ligeros (LWP):* hebras visibles al usuario respaldadas 1:1 por una hebra del núcleo (paralelismo real en SMP y bloqueo independiente); su creación, destrucción y sincronización **requieren llamadas al sistema** (doble cambio de modo).
+  * *Modelo híbrido (M:N):* múltiples hebras de usuario multiplexadas sobre uno o varios LWP del núcleo.
 
 ***
 
@@ -173,7 +174,7 @@ $$
 
 * **Tradicional (monoprocesador):** núcleo no expropiable + bloqueo de interrupciones (`npi`) + indicadores `bloqueado`/`deseado`. **Falla en multiprocesadores** (varias CPUs ejecutando código del núcleo en paralelo).
 * **Moderna (SMP):**
-  * *Semáforos del núcleo* (limitación: no sirven para recursos como `getblk()` donde hay que liberar y dormir buscando en otra condición sin interbloqueo).
+  * *Semáforos del núcleo* (limitación con `getblk()`): `wait_sem` (`P()`) **oculta al invocador si el proceso llegó a dormir**; si durmió esperando el buffer, al despertar no hay garantía de que el buffer siga correspondiendo al mismo bloque de disco.
   * *Cerrojos con bucle de espera (spinlocks)*: instrucción atómica `test_and_set`; **regla de oro: nunca dormir ni ceder la CPU teniendo un spinlock**.
   * *Variables de condición:* `wait(cerrojo)` libera el cerrojo y duerme **atómicamente**.
 
@@ -202,7 +203,7 @@ $$
   * **`dmp` (`pfdata`):** una entrada por marco físico $j$; mantiene **lista de marcos libres LRU** (caché software) y **colas de dispersión** por `(dispositivo, bloque)`.
   * **Tabla de intercambio:** contador de copias por cada bloque en swap.
 
-* **`fork()` (COW):** regiones compartidas → solo incrementa refcount en tabla de regiones (`dmp` sigue en 1). Regiones privadas → nueva tabla de páginas, incrementa refcount en `dmp` y tabla de intercambio, activa **`copiar al escribir`** en padre e hijo.
+* **`fork()` (COW):** regiones compartidas → solo incrementa refcount en tabla de regiones (`dmp` sigue en 1). Regiones privadas → nueva tabla de páginas, incrementa refcount en `dmp` y tabla de intercambio, activa **`copiar al escribir`** en padre e hijo y **retira el permiso de escritura (marca solo lectura en los bits hardware de protección de la tabla de páginas)** para disparar el fallo de protección al escribir.
 
 * **`exec()`:** marca `dbd` como `DF`/`DZ`; lista de bloques adjunta al **nodo-i** para evitar recorrer indirectos en cada fallo.
 
@@ -277,6 +278,7 @@ Salvo que se indique lo contrario, las llamadas al sistema devuelven **`0`** o u
 |                      | `execl`, `execv`, `execle`, `execve`, `execlp`, `execvp`          | `l`=lista args (`NULL` final); `v`=array `argv`; `e`=entorno `envp`; `p`=busca en `PATH`. `argv[0]` = nombre programa.                              |
 |                      | `void exit(int status)`                                           | Termina proceso y pasa `status` al padre (zombi hasta `wait`).                                                                                      |
 |                      | `pid_t wait(int *stat_loc)`                                       | Suspende hasta finalizar un hijo; devuelve PID del hijo.                                                                                            |
+|                      | `pid_t waitpid(pid_t pid, int *stat_loc, int options)`            | Como `wait()`, pero permite esperar a un hijo concreto (`pid`) y usar opciones como `WNOHANG`.                                                      |
 |                      | `pid_t getpid()` / `getppid()`                                    | Devuelve PID propio / PID del padre.                                                                                                                |
 |                      | `uid_t getuid()` / `geteuid()` / `getgid()` / `getegid()`         | Consulta identificadores reales y efectivos.                                                                                                        |
 |                      | `int setuid(uid_t uid)` / `int setgid(gid_t gid)`                 | Modifica reales/efectivos según privilegios.                                                                                                        |
@@ -300,12 +302,12 @@ Salvo que se indique lo contrario, las llamadas al sistema devuelven **`0`** o u
 
 ***
 
-## 6. Top 15 Trampas Clásicas de Examen
+## 6. Top 17 Trampas Clásicas de Examen
 
 1. **¿Qué espacio ve el núcleo?** En modo núcleo el proceso **no** accede al espacio de direcciones de otros procesos; la variable `u` solo apunta al área U del proceso activo.
 2. **Interrupciones vs. procesos del núcleo:** Las interrupciones y excepciones las atienden **rutinas del núcleo** (que **no pueden dormir**, salvo manipuladores de fallos de página y hebras en Solaris 2.x), no procesos independientes.
 3. **`dup`/`fork` vs. doble `open`:** `dup()` y `fork()` comparten entrada en la tabla de ficheros abiertos (mismo desplazamiento L/E); dos `open()` crean entradas distintas.
-4. **Permisos en directorios:** `drw-------` permite crear/borrar/listar nombres pero **no** entrar (`cd`) ni abrir ficheros dentro por falta de `x`.
+4. **Permisos en directorios:** `drw-------` **solo** permite listar nombres (`ls dir`, sin `-l`), y **no** permite entrar (`cd`), abrir ficheros **ni crear ni borrar** nada dentro por falta del permiso de búsqueda `x`.
 5. **Orden de lectura en `sleep()`:** Si al entrar a `sleep(canal, pri)` hay señal pendiente y `pri > 25`, ejecuta el Caso 2.1 (no duerme formalmente, devuelve `EINTR`).
 6. **`exec()` y señales:** Resetea a `SIG_DFL` las señales con manejador propio (porque su código deja de existir en memoria), pero **conserva** las ignoradas (`SIG_IGN`) y bloqueadas.
 7. **Escalas de prioridad invertidas:** Tradicional `0–127` (**menor** = más prioridad; `0–49` núcleo); SVR4 `0–159` (**mayor** = más prioridad; `100–159` RT).
@@ -317,3 +319,5 @@ Salvo que se indique lo contrario, las llamadas al sistema devuelven **`0`** o u
 13. **Directas en `s5fs`:** `di_addr` tiene **10** entradas directas (`0..9`), 1 indirecta simple (`10`), 1 doble (`11`) y 1 triple (`12`); la indirección triple requiere hasta **4 lecturas** para hallar la dirección del bloque de datos.
 14. **Borrado físico de un fichero abierto:** Desaparece del directorio al hacer `unlink`, pero el nodo-i y los bloques solo se liberan cuando `v_count == 0` (`VOP_INACTIVE`).
 15. **`specfs` y nodo-s común:** Existe **un único nodo-s común** por dispositivo físico para coordinar el último `d_close()` y evitar múltiples copias de página en memoria virtual.
+16. **`$ cat /etc/shadow` por usuario normal:** **FALSO** que pida la contraseña de administración; al carecer de permiso de lectura sobre `/etc/shadow`, la orden falla directamente con **`Permiso denegado`** (`Permission denied`).
+17. **0 cambios de contexto ante syscall + interrupciones anidadas (BSD4.3):** Si un proceso `A` invoca una llamada al sistema y durante su atención llegan interrupciones anidadas (p. ej., disco y reloj), se producen **0 cambios de contexto** porque el núcleo BSD4.3 es **no expropiable**: las interrupciones se atienden apilando y extrayendo capas en la **PCC** del propio proceso `A`.

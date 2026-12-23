@@ -211,7 +211,7 @@ Porque este dibujo exacto (dos pilas en paralelo conectadas a un nudo superior) 
 
 > **Enunciado:** Halla el equivalente Thévenin ($V_{Th}, R_{Th}$) visto desde los bornes $A$ y $B$ de la rama central en un circuito donde: a la izquierda hay una pila $V_1 = 20\ \text{V}$ (+ arriba) en serie con $R_1 = 2\,\Omega$; a la derecha hay una pila $V_2 = 16\ \text{V}$ (+ arriba) en serie con $R_2 = 2\,\Omega$; y en la rama central conectada a $A$ hay una resistencia $R_3 = 2\,\Omega$ hasta el borne libre (el borne inferior $B$ es el cable de abajo).
 
-*(¡Este es exactamente el circuito de *Junio 2025, P4* cuando le quitas el condensador!)*
+*(¡Este es exactamente el circuito de *Febrero 2025, P4* cuando le quitas el condensador!)*
 
 1. **Voltaje en abierto ($V_{Th}$):** como los bornes $A\text{–}B$ están abiertos, por $R_3$ no pasa corriente ($I_{R_3} = 0$), así que no cae tensión en $R_3$: el voltaje en $A$ es el mismo que en el nudo superior entre $R_1$ y $R_2$. Aplicamos Millman entre las ramas izquierda y derecha:
 
@@ -231,7 +231,7 @@ Porque este dibujo exacto (dos pilas en paralelo conectadas a un nudo superior) 
 
 1. Tres resistencias de $10\,\Omega$, $15\,\Omega$ y $30\,\Omega$ se conectan en paralelo a una fuente de $15\ \text{V}$. ¿Cuál es la resistencia equivalente y la corriente total que sale de la fuente?
 2. En un circuito de dos ramas en paralelo, la rama 1 tiene $V_1 = 30\ \text{V}$ (+ arriba) y $R_1 = 6\,\Omega$; la rama 2 tiene $V_2 = 12\ \text{V}$ (**¡cuidado: + ABAJO!**) y $R_2 = 3\,\Omega$. Calcula el voltaje del nudo superior con Millman.
-3. Calcula el equivalente Thévenin ($V_{Th}$ y $R_{Th}$) de una fuente de $V = 36\ \text{V}$ en serie con $R_1 = 3\,\Omega$ seguida de $R_2 = 6\,\Omega$ en paralelo a masa (los bornes $A\text{–}B$ están en paralelo con $R_2$, como el lado izquierdo de *2023 Jun-2, P4*).
+3. Calcula el equivalente Thévenin ($V_{Th}$ y $R_{Th}$) de una fuente de $V = 36\ \text{V}$ en serie con $R_1 = 3\,\Omega$ seguida de $R_2 = 6\,\Omega$ en paralelo a masa (los bornes $A\text{–}B$ están en paralelo con $R_2$, como el lado izquierdo de *2023 Feb-2, P4*).
 
 :::note[Ver solución paso a paso]
 
@@ -239,7 +239,7 @@ Porque este dibujo exacto (dos pilas en paralelo conectadas a un nudo superior) 
 1. **Paralelo de tres:** $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{10} + \dfrac{1}{15} + \dfrac{1}{30} = \dfrac{3 + 2 + 1}{30} = \dfrac{6}{30} = \dfrac{1}{5} \implies R_{\text{eq}} = \mathbf{5\,\Omega}$. Corriente total: $I = \dfrac{15}{5} = \mathbf{3\ \text{A}}$.
 2. **Millman con pila invertida:** ¡ojo al signo negativo de $V_2$ porque su $+$ apunta hacia abajo!
    $V_A = \frac{\frac{30}{6} + \frac{-12}{3}}{\frac{1}{6} + \frac{1}{3}} = \frac{5 - 4}{0.5} = \frac{1}{0.5} = \mathbf{2\ \text{V}}$
-3. **Thévenin divisor de tensión (*2023 Jun-2, P4*):**
+3. **Thévenin divisor de tensión (*2023 Feb-2, P4*):**
    * Sin carga en $A\text{–}B$, $R_1$ y $R_2$ forman un divisor de tensión:
      $V_{Th} = 36\cdot\frac{R_2}{R_1 + R_2} = 36\cdot\frac{6}{3 + 6} = \mathbf{24\ \text{V}}$
    * Apagando la pila de $36\ \text{V}$ (cable), $R_1$ y $R_2$ quedan en paralelo vistos desde $A\text{–}B$:

@@ -146,9 +146,14 @@ ffun
 
 * **Optimalidad:** Por inducción usando el mismo **Lema 3.2.1** (la arista elegida es la más barata que sale de la componente conexa $C_i$ de $u$, pues todas las estrictamente menores ya fueron evaluadas).
 * **Coste temporal:** Dominado por la ordenación de las $a$ aristas: **$O(a \log a) \equiv O(a \log n)$**, asumiendo un **grafo conexo** (de modo que $n - 1 \le a \le n(n-1)/2$ y la inicialización $O(n)$ no domina) y una estructura **Union-Find eficiente** (con unión por rango y compresión de caminos).
+  * *(Observación del libro, pág. 73)*: Utilizar un **montículo** para almacenar las aristas pendientes **no mejora el análisis del caso peor** ($O(a \log n)$), pero resulta ventajoso en la práctica si el ARM se completa pronto quedando muchas aristas sin examinar (ahorra el trabajo de ordenarlas todas).
 * **Comparativa Prim vs. Kruskal:**
   * **Grafo denso ($a \approx n^2$):** Preferible **Prim** con matriz ($O(n^2)$).
   * **Grafo disperso ($a \approx n$):** Preferible **Kruskal** ($O(a \log n)$) o Prim con montículo.
+
+:::note[El ARM NO conserva caminos mínimos desde un origen]
+Un Árbol de Recubrimiento Mínimo minimiza la **suma total de aristas** del árbol, pero el camino entre un origen y un vértice $v$ dentro del ARM puede ser estrictamente más largo que el camino mínimo en el grafo original: siempre se cumple $\text{CAM\_MIN}(\text{ARM}, v) \ge \text{CAM\_MIN}(G, v)$ *(para caminos mínimos desde un origen se usa **Dijkstra**)*.
+:::
 
 ***
 
@@ -279,7 +284,7 @@ Piensa en la cola del banco: si la persona de delante tarda 30 minutos y detrás
 
 1. **¿Sirve el voraz para la mochila 0-1 (objetos enteros)?** **NO**, solo para la mochila fraccionable.
 2. **¿Funcionan Prim, Kruskal y Dijkstra con aristas de peso negativo?** **Prim y Kruskal SÍ** funcionan con pesos negativos (solo la implementación con centinela `-1` del libro asume pesos $\ge 0$); **Dijkstra NO** garantiza el óptimo si hay pesos negativos.
-3. **¿Es único el ARM de un grafo?** **NO**, si hay aristas con pesos iguales (o peso 0) pueden existir varios árboles de recubrimiento con el mismo coste mínimo.
+3. **¿Es único el ARM de un grafo? ¿Conserva caminos mínimos?** **NO** es único si hay pesos iguales (o $0$), y **NO conserva caminos mínimos** desde un origen ($\text{CAM\_MIN}(\text{ARM}, v) \ge \text{CAM\_MIN}(G, v)$).
 4. **¿Cuándo usar Prim y cuándo Kruskal?** Prim ($O(n^2)$) en grafos **densos**; Kruskal ($O(a \log n)$) en grafos **dispersos**.
 5. **En Planificación con plazos:** Ordenar por beneficio **decreciente**, comprobar factibilidad ordenando por fecha tope **creciente** (Lema 3.3.1), o ubicando cada tarea en el **mayor (último) hueco libre $\le \min(n, f_i)$**.
 

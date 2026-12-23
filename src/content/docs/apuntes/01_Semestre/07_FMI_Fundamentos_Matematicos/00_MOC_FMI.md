@@ -63,6 +63,7 @@ Permitido **un único ejemplar de cualquier material escrito** (libros, apuntes,
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (FMI — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/02_repaso_y_chuletas/fmi_roadmap)
   * [🖨️ Dossier Único Consolidado para Imprimir (Fichas 00–07)](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/02_repaso_y_chuletas/fmi_dossier_unico_examen)
   * [⚡ Guía Rápida de Escritorio (FMI — 2 págs.)](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/02_repaso_y_chuletas/fmi_guia_rapida_examen)
   * **Dossier único imprimible (`Chuletas/`):**

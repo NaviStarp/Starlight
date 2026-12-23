@@ -58,7 +58,7 @@ Arquitectura con **UA** (*User Agent*), **MTA** (*Mail Transfer Agent* — servi
 * **SMTP** (*Simple Mail Transfer Protocol*, **TCP puerto 25**): protocolo de **empuje (*push*)** para enviar correo del cliente al servidor y entre servidores. **Limitación:** solo soporta texto **ASCII NVT de 7 bits**.
 * **MIME** (*Multipurpose Internet Mail Extensions*): **transforma datos no-ASCII (imágenes, audio, adjuntos binarios, acentos/UTF-8) a formato ASCII NVT de 7 bits** para poder transportarlos sobre SMTP (cabeceras `MIME-Version`, `Content-Type`, `Content-Transfer-Encoding` como Base64).
 * **Acceso al buzón (protocolos *pull*):**
-  * **POP3** (**TCP puerto 110**): sencillo; típicamente descarga y borra del servidor (sin sincronización avanzada de carpetas).
+  * **POP3** (**TCP puerto 110**): sencillo (sin sincronización avanzada de carpetas); define **2 modos oficiales**: **borrado (*delete*)**, que elimina los mensajes del servidor al descargarlos (equipo propio), y **mantenimiento (*keep*)**, que los conserva en el servidor (consulta desde un equipo temporal).
   * **IMAP** (**TCP puerto 143**): mantiene el correo en el servidor, permite carpetas, búsqueda y acceso sincronizado desde múltiples dispositivos.
 
 ### 19.4 DNS (*Domain Name System*)

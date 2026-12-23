@@ -70,7 +70,7 @@ Notación `A.B.C.D/n`: los **$n$ bits de la izquierda** identifican la red y los
 
 ### 13.3 DHCP y NAT
 
-* **DHCP** (configuración automática de IP, máscara, puerta de enlace y DNS; UDP puertos 67/68): 4 mensajes **DORA** (**D**iscover → **O**ffer → **R**equest → **A**CK).
+* **DHCP** (configuración automática de IP, máscara, puerta de enlace y DNS): usa **UDP** y **ambos puertos son bien conocidos** (**`67`** servidor y **`68`** cliente, excepción al uso habitual de puerto efímero en cliente); intercambio de 4 mensajes **DORA** (**D**iscover → **O**ffer → **R**equest → **A**CK).
 * **NAT / NAPT (PAT):** traduce direcciones privadas internas a una o pocas IPs públicas externas (PAT añade traducción de **puertos TCP/UDP** para compartir una sola IP pública).
 
 ***
@@ -93,6 +93,9 @@ Notación `A.B.C.D/n`: los **$n$ bits de la izquierda** identifican la red y los
 | **Header Checksum**            |    16 bits   | Solo cubre la **cabecera** IPv4 (recalculado en cada router por `TTL`)              |
 | **IP Origen / Destino**        | 32 + 32 bits | Direcciones extremo a extremo                                                       |
 | **Options + Padding**          |  0–40 bytes  | Solo si `HLEN > 5`: $\text{bytes de opciones} = (HLEN - 5)\times 4$                 |
+
+* **Mapa compacto de bytes (cabecera IPv4 sin opciones, 20 B — volcados hexadecimales):**
+  * `Byte 0`: Ver (4 b) + `HLEN` (4 b) *(p. ej. `0x45` = IPv4, 20 B)* · `Byte 1`: ToS/DSCP · `Bytes 2–3`: Longitud total · `Bytes 4–5`: ID · `Bytes 6–7`: Flags (3 b) + Fragment Offset (13 b) · `Byte 8`: `TTL` · `Byte 9`: Protocolo (`0x01` ICMP, `0x06` TCP, `0x11` UDP) · `Bytes 10–11`: Checksum · `Bytes 12–15`: IP origen · `Bytes 16–19`: IP destino.
 
 :::note[Trampa estrella UNED — Campo `HLEN`
 

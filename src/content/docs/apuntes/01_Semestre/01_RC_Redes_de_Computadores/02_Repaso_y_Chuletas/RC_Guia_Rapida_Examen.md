@@ -51,7 +51,7 @@ tags:
 * **ARQ ($a = T_{\text{prop}}/T_{\text{trans}}$, $m$ bits seq):**
   * Stop-and-Wait: $\eta = \dfrac{1}{1+2a}$ · Go-Back-N: $W_s \le 2^m - 1, W_r = 1$ · Selective Repeat: $W_s, W_r \le 2^{m-1}$.
 * **ALOHA:** Puro $S = G e^{-2G}$ (máx. **$0{,}184$ en $G=0{,}5$**) · Ranurado $S = G e^{-G}$ (máx. **$0{,}368$ en $G=1$**).
-* **CSMA/CD trama mínima:** $L_{\min} \ge 2 \cdot T_{\text{prop}} \cdot R$ (bits; $\div 8$ = bytes).
+* **CSMA / CSMA-CD:** periodo vulnerable CSMA = **$T_{\text{prop}} = d/v$** *(no $2T_{\text{prop}}$)* · trama mínima CSMA/CD: $L_{\min} \ge 2 \cdot T_{\text{prop}} \cdot R$ (bits; $\div 8$ = bytes).
 * **Ethernet (sin preámbulo 7 B + SFD 1 B):** mín. **64 B**, máx. **1518 B** (payload 46–1500 B).
 
 ### Capa de Red y Transporte (Módulos 4–5)
@@ -59,7 +59,7 @@ tags:
 * **CIDR `/n`:** total $= 2^{32-n}$ · hosts asignables $= 2^{32-n}-2$ · $2^k$ subredes $\implies /(n+k)$.
 * **IPv4 `HLEN`:** palabras de **4 B** (`5` = 20 B mín., `15` = 60 B máx., opciones $= (HLEN-5)\times 4$).
 * **Fragmentación IPv4:** payload máx. = mayor múltiplo de 8 $\le \text{MTU}-20$ (`1480 B` si MTU=1500) · `Offset` = byte inicial $\div 8$.
-* **UDP (8 B):** `[Src 2B][Dst 2B][Len 2B][Checksum 2B]` · datos $= \text{Len}-8$ · $\eta = \dfrac{\text{datos}}{\text{datos}+8}$.
+* **UDP (8 B):** `[Src 2B][Dst 2B][Len 2B][Checksum 2B]` · datos $= \text{Len}-8$ · carga útil máx. sobre IPv4 (sin opc.) = **`65507 B`** ($65535-20-8$) · $\eta = \dfrac{\text{datos}}{\text{datos}+8}$.
 * **TCP (20–60 B):** `MSS = MTU - 40` · `SYN`/`FIN` gastan 1 seq · `Seq` = **1.er byte** del segmento.
 * **RTO:** $RTT_S + 4\cdot RTT_D$. **Congestión:** Timeout $\to$ `ssthresh=cwnd/2`, `cwnd=1`; 3 ACKs dup. $\to$ Tahoe `cwnd=1`, **Reno** `cwnd=ssthresh`.
 
@@ -69,15 +69,17 @@ tags:
 
 ### A. Estándares Ethernet y Codificaciones
 
-| Estándar                | Velocidad | Topología / Medio           | Codificación                          |
-| :---------------------- | :-------: | :-------------------------- | :------------------------------------ |
-| **`10Base-T`**          |  10 Mbps  | **Estrella** / Par trenzado | **Manchester** (`baudios:bits = 2:1`) |
-| **`100Base-TX`**        |  100 Mbps | Estrella / 2 pares UTP      | **`4B/5B` + `MLT-3`**                 |
-| **`100Base-FX`**        |  100 Mbps | Estrella / Fibra            | **`4B/5B` + `NRZ-I`**                 |
-| **`100Base-T4`**        |  100 Mbps | Estrella / 4 pares cat 3    | **`8B/6T`**                           |
-| **`1000Base-SX/LX/CX`** |   1 Gbps  | Estrella / Fibra o twinax   | **`8B/10B`**                          |
-| **`1000Base-T`**        |   1 Gbps  | Estrella / 4 pares UTP      | **`4D-PAM5`**                         |
-| **10GbE**               |  10 Gbps  | Estrella (Full-Duplex)      | **`64B/66B`** *(sin CSMA/CD)*         |
+| Estándar                | Velocidad | Topología / Medio                     | Codificación                                          |
+| :---------------------- | :-------: | :------------------------------------ | :---------------------------------------------------- |
+| **`10Base-T`**          |  10 Mbps  | **Estrella** / Par trenzado           | **Manchester** (`baudios:bits = 2:1`)                 |
+| **`10Base-F`**          |  10 Mbps  | Estrella / Fibra óptica               | **Manchester**                                        |
+| **`100Base-TX`**        |  100 Mbps | Estrella / 2 pares UTP                | **`4B/5B` + `MLT-3`**                                 |
+| **`100Base-FX`**        |  100 Mbps | Estrella / Fibra                      | **`4B/5B` + `NRZ-I`**                                 |
+| **`100Base-T4`**        |  100 Mbps | Estrella / 4 pares cat 3              | **`8B6T`**                                            |
+| **`1000Base-SX/LX/CX`** |   1 Gbps  | Estrella / Fibra o twinax             | **`8B/10B` + `NRZ`**                                  |
+| **`1000Base-T`**        |   1 Gbps  | Estrella / 4 pares UTP                | **`4D-PAM5`**                                         |
+| **`10GBase-S/L/E`**     |  10 Gbps  | Estrella / Fibra (Full-Duplex)        | **`64B/66B`** *(`10GBase-X4`: `8B/10B`; sin CSMA/CD)* |
+| **`10GBase-T`**         |  10 Gbps  | Estrella / UTP cat 6/6a (Full-Duplex) | **`64B/65B` + LDPC + PAM-16** *(sin CSMA/CD)*         |
 
 ### B. Tabla Rápida CIDR (`/16` a `/30`)
 
@@ -105,7 +107,7 @@ tags:
 | **Telnet**       |                 TCP **23**                | Texto plano inseguro                             |
 | **SMTP**         |                 TCP **25**                | Solo ASCII NVT 7 bits (**MIME** adapta binarios) |
 | **DNS**          |               UDP/TCP **53**              | Primario = dueño zona; TCP para transf. zona     |
-| **DHCP**         |              UDP **67 / 68**              | DORA                                             |
+| **DHCP**         |              UDP **67 / 68**              | Ambos bien conocidos (67 srv / 68 cli); DORA     |
 | **HTTP / HTTPS** |              TCP **80 / 443**             | HTTP/1.0 no persistente (2 RTT/obj)              |
 | **POP3 / IMAP**  |             TCP **110 / 143**             | POP3 descarga; IMAP sincroniza en servidor       |
 | **SNMP**         |             UDP **161 / 162**             | Get/Set (161), Trap (162)                        |
@@ -118,7 +120,7 @@ tags:
 ## 3. Top 15 Trampas Reales de Exámenes UNED (2022–2026)
 
 1. **Capa del switch:** su capa superior es **L2 (Enlace)**; el repetidor/hub es L1; el router es L3.
-2. **Manchester:** relación **`baudios:bits = 2:1`** (no `1:2` ni `1:1`).
+2. **Manchester (¡lee el orden pedido!):** **`baudios:bits = 2:1`**, pero **`bits:baudios = 1:2`** (nunca `1:1`).
 3. **Shannon con dB:** ¡siempre convierte $\text{SNR} = 10^{\text{SNR}_{\text{dB}}/10}$ antes de aplicar $\log_2(1+\text{SNR})$!
 4. **PCM con $L$ niveles:** $n_b = \log_2 L$, $f_s = 2B$, **$R = 2 B n_b$** y $\text{SNR}_{\text{dB}} = 6{,}02 n_b + 1{,}76$.
 5. **ASK binaria vs. QPSK:** a igual tasa $N$ y $d$, $B_{\text{ASK}}$ es el **doble** que $B_{\text{QPSK}}$.
@@ -126,7 +128,7 @@ tags:
 7. **MAC `01:00:5E:...`:** 1.er byte impar en su LSB (`01`) $\implies$ **multicast** (no unicast).
 8. **ALOHA puro vs. ranurado:** puro $G=0{,}5, S=0{,}184$; ranurado $G=1, S=0{,}368$.
 9. **CSMA/CD $L_{\min}$:** no olvides el **factor 2** ($2 T_{\text{prop}} R$) ni pasar de **bits a bytes ($\div 8$)**.
-10. **Ethernet `1000Base-SX/LX/CX` vs. `1000Base-T`:** fibra/twinax = **`8B/10B`**; par trenzado = **`4D-PAM5`**.
+10. **Ethernet `1000Base-SX/LX/CX` vs. `1000Base-T`:** fibra/twinax = **`8B/10B` + `NRZ`**; par trenzado = **`4D-PAM5`**.
 11. **IPv4 `HLEN`:** `0001` = corrupto (mín. `0101` = 20 B); `1010` = 40 B totales = **20 B de opciones**.
 12. **Fragmentación IPv4:** el offset va en **unidades de 8 bytes**; no mezcles `MTU` con payload (`MTU - 20`).
 13. **Checksum UDP en IPv4:** **opcional**; si no se calcula se rellena con **todos ceros** (`0x0000`), no unos.

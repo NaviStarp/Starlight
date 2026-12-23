@@ -60,9 +60,15 @@ El marketing interactúa directamente con **producción** y **finanzas**: las pe
 
 $\text{Objetivos} \leftrightarrow \text{Información y previsiones} \rightarrow \text{Alternativas} \rightarrow \text{Pruebas} \rightarrow \text{Toma de decisión} \rightarrow \text{Ejecución} \rightarrow \text{Análisis de desviaciones}$
 
-### Principios del *marketing-mix*
+### Principios y secuencia de condicionantes del *marketing-mix*
 
-La mezcla comercial óptima combina **producto**, **distribución**, **promoción/comunicación** y **precio**, partiendo siempre de las necesidades insatisfechas del mercado y de las limitaciones financieras, técnicas y comerciales de la empresa. Se rige por cinco principios:
+La mezcla comercial óptima combina **producto**, **distribución**, **promoción/comunicación** y **precio**, partiendo siempre de dos tipos de información inicial —las **necesidades insatisfechas del mercado** y las **limitaciones financieras, técnicas y comerciales de la empresa**— de cuya confrontación se deducen el segmento objetivo y el **producto**. Cada decisión constituye una limitación adicional para las decisiones posteriores:
+
+* **Política de distribución**: condicionada por las necesidades y características del mercado objetivo, las limitaciones de la empresa y de la red de distribución, y los atributos del producto.
+* **Política de promoción y publicidad**: condicionada por las **necesidades y características del mercado**, las **limitaciones comerciales y publicitarias de la empresa**, las **características del producto** y el **tipo de distribución elegido**.
+* **Política de precios**: determinada por las necesidades y características del mercado, las del producto, las de los tipos de distribución y promoción seleccionados, y las limitaciones de la empresa.
+
+El *marketing-mix* se rige por cinco principios:
 
 * **Principio de restricción en la toma de decisiones**.
 * **Principio de interdependencia**.
@@ -116,7 +122,7 @@ $$
 
 ### 4.2 Optimización en competencia monopolística
 
-Para maximizar el beneficio $B = p\cdot q - c_v\cdot q - C_F - A - F$, derivando respecto a $p$, $F$ y $A$ e igualando a cero se obtienen tres reglas de oro:
+Para maximizar el beneficio $B = p\cdot q - c_v\cdot q - C_F - A - F$, la **optimización simultánea de $(p, A, F)$** se obtiene igualando a cero sus derivadas parciales ($\frac{\partial B}{\partial p} = \frac{\partial B}{\partial A} = \frac{\partial B}{\partial F} = 0$), lo que conduce a tres reglas de oro:
 
 * **Precio óptimo** ($l_p > 1$, regla de Amoroso-Robinson):
 
@@ -138,7 +144,11 @@ Para maximizar el beneficio $B = p\cdot q - c_v\cdot q - C_F - A - F$, derivando
 
 * **Con restricción presupuestaria** ($M = A + F$): se plantea el lagrangiano $Z = B + \lambda(M - A - F)$.
 
-* **Reparto territorial del presupuesto ($E$)** entre dos territorios $A$ y $B$: $Z = q_A(E_A) + q_B(E_B) + \lambda(E - E_A - E_B)$.
+* **Reparto territorial óptimo del presupuesto ($E$)** entre dos territorios $A$ y $B$ ($E_A + E_B = E$): maximizando $Z = q_A(E_A) + q_B(E_B) + \lambda(E - E_A - E_B)$ respecto a $E_A$, $E_B$ y $\lambda$, la condición de óptimo exige **igualar las productividades marginales del esfuerzo comercial** en ambos territorios:
+
+  $$
+  \frac{dq_A}{dE_A} = \frac{dq_B}{dE_B} \qquad \text{sujeto a } E_A + E_B = E
+  $$
 
 ***
 

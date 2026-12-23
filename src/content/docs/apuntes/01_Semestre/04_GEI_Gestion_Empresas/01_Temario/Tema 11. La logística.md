@@ -163,7 +163,7 @@ Una empresa consume $q = 3\,600\text{ unidades/año}$ de un componente. Cada ped
 2. **Frecuencia de pedidos**: $3\,600 / 300 = 12\text{ pedidos/año}$ (uno cada $360 / 12 = 30\text{ días}$).
 3. **Punto de pedido**: la demanda diaria es $3\,600 / 360 = 10\text{ u./día}$, luego hay que pedir cuando queden:
    $R = 5 \cdot 10 = 50\text{ unidades}$
-4. **Coste anual de gestión**: $C_P = 4 \cdot \frac{300}{2} = 600\,€$ y $C_R = 50 \cdot \frac{3\,600}{300} = 600\,€ \implies C_T = 1\,200\,€$ *(fíjate en que en el óptimo siempre coinciden $C_P = C_R$)*.
+4. **Coste anual de gestión**: $C_P = 4 \cdot \frac{300}{2} = 600\,€$ y $C_R = 50 \cdot \frac{3\,600}{300} = 600\,€ \implies C_T = 1\,200\,€$ *(fíjate en que en el óptimo, cuando $S_s = 0$, siempre coinciden $C_P = C_R$)*.
 
 :::
 
@@ -196,7 +196,17 @@ En casi todos los almacenes se cumple la regla de Pareto: un pequeño porcentaje
 Comprende el conjunto de elementos destinados a conducir materialmente el producto desde el vendedor hasta el comprador, con el objetivo de ofrecer un **buen nivel de servicio a coste moderado**.
 
 * **Decisiones clave**: medios de transporte, localización de almacenes/puntos de venta, rutas e itinerarios, nivel y organización de almacenes, disposición de materiales, embalaje, medios propios o ajenos y selección/relación con transportistas.
-* **Optimización de envíos**: para minimizar los costes totales de transporte cubriendo las demandas desde los distintos almacenes hacia los puntos de compra se emplea el **modelo de transporte o modelo de Hitchcock** (un caso particular de programación lineal).
+* **Optimización de envíos (Modelo de Transporte o de Hitchcock)**: es un caso particular de programación lineal que minimiza el coste total de enviar mercancía desde $n$ almacenes (u orígenes, con oferta/capacidad $Q_i$) hasta $m$ puntos de compra (o destinos, con demanda $C_j$). Si $X_{ij} \ge 0$ es la cantidad transportada del origen $i$ al destino $j$ con coste unitario $c_{ij}$:
+
+  $$
+  \min Z = \sum_{i=1}^{n}\sum_{j=1}^{m} c_{ij}\,X_{ij}
+  $$
+
+  sujeto a las restricciones de **oferta** (capacidad de cada origen) y **demanda** (necesidad de cada destino):
+
+  $$
+  \sum_{j=1}^{m} X_{ij} \le Q_i \quad (i = 1, \dots, n) \qquad\qquad \sum_{i=1}^{n} X_{ij} \ge C_j \quad (j = 1, \dots, m) \qquad\qquad X_{ij} \ge 0
+  $$
 
 ***
 

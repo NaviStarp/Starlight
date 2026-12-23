@@ -78,7 +78,7 @@ $$
 
 * **Fórmula en módulo + dibujo:** En problemas de equilibrio no te líes con fórmulas vectoriales feas. Calcula el **tamaño** de $F$ sin signos (usando $|q_1|, |q_2|$), dibuja hacia dónde apunta la flecha (si se atrae o se repele) y aplica el equilibrio de fuerzas:
   * **Carga flotando sin caer** (*2022 Sep*): Fuerza eléctrica hacia arriba $=$ Peso hacia abajo $\implies |q|E = m g$.
-  * **Bolita colgada de un hilo frente a una pared cargada** (*2022 Jun-2*): las dos fuerzas perpendiculares forman un triángulo rectángulo con el ángulo $\theta$ del hilo:
+  * **Bolita colgada de un hilo frente a una pared cargada** (*2022 Feb-2*): las dos fuerzas perpendiculares forman un triángulo rectángulo con el ángulo $\theta$ del hilo:
 
     $$
     \tan\theta = \frac{F_{\text{eléctrica}}}{\text{Peso}} = \frac{|q|E}{m g}
@@ -99,14 +99,14 @@ Imagina un ventilador encendido en medio de una habitación: aunque no pongas la
 
 ### Chuleta de campos que debes reconocer por su forma
 
-| Objeto que crea el campo                | Fórmula del tamaño $E$                                                       | Cómo apuntan las flechas                                                                       |
-| :-------------------------------------- | :--------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
-| **Carga puntual $q$**                   | \$E = \dfrac{K                                                               | q                                                                                              | }{r^2}\$                   | Salen si $q>0$, entran si $q<0$.                                                          |
-| **Hilo infinito ($\lambda$)**           | $E = \dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{2K\lambda}{r}$            | Como las púas de un limpiabotellas, perpendicular al hilo ($r$ es la distancia perpendicular). |
-| **Plano infinito aislante ($\sigma$)**  | $E = \dfrac{\sigma}{2\varepsilon_0}$                                         | Perpendiculares al plano, **iguales a cualquier distancia**.                                   |
-| **Superficie de un conductor**          | $E = \dfrac{\sigma}{\varepsilon_0}$                                          | Perpendiculares hacia fuera (**el doble** que un plano aislante).                              |
-| **Anillo de radio $R$ en su eje ($z$)** | $E_z = \dfrac{K Q z}{(R^2+z^2)^{3/2}}$                                       | A lo largo del eje del anillo (en el centro $z=0$ vale $0$).                                   |
-| **Disco de radio $R$ en su eje ($z$)**  | \$E_z = \operatorname{sgn}(z)\dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{ | z                                                                                              | }{\sqrt{R^2+z^2}}\right)\$ | Perpendiculares al disco (para $z>0$ salen si $\sigma>0$; para $z<0$ cambian de sentido). |
+| Objeto que crea el campo                | Fórmula del tamaño $E$                                                                                             | Cómo apuntan las flechas                                                                       |
+| :-------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Carga puntual $q$**                   | $E = \dfrac{K\lvert q\rvert}{r^2}$                                                                                 | Salen si $q>0$, entran si $q<0$.                                                               |
+| **Hilo infinito ($\lambda$)**           | $E = \dfrac{\lvert\lambda\rvert}{2\pi\varepsilon_0 r} = \dfrac{2K\lvert\lambda\rvert}{r}$                          | Como las púas de un limpiabotellas, perpendicular al hilo ($r$ es la distancia perpendicular). |
+| **Plano infinito aislante ($\sigma$)**  | $E = \dfrac{\lvert\sigma\rvert}{2\varepsilon_0}$                                                                   | Perpendiculares al plano, **iguales a cualquier distancia**.                                   |
+| **Superficie de un conductor**          | $E = \dfrac{\lvert\sigma\rvert}{\varepsilon_0}$                                                                    | Perpendiculares hacia fuera (**el doble** que un plano aislante).                              |
+| **Anillo de radio $R$ en su eje ($z$)** | $E_z = \dfrac{K Q z}{(R^2+z^2)^{3/2}}$                                                                             | A lo largo del eje del anillo (en el centro $z=0$ vale $0$).                                   |
+| **Disco de radio $R$ en su eje ($z$)**  | $E_z = \operatorname{sgn}(z)\dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{\lvert z\rvert}{\sqrt{R^2+z^2}}\right)$ | Perpendiculares al disco (para $z>0$ salen si $\sigma>0$; para $z<0$ cambian de sentido).      |
 
 :::note[Trampa de examen: Plano infinito + Hilo infinito juntos]
 Si un problema mezcla un **plano infinito** y un **hilo infinito** (o dos planos inclinados), no puedes usar Gauss de golpe porque no comparten simetría. Calcula $\vec{E}_1$ (del plano) y $\vec{E}_2$ (del hilo) por separado mirando bien hacia dónde apunta cada flecha, y **súmalos como vectores** ($\vec{E} = \vec{E}_1 + \vec{E}_2$).
@@ -205,7 +205,7 @@ En un metal (conductor) las cargas pueden moverse libremente. Cuando ya están q
 
 ***
 
-### Nivel 2 — Miniproblema real UNED: Flujo en pirámide (*Junio 2026, P2*)
+### Nivel 2 — Miniproblema real UNED: Flujo en pirámide (*Febrero 2026, P2*)
 
 > **Enunciado:** Calcula el flujo eléctrico que atraviesa todas las caras laterales (sin contar la base) de una pirámide de base hexagonal de lado $s = 5\ \text{cm}$, si hay un campo uniforme $E = 10\ \text{N/C}$ perpendicular entrando por la base hacia el vértice.
 
@@ -239,7 +239,7 @@ En un metal (conductor) las cargas pueden moverse libremente. Cuando ya están q
 
 ***
 
-### Nivel 3 — Problema de examen: Esfera + densidad $\rho(r)$ + corteza (*Junio 2025, P1*)
+### Nivel 3 — Problema de examen: Esfera + densidad $\rho(r)$ + corteza (*Febrero 2025, P1*)
 
 > **Enunciado:** Una esfera metálica maciza de radio $R_1 = 10\ \text{cm}$ está rodeada por una corteza esférica conductora concéntrica de radio interior $R_i = 25\ \text{cm}$ y exterior $R_e = 30\ \text{cm}$ (ambas descargadas inicialmente). En el hueco entre ambas ($R_1 < r < R_i$) existe una densidad volumétrica de carga $\rho(r) = \dfrac{4}{r^2}\ \text{C/m}^3$. Calcula la carga en las superficies $R_1$, $R_i$ y $R_e$.
 
@@ -278,8 +278,8 @@ En un metal (conductor) las cargas pueden moverse libremente. Cuando ya están q
 ## 🎯 Autoevaluación rápida (pon a prueba lo aprendido)
 
 1. Un cilindro de radio $R = 3\ \text{cm}$ y longitud $L = 20\ \text{cm}$ tiene densidad volumétrica $\rho(r) = 4r^2\ \text{C/m}^3$ (en SI). Calcula su carga total (*2022 Sep, P2*).
-2. Un hilo infinito cargado con $\lambda = 5\ \mu\text{C/m}$ atraviesa por el centro una esfera de radio $R = 20\ \text{cm}$. ¿Cuál es el flujo eléctrico neto que sale por la esfera? (*2024 Jun-2, P2*).
-3. Un electrón entra con $\vec{v}_0 = 6\times 10^3\,\hat{u}_y\ \text{m/s}$ en un campo uniforme $\vec{E} = 2\times 10^3\,\hat{u}_z\ \text{N/C}$. Escribe la ecuación de su trayectoria $z(y)$ (*2025 Jun-2, P2*).
+2. Un hilo infinito cargado con $\lambda = 5\ \mu\text{C/m}$ atraviesa por el centro una esfera de radio $R = 20\ \text{cm}$. ¿Cuál es el flujo eléctrico neto que sale por la esfera? (*2024 Feb-2, P2*).
+3. Un electrón entra con $\vec{v}_0 = 6\times 10^3\,\hat{u}_y\ \text{m/s}$ en un campo uniforme $\vec{E} = 2\times 10^3\,\hat{u}_z\ \text{N/C}$. Escribe la ecuación de su trayectoria $z(y)$ (*2025 Feb-2, P2*).
 
 :::note[Ver solución paso a paso]
 

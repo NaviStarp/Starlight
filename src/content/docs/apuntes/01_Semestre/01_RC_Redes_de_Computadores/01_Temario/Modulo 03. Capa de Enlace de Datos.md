@@ -32,6 +32,7 @@ La capa de enlace gestiona la comunicación **salto a salto (nodo a nodo)** dent
 * **Unicast:** el **bit menos significativo del 1.er byte es `0`** (en hex el 2.º dígito es **par**: `0,2,4,6,8,A,C,E`).
 * **Multicast:** el **bit menos significativo del 1.er byte es `1`** (2.º dígito **impar**: `1,3,5,7,9,B,D,F`). *Ejemplo fijo UNED: `01:00:5E:00:00:01` es **multicast** (mapeo de IPv4 multicast).*
 * **Broadcast:** todos los bits a `1` (`FF:FF:FF:FF:FF:FF`).
+* **Regla de origen:** una dirección MAC **multicast o broadcast nunca** puede ser dirección de **origen** (la MAC origen es siempre **unicast**, ya que una trama parte de una única interfaz).
 
 ### 7.2 Detección y corrección de errores
 
@@ -61,6 +62,7 @@ Sea $m$ el número de bits para numerar secuencias ($0$ a $2^m - 1$) y $a = \dfr
 | **Go-Back-N (GBN)**       | $\le \mathbf{2^m - 1}$ |            $1$           | Descarta desordenadas y retransmite desde la perdida      | $\min\!\left(1, \dfrac{W_s}{1 + 2a}\right)$ |
 | **Selective Repeat (SR)** | $\le \mathbf{2^{m-1}}$ |  $\le \mathbf{2^{m-1}}$  | Almacena fuera de orden y retransmite **solo** la perdida | $\min\!\left(1, \dfrac{W_s}{1 + 2a}\right)$ |
 
+* **Stop-and-Wait ARQ (variable `S`):** en estado *Ready*, el emisor mantiene la variable de estado **`S`** ($0$ o $1$), que guarda el n.º de secuencia del **próximo** paquete a enviar (y el receptor mantiene `R`, el siguiente esperado).
 * **Piggybacking:** aprovechar una trama de datos en sentido inverso para incluir el ACK.
 
 ### 8.3 HDLC y PPP
@@ -79,8 +81,8 @@ Sea $m$ el número de bits para numerar secuencias ($0$ a $2^m - 1$) y $a = \dfr
 | **ALOHA puro**     |   $S = G\,e^{-2G}$  | **$S = 0{,}184$ (18,4%) en $G = 0{,}5$** |    $2\,T_{fr}$    |
 | **ALOHA ranurado** |   $S = G\,e^{-G}$   |   **$S = 0{,}368$ (36,8%) en $G = 1$**   |      $T_{fr}$     |
 
-* **CSMA** (*Carrier Sense Multiple Access*): escuchar antes de transmitir (*1-persistente*, *no persistente*, *$p$-persistente*).
-* **CSMA/CD** (Ethernet cableada semidúplex): escucha mientras transmite; si detecta colisión (dos estaciones transmiten a la vez), emite señal *jam* y espera un **backoff binario exponencial** ($k$ intentos $\to$ elige $R \in \{0,\dots,2^k-1\}$ ranuras).
+* **CSMA** (*Carrier Sense Multiple Access*): escuchar antes de transmitir (*1-persistente*, *no persistente*, *$p$-persistente*). Su **periodo vulnerable** es **$T_{\text{prop}} = d/v$** *(¡NO $2\,T_{\text{prop}}$!)*.
+* **CSMA/CD** (Ethernet cableada estándar, **1-persistente** en semidúplex): escucha mientras transmite; si detecta colisión (dos estaciones transmiten a la vez), emite señal *jam* y espera un **backoff binario exponencial**: tras $k$ colisiones elige $R \in \{0,\dots,2^{\min(k,10)}-1\}$ ranuras —**tope de ventana en $k = 10$** ($2^{10}-1 = 1023$)— y **aborta** en **$k_{\max} = 15$** (**16 intentos** fallidos).
   * **Tamaño mínimo de trama (¡pregunta estrella UNED!):**
     $L_{\min} \ge 2 \cdot T_{\text{prop}} \cdot R \quad (\text{en bits})$
     *(Dividir por 8 para obtener bytes).*
@@ -105,16 +107,18 @@ Sea $m$ el número de bits para numerar secuencias ($0$ a $2^m - 1$) y $a = \dfr
 
 ### 10.2 Tabla maestra de estándares Ethernet (¡memorizar!)
 
-| Generación   | Estándar                | Medio              | Topología                   | Codificación (línea / bloque) |
-| :----------- | :---------------------- | :----------------- | :-------------------------- | :---------------------------- |
-| **10 Mbps**  | `10Base5` / `10Base2`   | Coaxial            | Bus                         | **Manchester**                |
-| **10 Mbps**  | **`10Base-T`**          | Par trenzado UTP   | **Estrella**                | **Manchester**                |
-| **100 Mbps** | **`100Base-TX`**        | 2 pares UTP cat 5  | Estrella                    | **`4B/5B` + `MLT-3`**         |
-| **100 Mbps** | `100Base-FX`            | Fibra óptica       | Estrella                    | **`4B/5B` + `NRZ-I`**         |
-| **100 Mbps** | `100Base-T4`            | 4 pares UTP cat 3  | Estrella                    | **`8B/6T`**                   |
-| **1 Gbps**   | **`1000Base-SX/LX/CX`** | Fibra / Twinax     | Estrella                    | **`8B/10B`**                  |
-| **1 Gbps**   | **`1000Base-T`**        | 4 pares UTP cat 5e | Estrella                    | **`4D-PAM5`**                 |
-| **10 Gbps**  | `10GBase-S/L/E/T`       | Fibra / UTP        | Estrella (solo Full-Duplex) | `64B/66B` *(sin CSMA/CD)*     |
+| Generación   | Estándar                | Medio                | Topología              | Codificación (línea / bloque)                         |
+| :----------- | :---------------------- | :------------------- | :--------------------- | :---------------------------------------------------- |
+| **10 Mbps**  | `10Base5` / `10Base2`   | Coaxial              | Bus                    | **Manchester**                                        |
+| **10 Mbps**  | **`10Base-T`**          | Par trenzado UTP     | **Estrella**           | **Manchester**                                        |
+| **10 Mbps**  | `10Base-F`              | Fibra óptica         | Estrella               | **Manchester**                                        |
+| **100 Mbps** | **`100Base-TX`**        | 2 pares UTP cat 5    | Estrella               | **`4B/5B` + `MLT-3`**                                 |
+| **100 Mbps** | `100Base-FX`            | Fibra óptica         | Estrella               | **`4B/5B` + `NRZ-I`**                                 |
+| **100 Mbps** | `100Base-T4`            | 4 pares UTP cat 3    | Estrella               | **`8B6T`**                                            |
+| **1 Gbps**   | **`1000Base-SX/LX/CX`** | Fibra / Twinax       | Estrella               | **`8B/10B` + `NRZ`**                                  |
+| **1 Gbps**   | **`1000Base-T`**        | 4 pares UTP cat 5e   | Estrella               | **`4D-PAM5`**                                         |
+| **10 Gbps**  | **`10GBase-S/L/E`**     | Fibra óptica         | Estrella (Full-Duplex) | **`64B/66B`** *(`10GBase-X4`: `8B/10B`; sin CSMA/CD)* |
+| **10 Gbps**  | **`10GBase-T`**         | 4 pares UTP cat 6/6a | Estrella (Full-Duplex) | **`64B/65B` + LDPC + PAM-16** *(sin CSMA/CD)*         |
 
 ***
 
@@ -123,7 +127,14 @@ Sea $m$ el número de bits para numerar secuencias ($0$ a $2^m - 1$) y $a = \dfr
 * **Arquitecturas 802.11 (Wi-Fi):** **BSS** (*Basic Service Set*, *ad hoc* o con **AP**) y **ESS** (*Extended Service Set*, varios BSS unidos por sistema de distribución).
 * **Problema del nodo oculto:** dos estaciones fuera de alcance mutuo transmiten a la vez hacia el mismo AP → colisión. **Solución:** mecanismo opcional **`RTS` / `CTS`** que reserva el canal actualizando el temporizador **`NAV`** (*Network Allocation Vector*) en los vecinos.
 * **Tiempos:** **`SIFS`** (más corto, para ACK/CTS) $<$ **`DIFS`** (espera antes de nueva trama de datos).
-* **Trama 802.11:** hasta **4 campos de dirección MAC** según los bits `To DS` y `From DS`.
+* **Trama 802.11:** hasta **4 campos de dirección MAC** según los bits `To DS` y `From DS`:
+
+  | `To DS` | `From DS` | Escenario                            | Dir. 1 (Receptor inalámbrico) | Dir. 2 (Emisor inalámbrico) | Dir. 3               | Dir. 4               |
+  | :-----: | :-------: | :----------------------------------- | :---------------------------- | :-------------------------- | :------------------- | :------------------- |
+  |   `0`   |    `0`    | *Ad hoc* (IBSS, estación → estación) | Destino (DA)                  | Origen (SA)                 | BSSID                | N/A                  |
+  |   `0`   |    `1`    | AP → estación (sale del DS)          | Destino (DA)                  | AP emisor (BSSID)           | Origen original (SA) | N/A                  |
+  |   `1`   |    `0`    | Estación → AP (entra al DS)          | AP receptor (BSSID)           | Origen (SA)                 | Destino final (DA)   | N/A                  |
+  |   `1`   |    `1`    | AP → AP (puente inalámbrico WDS)     | AP receptor (RA)              | AP emisor (TA)              | Destino final (DA)   | Origen original (SA) |
 * **Bluetooth (IEEE 802.15):** **piconet** (1 maestro + hasta **7 esclavos activos**, 255 aparcados); varias piconets enlazadas forman una **scatternet**.
 
 ***

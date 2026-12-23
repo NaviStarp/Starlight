@@ -43,37 +43,37 @@ Este archivo unifica las Fichas `00` a `07` con saltos de página entre fichas p
 
 ## Radar Instantáneo: Si el enunciado pide... -> Ve a...
 
-| Si el enunciado te pide...                                                                         |     Frecuencia    | Ficha y Tipo                                                                                                                                                                       |
-| :------------------------------------------------------------------------------------------------- | :---------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `red(A)`, matriz de paso `P` (`PA = red(A)`), producto de elementales, `P^{-1}`, o reconstruir `A` |   Muy frecuente   | \[\[01_Algebra_Matrices_Operaciones_y_Sistemas#Tipo 1.1 — Gauss-Jordan, matriz de paso P y matrices elementales `[Muy frecuente]`\|Ficha 01 · Tipo 1.1]]                           |
-| Clasificar y resolver un sistema lineal `Ax = b` (Rouché-Frobenius) o hallar base de `ker A`       |   Muy frecuente   | \[\[01_Algebra_Matrices_Operaciones_y_Sistemas#Tipo 1.2 — Sistemas lineales (Rouché-Frobenius y núcleo) `[Muy frecuente]`\|Ficha 01 · Tipo 1.2]]                                   |
-| Calcular un determinante o la matriz inversa `A^{-1}` (por adjunta o por Gauss-Jordan)             |     Frecuente     | \[\[01_Algebra_Matrices_Operaciones_y_Sistemas#Tipo 1.3 — Determinantes y Matriz Inversa `[Frecuente]`\|Ficha 01 · Tipo 1.3]]                                                      |
-| Operación interna (`*`, `+`, `o`, `<>`): conmutativa, asociativa, neutro o simétrico               |     Ocasional     | \[\[01_Algebra_Matrices_Operaciones_y_Sistemas#Tipo 1.4 — Operaciones internas y propiedades `[Ocasional]`\|Ficha 01 · Tipo 1.4]]                                                  |
-| Probar si un conjunto es base, independencia lineal o coordenadas en `R^n`, `P_n`, `M_2`           |     Frecuente     | \[\[02_Espacios_Bases_Cambios_y_Subespacios#Tipo 2.1 — Independencia lineal, bases y coordenadas `[Frecuente]`\|Ficha 02 · Tipo 2.1]]                                              |
-| Matrices de cambio de base `M_{A->B}` y `M_{B->A}` (en canónica o con relaciones entre bases)      |   Muy frecuente   | \[\[02_Espacios_Bases_Cambios_y_Subespacios#Tipo 2.2 — Matrices de cambio de base `[Muy frecuente]`\|Ficha 02 · Tipo 2.2]]                                                         |
-| Ecuaciones paramétricas e implícitas de un subespacio (también en base `A`) o `E_1 \cap E_2`       |     Frecuente     | \[\[02_Espacios_Bases_Cambios_y_Subespacios#Tipo 2.3 — Subespacios: paramétricas, implícitas e intersección `[Frecuente]`\|Ficha 02 · Tipo 2.3]]                                   |
-| Calcular `F(v)` por linealidad o matriz asociada `M(F; A, B)` (en `R^n`, `P_n`, `M_2`, `R`)        |   Muy frecuente   | \[\[03_Aplicaciones_Lineales_y_Diagonalizacion#Tipo 3.1 — Evaluación por linealidad y Matriz asociada M(F; A, B) `[Muy frecuente]`\|Ficha 03 · Tipo 3.1]]                          |
-| Calcular `M(F; A', B')` por cambio de bases en una aplicación lineal                               |     Frecuente     | \[\[03_Aplicaciones_Lineales_y_Diagonalizacion#Tipo 3.2 — Cambio de bases en aplicaciones lineales `[Frecuente]`\|Ficha 03 · Tipo 3.2]]                                            |
-| Dimensión, base y ecuaciones implícitas de `ker F` e `Im F` en base `A` o `B`                      |     Frecuente     | \[\[03_Aplicaciones_Lineales_y_Diagonalizacion#Tipo 3.3 — Núcleo e Imagen (dimensión, base y ecuaciones) `[Frecuente]`\|Ficha 03 · Tipo 3.3]]                                      |
-| Autovalores, subespacios propios, diagonalización (`D`, `B`) y potencias `C^k`                     |   Muy frecuente   | \[\[03_Aplicaciones_Lineales_y_Diagonalizacion#Tipo 3.4 — Diagonalización de matrices y potencias `[Muy frecuente]`\|Ficha 03 · Tipo 3.4]]                                         |
-| Diferenciabilidad (valor absoluto), monotonía, extremos locales/globales y Weierstrass             |   Muy frecuente   | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.1 — Diferenciabilidad, monotonía, extremos y Weierstrass `[Muy frecuente]`\|Ficha 04 · Tipo 4.1]]                     |
-| Función inversa `f^{-1}`, dominio, diferenciabilidad y derivada `(f^{-1})'(y_0)`                   |   Muy frecuente   | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.2 — Función inversa, dominio y derivada `[Muy frecuente]`\|Ficha 04 · Tipo 4.2]]                                      |
-| Polinomio de Taylor 1D, reescribir en potencias de `(x-a)` o cota de error (Lagrange)              |   Muy frecuente   | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.3 — Polinomio de Taylor 1D y Cota de Error (Lagrange) `[Muy frecuente]`\|Ficha 04 · Tipo 4.3]]                        |
-| Límites (L'Hôpital, `1^inf`), continuidad, asíntotas y raíces reales (Bolzano)                     |     Frecuente     | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.4 — Límites (L'Hôpital), Continuidad, Asíntotas y Bolzano `[Frecuente]`\|Ficha 04 · Tipo 4.4]]                        |
-| Supremo, ínfimo, sucesiones e inducción matemática                                                 |     Ocasional     | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.5 — Supremo, ínfimo, sucesiones e Inducción `[Ocasional]`\|Ficha 04 · Tipo 4.5]]                                      |
-| Bisección, Newton-Raphson y diferencias finitas                                                    |     Ocasional     | \[\[04_Calculo_1D_Limites_Derivadas_Taylor_y_Numerico#Tipo 4.6 — Métodos Numéricos (Bisección, Newton y Diferencias Finitas) `[Ocasional]`\|Ficha 04 · Tipo 4.6]]                  |
-| Parciales, orden superior `D_{12121}`, derivada direccional o plano tangente                       |   Muy frecuente   | \[\[05_Calculo_Varias_Variables_y_Optimizacion#Tipo 5.1 — Derivadas parciales, orden superior, direccional y plano tangente `[Muy frecuente]`\|Ficha 05 · Tipo 5.1]]               |
-| Regla de la cadena: jacobiana de composición, EDPs o derivada de integral en `(x, y)`              |   Muy frecuente   | \[\[05_Calculo_Varias_Variables_y_Optimizacion#Tipo 5.2 — Regla de la Cadena (jacobianas, EDPs e integrales en $(x,y)$) `[Muy frecuente]`\|Ficha 05 · Tipo 5.2]]                   |
-| Matriz Hessiana, formas cuadráticas y Taylor orden 2 en `R^2` o `R^k`                              |   Muy frecuente   | \[\[05_Calculo_Varias_Variables_y_Optimizacion#Tipo 5.3 — Matriz Hessiana, Formas Cuadráticas y Taylor en $\mathbb{R}^2$ y $\mathbb{R}^k$ `[Muy frecuente]`\|Ficha 05 · Tipo 5.3]] |
-| Gradiente, puntos críticos, extremos locales/globales y convexidad en `R^2`                        |     Frecuente     | \[\[05_Calculo_Varias_Variables_y_Optimizacion#Tipo 5.4 — Extremos relativos, globales y convexidad en $\mathbb{R}^2$ `[Frecuente]`\|Ficha 05 · Tipo 5.4]]                         |
-| Topología en `R^k` (abierto, cerrado, compacto) y límites en varias variables                      |     Ocasional     | \[\[05_Calculo_Varias_Variables_y_Optimizacion#Tipo 5.5 — Topología en $\mathbb{R}^k$ y Límites en varias variables `[Ocasional]`\|Ficha 05 · Tipo 5.5]]                           |
-| Derivación de integral con límites variables y su Polinomio de Taylor                              |   Muy frecuente   | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.1 — Derivación de integrales con límites variables y Taylor `[Muy frecuente]`\|Ficha 06 · Tipo 6.1]]                               |
-| Integrales 1D (inmediatas, partes, sustitución, racionales, valor absoluto)                        |   Muy frecuente   | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.2 — Integrales 1D (inmediatas, partes, sustitución, racionales y valor absoluto) `[Muy frecuente]`\|Ficha 06 · Tipo 6.2]]          |
-| Integrales dobles sobre rectángulos (elegir o invertir orden)                                      |     Frecuente     | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.3 — Integrales dobles sobre rectángulos (Fubini) `[Frecuente]`\|Ficha 06 · Tipo 6.3]]                                              |
-| Triángulos y recintos Tipo I / Tipo II, cambio de orden y caso degenerado                          |   Muy frecuente   | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.4 — Triángulos, recintos Tipo I / Tipo II y cambio de orden `[Muy frecuente]`\|Ficha 06 · Tipo 6.4]]                               |
-| Integrales dobles en coordenadas polares (cuadrantes, círculos desplazados)                        |   Muy frecuente   | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.5 — Coordenadas Polares y Cambio de Variable en el plano `[Muy frecuente]`\|Ficha 06 · Tipo 6.5]]                                  |
-| Sumas de Riemann (límite de sumas)                                                                 |     Ocasional     | \[\[06_Integrales_1D_y_Integrales_Dobles#Tipo 6.6 — Sumas de Riemann e Integración Numérica `[Ocasional]`\|Ficha 06 · Tipo 6.6]]                                                   |
-| Tabla rápida de derivadas, integrales inmediatas, trigonometría, `ln`/`e` y aproximaciones         | Consulta continua | [Ficha 07 · Formulario y Valores](#ficha-07-formulario-de-derivadas-integrales-y-valores-exactos)                                                                                  |
+| Si el enunciado te pide...                                                                         |     Frecuencia    | Ficha y Tipo                                                                                             |
+| :------------------------------------------------------------------------------------------------- | :---------------: | :------------------------------------------------------------------------------------------------------- |
+| `red(A)`, matriz de paso `P` (`PA = red(A)`), producto de elementales, `P^{-1}`, o reconstruir `A` |   Muy frecuente   | [Ficha 01 · Tipo 1.1](#tipo-11--gauss-jordan-matriz-de-paso-p-y-matrices-elementales)                    |
+| Clasificar y resolver un sistema lineal `Ax = b` (Rouché-Frobenius) o hallar base de `ker A`       |   Muy frecuente   | [Ficha 01 · Tipo 1.2](#tipo-12--sistemas-lineales-rouché-frobenius-y-núcleo)                             |
+| Calcular un determinante o la matriz inversa `A^{-1}` (por adjunta o por Gauss-Jordan)             |     Frecuente     | [Ficha 01 · Tipo 1.3](#tipo-13--determinantes-y-matriz-inversa)                                          |
+| Operación interna (`*`, `+`, `o`, `<>`): conmutativa, asociativa, neutro o simétrico               |     Ocasional     | [Ficha 01 · Tipo 1.4](#tipo-14--operaciones-internas-y-propiedades)                                      |
+| Probar si un conjunto es base, independencia lineal o coordenadas en `R^n`, `P_n`, `M_2`           |     Frecuente     | [Ficha 02 · Tipo 2.1](#tipo-21--independencia-lineal-bases-y-coordenadas)                                |
+| Matrices de cambio de base `M_{A->B}` y `M_{B->A}` (en canónica o con relaciones entre bases)      |   Muy frecuente   | [Ficha 02 · Tipo 2.2](#tipo-22--matrices-de-cambio-de-base)                                              |
+| Ecuaciones paramétricas e implícitas de un subespacio (también en base `A`) o `E_1 \cap E_2`       |     Frecuente     | [Ficha 02 · Tipo 2.3](#tipo-23--subespacios-paramétricas-implícitas-e-intersección)                      |
+| Calcular `F(v)` por linealidad o matriz asociada `M(F; A, B)` (en `R^n`, `P_n`, `M_2`, `R`)        |   Muy frecuente   | [Ficha 03 · Tipo 3.1](#tipo-31--evaluación-por-linealidad-y-matriz-asociada-mf-a-b)                      |
+| Calcular `M(F; A', B')` por cambio de bases en una aplicación lineal                               |     Frecuente     | [Ficha 03 · Tipo 3.2](#tipo-32--cambio-de-bases-en-aplicaciones-lineales)                                |
+| Dimensión, base y ecuaciones implícitas de `ker F` e `Im F` en base `A` o `B`                      |     Frecuente     | [Ficha 03 · Tipo 3.3](#tipo-33--núcleo-e-imagen-dimensión-base-y-ecuaciones)                             |
+| Autovalores, subespacios propios, diagonalización (`D`, `B`) y potencias `C^k`                     |   Muy frecuente   | [Ficha 03 · Tipo 3.4](#tipo-34--diagonalización-de-matrices-y-potencias)                                 |
+| Diferenciabilidad (valor absoluto), monotonía, extremos locales/globales y Weierstrass             |   Muy frecuente   | [Ficha 04 · Tipo 4.1](#tipo-41--diferenciabilidad-monotonía-extremos-y-weierstrass)                      |
+| Función inversa `f^{-1}`, dominio, diferenciabilidad y derivada `(f^{-1})'(y_0)`                   |   Muy frecuente   | [Ficha 04 · Tipo 4.2](#tipo-42--función-inversa-dominio-y-derivada)                                      |
+| Polinomio de Taylor 1D, reescribir en potencias de `(x-a)` o cota de error (Lagrange)              |   Muy frecuente   | [Ficha 04 · Tipo 4.3](#tipo-43--polinomio-de-taylor-1d-y-cota-de-error-lagrange)                         |
+| Límites (L'Hôpital, `1^inf`), continuidad, asíntotas y raíces reales (Bolzano)                     |     Frecuente     | [Ficha 04 · Tipo 4.4](#tipo-44--límites-lhôpital-continuidad-asíntotas-y-bolzano)                        |
+| Supremo, ínfimo, sucesiones e inducción matemática                                                 |     Ocasional     | [Ficha 04 · Tipo 4.5](#tipo-45--supremo-ínfimo-sucesiones-e-inducción)                                   |
+| Bisección, Newton-Raphson y diferencias finitas                                                    |     Ocasional     | [Ficha 04 · Tipo 4.6](#tipo-46--métodos-numéricos-bisección-newton-y-diferencias-finitas)                |
+| Parciales, orden superior `D_{12121}`, derivada direccional o plano tangente                       |   Muy frecuente   | [Ficha 05 · Tipo 5.1](#tipo-51--derivadas-parciales-orden-superior-direccional-y-plano-tangente)         |
+| Regla de la cadena: jacobiana de composición, EDPs o derivada de integral en `(x, y)`              |   Muy frecuente   | [Ficha 05 · Tipo 5.2](#tipo-52--regla-de-la-cadena-jacobianas-edps-e-integrales-en-x-y)                  |
+| Matriz Hessiana, formas cuadráticas y Taylor orden 2 en `R^2` o `R^k`                              |   Muy frecuente   | [Ficha 05 · Tipo 5.3](#tipo-53--matriz-hessiana-formas-cuadráticas-y-taylor-en-r2-y-rk)                  |
+| Gradiente, puntos críticos, extremos locales/globales y convexidad en `R^2` o `R^k`                |     Frecuente     | [Ficha 05 · Tipo 5.4](#tipo-54--extremos-relativos-globales-y-convexidad-en-r2-y-rk)                     |
+| Topología en `R^k` (abierto, cerrado, compacto) y límites en varias variables                      |     Ocasional     | [Ficha 05 · Tipo 5.5](#tipo-55--topología-en-rk-y-límites-en-varias-variables)                           |
+| Derivación de integral con límites variables y su Polinomio de Taylor                              |   Muy frecuente   | [Ficha 06 · Tipo 6.1](#tipo-61--derivación-de-integrales-con-límites-variables-y-taylor)                 |
+| Integrales 1D (inmediatas, partes, sustitución, racionales, valor absoluto)                        |   Muy frecuente   | [Ficha 06 · Tipo 6.2](#tipo-62--integrales-1d-inmediatas-partes-sustitución-racionales-y-valor-absoluto) |
+| Integrales dobles sobre rectángulos (elegir o invertir orden)                                      |     Frecuente     | [Ficha 06 · Tipo 6.3](#tipo-63--integrales-dobles-sobre-rectángulos-fubini)                              |
+| Triángulos y recintos Tipo I / Tipo II, cambio de orden y caso degenerado                          |   Muy frecuente   | [Ficha 06 · Tipo 6.4](#tipo-64--triángulos-recintos-tipo-i--tipo-ii-y-cambio-de-orden)                   |
+| Integrales dobles en coordenadas polares (cuadrantes, círculos desplazados)                        |   Muy frecuente   | [Ficha 06 · Tipo 6.5](#tipo-65--coordenadas-polares-y-cambio-de-variable-en-el-plano)                    |
+| Sumas de Riemann (límite de sumas)                                                                 |     Ocasional     | [Ficha 06 · Tipo 6.6](#tipo-66--sumas-de-riemann-e-integración-numérica)                                 |
+| Tabla rápida de derivadas, integrales inmediatas, trigonometría, `ln`/`e` y aproximaciones         | Consulta continua | [Ficha 07 · Formulario y Valores](#ficha-07-formulario-de-derivadas-integrales-y-valores-exactos)        |
 
 ***
 
@@ -97,7 +97,9 @@ Este archivo unifica las Fichas `00` a `07` con saltos de página entre fichas p
 
 ***
 
-## Tipo 1.1 — Gauss-Jordan, matriz de paso P y matrices elementales `[Muy frecuente]`
+## Tipo 1.1 — Gauss-Jordan, matriz de paso P y matrices elementales
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule `red(A)`", "halle la matriz de paso `P` tal que `PA = red(A)`", "exprese `P` (o `A`) como producto de matrices elementales", "calcule `P^{-1}`", o "dadas `red(A)` y `P`, reconstruya `A` y resuelva `Ax = b`".
 
@@ -200,7 +202,9 @@ Este archivo unifica las Fichas `00` a `07` con saltos de página entre fichas p
 
 ***
 
-## Tipo 1.2 — Sistemas lineales (Rouché-Frobenius y núcleo) `[Muy frecuente]`
+## Tipo 1.2 — Sistemas lineales (Rouché-Frobenius y núcleo)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Clasifique y resuelva el sistema lineal", "halle la matriz `A` del sistema y una base del `ker A`".
 
@@ -258,7 +262,9 @@ Este archivo unifica las Fichas `00` a `07` con saltos de página entre fichas p
 
 ***
 
-## Tipo 1.3 — Determinantes y Matriz Inversa `[Frecuente]`
+## Tipo 1.3 — Determinantes y Matriz Inversa
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule el determinante", "estudie si es invertible y halle `A^{-1}`", "exprese `A^{-1}` y `A` como producto de matrices elementales".
 
@@ -315,7 +321,9 @@ $\det M = (-1)^{1+4} \cdot d \cdot \det\begin{pmatrix} e & 0 & e \\ 0 & f & 0 \\
 
 ***
 
-## Tipo 1.4 — Operaciones internas y propiedades `[Ocasional]`
+## Tipo 1.4 — Operaciones internas y propiedades
+
+*Frecuencia en examen: Ocasional*
 
 **Cuándo usarlo:** "Estudie si la operación `*` (o `+`, `o`, `<>`) es conmutativa, asociativa, si existe elemento neutro o elemento simétrico" (o tabla de Cayley).
 
@@ -370,7 +378,9 @@ Por signos: $a \star b = ab$ si $a, b > 0$; $-ab$ si $a, b < 0$; $0$ en otro cas
 
 ***
 
-## Tipo 2.1 — Independencia lineal, bases y coordenadas `[Frecuente]`
+## Tipo 2.1 — Independencia lineal, bases y coordenadas
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Pruebe que `A` y `B` son bases", "estudie si son linealmente independientes", "calcule las coordenadas de `v` (o polinomio `q`, o matriz `C`) respecto de la base `A`".
 
@@ -411,7 +421,9 @@ $\mathbf{q}_A = \left(-\frac{5}{2},\ \frac{1}{2},\ -\frac{3}{2}\right)^T$
 
 ***
 
-## Tipo 2.2 — Matrices de cambio de base `[Muy frecuente]`
+## Tipo 2.2 — Matrices de cambio de base
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Señale / calcule las matrices de cambio de base de `A` a `B` y de `B` a `A`", "dadas relaciones entre `u_i` y `v_i`, halle las coordenadas de `v` respecto de `A` y de `B`".
 
@@ -475,7 +487,9 @@ $\mathbf{q}_A = \left(-\frac{5}{2},\ \frac{1}{2},\ -\frac{3}{2}\right)^T$
 
 ***
 
-## Tipo 2.3 — Subespacios: paramétricas, implícitas e intersección `[Frecuente]`
+## Tipo 2.3 — Subespacios: paramétricas, implícitas e intersección
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule unas ecuaciones paramétricas e implícitas del subespacio `W`", "determine ecuaciones implícitas de `G[{v}]` en coordenadas respecto a `A`", "halle `E_1 \cap E_2`".
 
@@ -541,7 +555,9 @@ Sea $W \subset \mathbb{R}^n$ de dimensión $k = \dim W$ (o trabajando en coorden
 
 ***
 
-## Tipo 3.1 — Evaluación por linealidad y Matriz asociada M(F; A, B) `[Muy frecuente]`
+## Tipo 3.1 — Evaluación por linealidad y Matriz asociada M(F; A, B)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule razonadamente `F(v)`", "halle la matriz asociada `M(F; A, B)`" (en $\mathbb{R}^n$, $\mathcal{P}_n$ o $\mathcal{M}_2$).
 
@@ -599,7 +615,9 @@ Calculamos $F(\mathbf{a}_j)$ y dividimos por $b_1 = 5$ para obtener la coordenad
 
 ***
 
-## Tipo 3.2 — Cambio de bases en aplicaciones lineales `[Frecuente]`
+## Tipo 3.2 — Cambio de bases en aplicaciones lineales
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Conociendo `M(F; A, B)`, calcule `M(F; A', B')`", "dada `F` en base `U`, halle `M(F; V, U)`", o "calcule `M(F; B, A)`".
 
@@ -632,7 +650,9 @@ $\boxed{M(F; A', B') = M_{B \to B'} \; M(F; A, B) \; M_{A' \to A}}$
 
 ***
 
-## Tipo 3.3 — Núcleo e Imagen (dimensión, base y ecuaciones) `[Frecuente]`
+## Tipo 3.3 — Núcleo e Imagen (dimensión, base y ecuaciones)
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Determine la dimensión, base y/o ecuaciones implícitas de `ker F` o `Im F` respecto de la base `A` (o `B`)".
 
@@ -686,7 +706,9 @@ Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
 ***
 
-## Tipo 3.4 — Diagonalización de matrices y potencias `[Muy frecuente]`
+## Tipo 3.4 — Diagonalización de matrices y potencias
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine los valores propios y subespacios asociados", "estudie si es diagonalizable y halle `D` y `B` (o la base `A`)", "calcule `C^k`".
 
@@ -764,7 +786,9 @@ Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
 ***
 
-## Tipo 4.1 — Diferenciabilidad, monotonía, extremos y Weierstrass `[Muy frecuente]`
+## Tipo 4.1 — Diferenciabilidad, monotonía, extremos y Weierstrass
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Estudie la diferenciabilidad de `f` y calcule `f'`", "pruebe la existencia de mínimos/máximos absolutos", "determine los subintervalos de crecimiento/decrecimiento, puntos críticos y extremos locales/globales".
 
@@ -844,7 +868,9 @@ Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
 ***
 
-## Tipo 4.2 — Función inversa, dominio y derivada `[Muy frecuente]`
+## Tipo 4.2 — Función inversa, dominio y derivada
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine la función inversa `f^{-1}` (y su dominio)", "estudie la diferenciabilidad de `f^{-1}` en `x = ...` y calcule su derivada `(f^{-1})'(y_0)`".
 
@@ -892,16 +918,18 @@ Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
 ***
 
-## Tipo 4.3 — Polinomio de Taylor 1D y Cota de Error (Lagrange) `[Muy frecuente]`
+## Tipo 4.3 — Polinomio de Taylor 1D y Cota de Error (Lagrange)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule el polinomio de Taylor de orden `n` en el punto `x = a`", "reescriba el polinomio en potencias de `(x - a)`", "acote el error `|f(x) - p_n(x)|`".
 
 ### Receta paso a paso
 
-1. **Fórmula:**
+1. **Fórmula** *(para $f$ derivable $n$ veces en $a$)*:
    $\boxed{p_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}\,(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n}$
 2. **Reescribir un polinomio en potencias de $(x - a)$:** coincide exactamente con su Taylor de grado $n$ en $a$: $a_k = \frac{p^{(k)}(a)}{k!}$.
-3. **Acotar el error en $[c, d]$ (Resto de Lagrange):**
+3. **Acotar el error en $[c, d]$ (Resto de Lagrange):** si $f \in C^n([c, d])$, derivable $n+1$ veces en $(c, d)$ y $a \in [c, d]$, existe $\xi$ entre $a$ y $x$ tal que:
    $|f(x) - p_n(x)| = \frac{|f^{(n+1)}(\xi)|}{(n+1)!}\,|x - a|^{n+1} \le \frac{\max_{t\in[c,d]} |f^{(n+1)}(t)|}{(n+1)!}\cdot \left(\max_{x\in[c,d]} |x - a|\right)^{n+1}$
 
 **Error típico a evitar:** olvidar dividir por $k!$ (especialmente $2! = 2$ y $3! = 6$), o en la derivada segunda no simplificar/evaluar **antes** de expandir si solo te piden el valor en $a$.
@@ -938,13 +966,15 @@ Luego $p(x) = -1 + 5(x-2) + 4(x-2)^2 + (x-2)^3$.
 
 ***
 
-## Tipo 4.4 — Límites (L'Hôpital), Continuidad, Asíntotas y Bolzano `[Frecuente]`
+## Tipo 4.4 — Límites (L'Hôpital), Continuidad, Asíntotas y Bolzano
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule el límite", "estudie la continuidad / discontinuidades", "halle las asíntotas", "determine el número de raíces reales de `f(x) = 0`".
 
 ### Receta paso a paso
 
-1. **Regla de L'Hôpital:** solo aplicable directamente a $\frac{0}{0}$ o $\frac{\infty}{\infty}$. Deriva numerador y denominador **por separado**.
+1. **Regla de L'Hôpital:** exige $f, g$ derivables y $g'(x) \neq 0$ en un entorno reducido de $a$, e indeterminación $\frac{0}{0}$ o $\frac{\infty}{\infty}$. Deriva numerador y denominador **por separado**. *(Si $\lim f'/g'$ no existe porque oscila, la regla **no decide**: el límite original puede existir igualmente.)*
    * Si es $0 \cdot \infty$: pasa uno al denominador ($\frac{f}{1/g}$).
    * Si es $1^\infty, 0^0, \infty^0$: $L = \exp(\lim g\ln f)$ (o $\exp(\lim g(f-1))$ si es $1^\infty$).
 2. **Continuidad en $x = a$:** $\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = f(a)$.
@@ -976,11 +1006,13 @@ $\lim_{x\to 0} \frac{1 + x - e^x}{x^2} \xrightarrow{\text{L'Hôpital}} \lim_{x\t
 2. $f'(x) = 3x^2 - 1 = 0 \implies x = \pm \frac{1}{\sqrt{3}}$:
    * $f(-1/\sqrt{3}) = 1 + \frac{2}{3\sqrt{3}} > 0$ (máximo local).
    * $f(1/\sqrt{3}) = 1 - \frac{2}{3\sqrt{3}} > 0$ (mínimo local, ya que $\frac{2}{3\sqrt{3}} < 1$).
-3. En $[-\frac{1}{\sqrt{3}}, +\infty)$ el mínimo es $> 0$, así que no corta más el eje $X$. Tiene **exactamente $1$ raíz real**.
+3. En $(-\infty, -\frac{1}{\sqrt{3}})$ se cumple $f'(x) > 0$ ($f$ estrictamente creciente), lo que garantiza la **unicidad** de la raíz en ese intervalo; y en $[-\frac{1}{\sqrt{3}}, +\infty)$ el mínimo es $f(1/\sqrt{3}) > 0$, así que no corta más el eje $X$. Tiene **exactamente $1$ raíz real**.
 
 ***
 
-## Tipo 4.5 — Supremo, ínfimo, sucesiones e Inducción `[Ocasional]`
+## Tipo 4.5 — Supremo, ínfimo, sucesiones e Inducción
+
+*Frecuencia en examen: Ocasional*
 
 1. **Supremo / ínfimo / máx / mín:** resuelve la inecuación como unión de intervalos. $\inf A$ (extremo izq.) es $\min A$ **solo si** $\inf A \in A$; análogo para $\sup A$ y $\max A$.
    * *Ejemplo (PED 2010):* $A = \{x : 1 < x^2 \le 2\} = [-\sqrt{2}, -1) \cup (1, \sqrt{2}] \implies \inf A = \min A = -\sqrt{2}$, $\sup A = \max A = \sqrt{2}$.
@@ -992,7 +1024,9 @@ $\lim_{x\to 0} \frac{1 + x - e^x}{x^2} \xrightarrow{\text{L'Hôpital}} \lim_{x\t
 
 ***
 
-## Tipo 4.6 — Métodos Numéricos (Bisección, Newton y Diferencias Finitas) `[Ocasional]`
+## Tipo 4.6 — Métodos Numéricos (Bisección, Newton y Diferencias Finitas)
+
+*Frecuencia en examen: Ocasional*
 
 :::note[Exámenes sin calculadora (2024–2026)]
 Desde Febrero 2024 no se permite calculadora, por lo que no suelen pedirse iteraciones decimales largas. Conserva las fórmulas por si preguntan la expresión teórica o una iteración sencilla.
@@ -1011,7 +1045,9 @@ Desde Febrero 2024 no se permite calculadora, por lo que no suelen pedirse itera
 
 ***
 
-## Tipo 5.1 — Derivadas parciales, orden superior, direccional y plano tangente `[Muy frecuente]`
+## Tipo 5.1 — Derivadas parciales, orden superior, direccional y plano tangente
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la derivada direccional / según el vector `v`", "calcule el plano tangente", "calcule la derivada parcial `D_{12121} F`", "encuentre las direcciones con `D_v f = 1`".
 
@@ -1081,7 +1117,9 @@ $D_{12121} F(x, y) = 7^3 (-2)^2 e^{7x-2y} = 343 \cdot 4\, e^{7x-2y} = 1372 e^{7x
 
 ***
 
-## Tipo 5.2 — Regla de la Cadena (jacobianas, EDPs e integrales en $(x,y)$) `[Muy frecuente]`
+## Tipo 5.2 — Regla de la Cadena (jacobianas, EDPs e integrales en (x, y))
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine la matriz jacobiana de la composición `f = g o h` en el punto...", "pruebe la identidad en derivadas parciales", "calcule la derivada de `g(x,y) = int_0^{u(x,y)} ... ds`".
 
@@ -1093,7 +1131,7 @@ $D_{12121} F(x, y) = 7^3 (-2)^2 e^{7x-2y} = 343 \cdot 4\, e^{7x-2y} = 1372 e^{7x
   *(Si la composición es sencilla, puedes sustituir $\mathbf{h}$ dentro de $\mathbf{g}$ y derivar directamente para comprobar.)*
 * Para $h(x, y, z) = f(u(x,y,z),\ v(x,y,z))$ con $f: \mathbb{R}^2 \to \mathbb{R}$ genérica:
   $D_i h = D_1 f(u, v)\, D_i u + D_2 f(u, v)\, D_i v$
-* Para $g(x, y) = \int_c^{u(x,y)} \varphi(s)\,ds$: escribe $g = H \circ u$ con $H'(t) = \varphi(t)$ (1er TFC, Teorema 16.1), luego $\boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a})}$.
+* Para $g(x, y) = \int_c^{u(x,y)} \varphi(s)\,ds$: escribe $g = H \circ u$ con $H'(t) = \varphi(t)$ (1er TFC, Teorema 16.1), luego $\boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a})}$. En el caso general con ambos límites variables, $g(x, y) = \int_{v(x,y)}^{u(x,y)} \varphi(s)\,ds \implies \boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a}) - \varphi(v(\mathbf{a}))\,\nabla v(\mathbf{a})}$.
 
 ***
 
@@ -1128,17 +1166,25 @@ Multiplicando y sumando: $x^2 D_1 h + y^2 D_2 h + z^2 D_3 h = (-D_1 f - D_2 f) +
 
 ***
 
-## Tipo 5.3 — Matriz Hessiana, Formas Cuadráticas y Taylor en $\mathbb{R}^2$ y $\mathbb{R}^k$ `[Muy frecuente]`
+## Tipo 5.3 — Matriz Hessiana, Formas Cuadráticas y Taylor en R2 y Rk
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la matriz Hessiana de `G` en `a`", "clasifique la forma cuadrática", "determine el polinomio de Taylor de orden 2 de `f` en `(a, b)` o en `a \in R^k`".
 
 ### Receta paso a paso
 
 1. **Matriz Hessiana:** $\nabla^2 f(\mathbf{a}) = \big(D_{ij} f(\mathbf{a})\big)_{i,j=1}^k$ (simétrica si $f$ es $C^2$).
-2. **Clasificar forma cuadrática $Q(\mathbf{x}) = \mathbf{x}^T H \mathbf{x}$ (menores principales dominantes $\Delta_1, \dots, \Delta_k$, Teorema 15.2):**
-   * $\Delta_i > 0\ \forall i \implies$ **Definida positiva** (todos los autovalores $> 0$).
-   * $(-1)^i \Delta_i > 0$ ($\Delta_1 < 0,\ \Delta_2 > 0,\ \Delta_3 < 0, \dots$) $\implies$ **Definida negativa** (todos $< 0$).
-   * $\Delta_k \neq 0$ sin seguir ninguno de los dos patrones $\implies$ **Indefinida** (autovalores de distinto signo).
+2. **Clasificar forma cuadrática $Q(\mathbf{x}) = \mathbf{x}^T H \mathbf{x}$ ($H$ simétrica, Teorema 15.2):**
+   * **Por menores principales dominantes ($\Delta_1, \dots, \Delta_k$):**
+     * $\Delta_i > 0\ \forall i \implies$ **Definida positiva (DP)**.
+     * $(-1)^i \Delta_i > 0$ ($\Delta_1 < 0,\ \Delta_2 > 0,\ \Delta_3 < 0, \dots$) $\implies$ **Definida negativa (DN)**.
+     * $\Delta_k \neq 0$ sin seguir ninguno de los dos patrones $\implies$ **Indefinida**.
+   * **Por autovalores $\lambda_1, \dots, \lambda_k$ de $H$** *(imprescindible si algún menor principal es nulo, en particular $\Delta_k = 0$)*:
+     * Todos $\lambda_i > 0 \implies$ **DP**; todos $\lambda_i < 0 \implies$ **DN**.
+     * Todos $\lambda_i \ge 0$ (y alguno $= 0$) $\implies$ **Semidefinida positiva (SDP)** ($Q(\mathbf{x}) \ge 0$).
+     * Todos $\lambda_i \le 0$ (y alguno $= 0$) $\implies$ **Semidefinida negativa (SDN)** ($Q(\mathbf{x}) \le 0$).
+     * Existen $\lambda_i > 0$ y $\lambda_j < 0 \implies$ **Indefinida**.
 3. **Taylor de orden 2 en $\mathbb{R}^k$ (fórmula vectorial):**
    $\boxed{p_2(\mathbf{x}) = f(\mathbf{a}) + \nabla f(\mathbf{a})^T (\mathbf{x} - \mathbf{a}) + \frac{1}{2}(\mathbf{x} - \mathbf{a})^T \nabla^2 f(\mathbf{a})\,(\mathbf{x} - \mathbf{a})}$
    * **Caso 2D en $(a, b)$:**
@@ -1187,18 +1233,25 @@ En $(1, 0)$, $1 + 2x + 3y = 3$:
 
 ***
 
-## Tipo 5.4 — Extremos relativos, globales y convexidad en $\mathbb{R}^2$ `[Frecuente]`
+## Tipo 5.4 — Extremos relativos, globales y convexidad en R2 y Rk
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Determine el gradiente y todos los puntos críticos", "halle los máximos y mínimos locales y absolutos de `f(x, y)`".
 
 ### Receta paso a paso (Teorema 15.3)
 
 1. **Puntos críticos:** resuelve $\nabla f(\mathbf{x}) = \mathbf{0}$.
-2. **Clasificación en cada punto crítico $\mathbf{a} \in \mathbb{R}^2$** con $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
-   * $\Delta_1 > 0,\ \Delta_2 > 0 \implies$ **Mínimo local estricto**.
-   * $\Delta_1 < 0,\ \Delta_2 > 0 \implies$ **Máximo local estricto**.
-   * $\Delta_2 < 0 \implies$ **Punto de silla** (no es extremo).
-   * $\Delta_2 = 0 \implies$ **No decide** (estudia el signo de $f(\mathbf{x}) - f(\mathbf{a})$ por curvas/rectas).
+2. **Clasificación en cada punto crítico $\mathbf{a}$ ($f \in C^2$, criterio general en $\mathbb{R}^k$, $k \ge 2$):** clasifica $H = \nabla^2 f(\mathbf{a})$ (por menores o autovalores):
+   * $H$ **definida positiva (DP)** $\implies$ **Mínimo local estricto**.
+   * $H$ **definida negativa (DN)** $\implies$ **Máximo local estricto**.
+   * $H$ **indefinida** $\implies$ **Punto de silla** (no es extremo).
+   * $H$ **semidefinida o nula** $\implies$ **No decide** (estudiar directamente el signo de $\Delta f = f(\mathbf{x}) - f(\mathbf{a})$).
+   * **Caso particular en $\mathbb{R}^2$** con $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
+     * $\Delta_1 > 0,\ \Delta_2 > 0 \implies$ **Mínimo local estricto** (DP).
+     * $\Delta_1 < 0,\ \Delta_2 > 0 \implies$ **Máximo local estricto** (DN).
+     * $\Delta_2 < 0 \implies$ **Punto de silla** (indefinida).
+     * $\Delta_2 = 0 \implies$ **No decide**: evaluar $\Delta f = f(\mathbf{x}) - f(\mathbf{a})$ por trayectorias/curvas sirve para **probar punto de silla** (si cambia de signo), pero **no basta** para probar extremo local (se exige demostrar signo constante en todo un entorno de $\mathbf{a}$).
 3. **Atajo para extremos globales:**
    * Si $f(\mathbf{x})$ es **suma de cuadrados** ($\ge 0$) y existe $\mathbf{a}$ con $f(\mathbf{a}) = 0$, entonces $\mathbf{a}$ es **mínimo absoluto (global)** directamente.
    * Si $\nabla^2 f(\mathbf{x})$ es semidefinida positiva en todo un abierto convexo, $f$ es convexa y todo mínimo local es global.
@@ -1247,13 +1300,15 @@ En $(1, 0)$, $1 + 2x + 3y = 3$:
 
 ***
 
-## Tipo 5.5 — Topología en $\mathbb{R}^k$ y Límites en varias variables `[Ocasional]`
+## Tipo 5.5 — Topología en Rk y Límites en varias variables
+
+*Frecuencia en examen: Ocasional*
 
 * **Topología de $A \subset \mathbb{R}^k$** *(regla práctica válida para recintos regulares definidos por inecuaciones de funciones continuas; no para segmentos ni puntos aislados)*: $\text{Int}(A)$ (desigualdades estrictas $<$), $\partial A$ (bordes $=$), $\overline{A} = A \cup \partial A$. **Abierto:** $A = \text{Int}(A)$. **Cerrado:** $\partial A \subset A$. **Compacto:** cerrado y acotado.
   * *Ejemplo:* $A = \{1 < x^2 + y^2 \le 4\}$ no es abierto (contiene borde $r=2$), no es cerrado (falta borde $r=1$), es acotado, luego no es compacto.
 * **Límites en $\mathbb{R}^2$:**
   * **No existe:** límites iterados distintos o trayectorias ($y = mx$, $y = mx^2$) cuyo resultado depende de $m$. *(Ej. $\frac{xy}{x^2+y^2}$ por $y=mx$ da $\frac{m}{1+m^2}$; $\frac{x^2y}{x^4+y^2}$ por $y=mx^2$ da $\frac{m}{1+m^2}$.)*
-  * **Sí existe:** acotar $|f(x,y) - L| \le g(x,y) \to 0$ (por ej. $|x^2\ln(x^2)\cos(\frac{\pi}{xy})| \le |x^2\ln(x^2)| \to 0$) o polares independientes de $\theta$.
+  * **Sí existe:** acotar $|f(x,y) - L| \le g(x,y) \to 0$ (p. ej. $|x^2\ln(x^2)\cos(\frac{\pi}{xy})| \le |x^2\ln(x^2)| \to 0$), o **acotación uniforme en polares**: $|f(a+r\cos\theta, b+r\sin\theta) - L| \le g(r) \to 0$ con $g(r)$ independiente de $\theta$. *(Ojo: que el límite puntual $\lim_{r\to 0^+} f(a+r\cos\theta, b+r\sin\theta) = L$ sea independiente de $\theta$ NO garantiza la existencia del límite; p. ej. $\frac{x^2 y}{x^4+y^2} = \frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta+\sin^2\theta} \to 0$ para todo $\theta$ fijo, pero por $y = x^2$ vale $\frac{1}{2}$.)*
 * **Definición formal de diferenciabilidad en $\mathbf{a} = (0,0)$:**
   * Comprueba que existen parciales en $(0,0)$ y verifica $\displaystyle\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{h}) - f(\mathbf{0}) - \nabla f(\mathbf{0})^T \mathbf{h}}{\|\mathbf{h}\|} = 0$.
   * *Ejemplo:* $f(x,y) = \dfrac{x^2 y^2}{x^2+y^2}$ si $(x,y)\neq(0,0)$, $0$ en $(0,0) \implies \nabla f(0,0) = (0,0)$ y en polares $\dfrac{r^4\cos^2\theta\sin^2\theta}{r^3} \le r \to 0 \implies$ **diferenciable en $(0,0)$**.
@@ -1265,7 +1320,9 @@ En $(1, 0)$, $1 + 2x + 3y = 3$:
 
 ***
 
-## Tipo 6.1 — Derivación de integrales con límites variables y Taylor `[Muy frecuente]`
+## Tipo 6.1 — Derivación de integrales con límites variables y Taylor
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dada `f(x) = int_{g(x)}^{h(x)} varphi(s) ds`, calcule `f'(a)` o su polinomio de Taylor de orden 2 en `x = a`".
 
@@ -1312,7 +1369,9 @@ $f'(x) = \frac{3x^3}{1 + (x^3)^2}\cdot 3x^2 \implies f'(2) = \frac{3\cdot 8}{1 +
 
 ***
 
-## Tipo 6.2 — Integrales 1D (inmediatas, partes, sustitución, racionales y valor absoluto) `[Muy frecuente]`
+## Tipo 6.2 — Integrales 1D (inmediatas, partes, sustitución, racionales y valor absoluto)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la integral indefinida / definida", "usando un cambio de variable adecuado".
 
@@ -1366,7 +1425,9 @@ $\int_{-1}^1 x\left|x - \frac{1}{2}\right|dx = \int_{-1}^{1/2}\left(\frac{1}{2}x
 
 ***
 
-## Tipo 6.3 — Integrales dobles sobre rectángulos (Fubini) `[Frecuente]`
+## Tipo 6.3 — Integrales dobles sobre rectángulos (Fubini)
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule `\int_a^b \int_c^d f(x, y) dx dy`" sobre un rectángulo $[a, b] \times [c, d]$.
 
@@ -1394,7 +1455,9 @@ $\int_{\pi/2}^\pi \big[-\cos(xy)\big]_{y=1}^{y=2}\,dx = \int_{\pi/2}^\pi \big(\c
 
 ***
 
-## Tipo 6.4 — Triángulos, recintos Tipo I / Tipo II y cambio de orden `[Muy frecuente]`
+## Tipo 6.4 — Triángulos, recintos Tipo I / Tipo II y cambio de orden
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dé una representación de tipo I / tipo II del recinto / triángulo `T`", "represente el recinto y calcule la integral doble".
 
@@ -1449,7 +1512,9 @@ $\int_0^1 \frac{1}{1+x^5}\left[\frac{y^2}{2}\right]_0^{x^2} dx = \frac{1}{2}\int
 
 ***
 
-## Tipo 6.5 — Coordenadas Polares y Cambio de Variable en el plano `[Muy frecuente]`
+## Tipo 6.5 — Coordenadas Polares y Cambio de Variable en el plano
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dibuje el recinto y expréselo en coordenadas polares", "calcule la integral doble" sobre círculos, sectores, semicírculos o con $\sqrt{x^2+y^2}$ / $x^2+y^2$.
 
@@ -1501,13 +1566,15 @@ $\int_0^1 \frac{1}{1+x^5}\left[\frac{y^2}{2}\right]_0^{x^2} dx = \frac{1}{2}\int
 
 ***
 
-## Tipo 6.6 — Sumas de Riemann e Integración Numérica `[Ocasional]`
+## Tipo 6.6 — Sumas de Riemann e Integración Numérica
+
+*Frecuencia en examen: Ocasional*
 
 * **Sumas de Riemann:** $\displaystyle\lim_{n\to\infty} \frac{1}{n}\sum_{k=1}^n f\!\left(\frac{k}{n}\right) = \int_0^1 f(x)\,dx$.
   * *Ejemplo:* $\lim_{n\to\infty}\sum_{k=1}^n \frac{n}{n^2+k^2} = \int_0^1 \frac{dx}{1+x^2} = [\arctan x]_0^1 = \frac{\pi}{4}$.
 
-:::note[Integración numérica (Orientaciones UD 6)]
-Las fórmulas de integración numérica (como la Regla del Trapecio) **no entran en evaluación** según las Orientaciones oficiales de la UD 6.
+:::note[Integración numérica (Orientaciones UD 6 vs. `Matematicas.pdf`)]
+Las *Orientaciones oficiales de la UD 6* excluyen la integración numérica y **no entra en examen presencial sin calculadora**; no obstante, `Matematicas.pdf` (p. 19) aún menciona la Regla del Trapecio 1D/2D *(consulta `UD 6 §16.5` por si apareciera en alguna PEC)*.
 :::
 
 <div style="page-break-after: always;"></div>
@@ -1552,8 +1619,8 @@ Las fórmulas de integración numérica (como la Regla del Trapecio) **no entran
 | Integral                                  | Primitiva ($+ C$)                                |
 | :---------------------------------------- | :----------------------------------------------- |
 | $\int x^n\,dx$ ($n \neq -1$)              | $\dfrac{x^{n+1}}{n+1}$                           |
-| $\int \dfrac{1}{x}\,dx$                   | \$\ln                                            | x | \$ |
-| $\int \dfrac{u'}{u}\,dx$                  | \$\ln                                            | u | \$ |
+| $\int \dfrac{1}{x}\,dx$                   | $\ln\lvert x\rvert$                              |
+| $\int \dfrac{u'}{u}\,dx$                  | $\ln\lvert u\rvert$                              |
 | $\int u' u^n\,dx$ ($n \neq -1$)           | $\dfrac{u^{n+1}}{n+1}$                           |
 | $\int e^{ax}\,dx$ ($a \neq 0$)            | $\dfrac{1}{a} e^{ax}$                            |
 | $\int a^x\,dx$ ($a > 0, a \neq 1$)        | $\dfrac{a^x}{\ln a}$                             |
@@ -1566,19 +1633,19 @@ Las fórmulas de integración numérica (como la Regla del Trapecio) **no entran
 | $\int \dfrac{u'}{\sqrt{u}}\,dx$           | $2\sqrt{u}$                                      |
 
 * **Por partes:** $\displaystyle\int u\,dv = uv - \int v\,du$. Orden para elegir $u$ (**ALPES**): **A**rcos, **L**ogaritmos, **P**olinomios, **E**xponenciales, **S**eno/Coseno.
-* **Racional $\frac{P}{Q}$:** si $\deg P \ge \deg Q$, divide antes. Factor cuadrático irreducible $\frac{Mx+N}{a^2+x^2}$ se separa en $\frac{M}{2}\frac{2x}{a^2+x^2}$ ($\ln$) $+$ $\frac{N}{a^2+x^2}$ ($\arctan$).
+* **Racional $\frac{P}{Q}$:** si $\deg P \ge \deg Q$, divide antes. Factor cuadrático irreducible $\frac{Mx+N}{a^2+x^2}$ se separa en $\frac{M}{2}\frac{2x}{a^2+x^2}$ ($\ln$) $+$ $\frac{N}{a^2+x^2}$ ($\arctan$). Si el denominador es $ax^2 + bx + c$ con $b \neq 0$, tras ajustar el término $2ax + b$ para el $\ln$, **completa el cuadrado** $a\!\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right)$ para llegar al $\arctan$.
 
 ***
 
 ## 3. Logaritmos y Exponenciales
 
-| Expresión   |     Valor     | Propiedad clave                                  |
-| :---------- | :-----------: | :----------------------------------------------- |
-| $\ln(1)$    |      $0$      | $\ln(ab) = \ln a + \ln b$                        |
-| $\ln(e)$    |      $1$      | $\ln(a/b) = \ln a - \ln b$                       |
-| $\ln(e^k)$  |      $k$      | $\ln(x^k) = k\ln x$ ($x > 0$); \$\ln(x^2) = 2\ln | x | \$ |
-| $e^0$       |      $1$      | $e^{a+b} = e^a e^b$, $\ e^{-a} = 1/e^a$          |
-| $e^{\ln k}$ | $k$ ($k > 0$) | $a^b = e^{b\ln a}$ ($a > 0$)                     |
+| Expresión   |     Valor     | Propiedad clave                                                |
+| :---------- | :-----------: | :------------------------------------------------------------- |
+| $\ln(1)$    |      $0$      | $\ln(ab) = \ln a + \ln b$                                      |
+| $\ln(e)$    |      $1$      | $\ln(a/b) = \ln a - \ln b$                                     |
+| $\ln(e^k)$  |      $k$      | $\ln(x^k) = k\ln x$ ($x > 0$); $\ln(x^2) = 2\ln\lvert x\rvert$ |
+| $e^0$       |      $1$      | $e^{a+b} = e^a e^b$, $\ e^{-a} = 1/e^a$                        |
+| $e^{\ln k}$ | $k$ ($k > 0$) | $a^b = e^{b\ln a}$ ($a > 0$)                                   |
 
 ***
 

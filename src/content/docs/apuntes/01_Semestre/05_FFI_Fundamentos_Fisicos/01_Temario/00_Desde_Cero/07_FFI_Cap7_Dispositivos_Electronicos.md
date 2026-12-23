@@ -90,7 +90,7 @@ Te dan una onda senoidal de entrada $v_i$ entre $+V_m$ y $-V_m$ y 5 circuitos co
 2. **Prueba $v_i = -V_m$ (el pico máximo negativo):** repite exactamente igual.
 3. **Prueba $v_i = 0$:** mira si aparece algún desplazamiento $+V$ o $-V$ en el eje vertical. Con esos 3 puntos descartas al 100% qué gráfica corresponde a cada circuito.
 
-* **Diodo Zener (mención clave):** es un diodo especial diseñado para dejar pasar corriente **al revés** cuando la tensión inversa alcanza exactamente su voltaje $V_Z$, manteniendo $V_Z$ constante (como estabilizador o desplazador de nivel en *2026 Jun-2*). En directa funciona como un diodo normal ($0.7\ \text{V}$).
+* **Diodo Zener (mención clave):** es un diodo especial diseñado para dejar pasar corriente **al revés** cuando la tensión inversa alcanza exactamente su voltaje $V_Z$, manteniendo $V_Z$ constante (como estabilizador o desplazador de nivel en *2026 Feb-2*). En directa funciona como un diodo normal ($0.7\ \text{V}$).
 
 ***
 
@@ -106,7 +106,7 @@ Imagina una tubería gorda de $C$ hacia $E$ regulada por un grifo muy sensible e
 
 :::
 
-### Receta INFALIBLE para problemas numéricos de BJT (*Junio 2026, P6* y *Junio 2025-2, P6*)
+### Receta INFALIBLE para problemas numéricos de BJT (*Febrero 2026, P6* y *Febrero 2025-2, P6*)
 
 Sigue siempre este orden estricto y **no fallarás nunca**:
 
@@ -181,7 +181,7 @@ Para un **NMOS de enriquecimiento** (el más frecuente, umbral $V_T > 0$):
 
 ***
 
-### Nivel 2 — Miniproblema / Examen UNED: BJT en activa (*Junio 2026, P6*)
+### Nivel 2 — Miniproblema / Examen UNED: BJT en activa (*Febrero 2026, P6*)
 
 > **Enunciado:** En un circuito BJT NPN con resistencias $R_b = 2000\,\Omega$, $R_e = 100\,\Omega$, $R_c = 200\,\Omega$, pila de base $V_b = 10\ \text{V}$, pila de colector $V_c = 25\ \text{V}$, $V_{CE,\text{sat}} = 0\ \text{V}$, $V_{BE} = 0.7\ \text{V}$ y $\beta = 100$, calcula $V_{CE}$ y la potencia disipada en $R_e$.
 

@@ -66,7 +66,7 @@ Imagina que una puerta envía una señal a otra por un cable ruidoso:
   P_D = V_{CC}\cdot \frac{I_{CCH} + I_{CCL}}{2}, \qquad t_P = \frac{t_{PHL} + t_{PLH}}{2}
   $$
 
-* **Fan-out:** es el mínimo entre $\left\lfloor \dfrac{I_{OH\max}}{I_{IH}} \right\rfloor$ y $\left\lfloor \dfrac{I_{OL\max}}{I_{IL}} \right\rfloor$ (redondeando siempre **hacia abajo**, porque no puedes conectar media puerta).
+* **Fan-out:** es el mínimo entre $\left\lfloor \left|\dfrac{I_{OH\max}}{I_{IH}}\right| \right\rfloor$ y $\left\lfloor \left|\dfrac{I_{OL\max}}{I_{IL}}\right| \right\rfloor$ (usando valor absoluto por convenio de signos de corrientes y redondeando siempre **hacia abajo**, porque no puedes conectar media puerta).
 
 ***
 
@@ -74,7 +74,7 @@ Imagina que una puerta envía una señal a otra por un cable ruidoso:
 
 Vamos a entenderlas como un **efecto dominó** de izquierda (entradas) a derecha (salida $V_O$).
 
-### Familia 1 — CMOS (*Junio 2024-2, P6*) — ¡La más fácil!
+### Familia 1 — CMOS (*Febrero 2024-2, P6*) — ¡La más fácil!
 
 En **CMOS** siempre hay dos equipos trabajando por turnos, y **NUNCA conducen los dos equipos a la vez** (por eso casi no gastan batería en reposo!):
 
@@ -89,7 +89,7 @@ En **CMOS** siempre hay dos equipos trabajando por turnos, y **NUNCA conducen lo
 
 ***
 
-### Familia 2 — NMOS (*Junio 2025, P6*)
+### Familia 2 — NMOS (*Febrero 2025, P6*)
 
 En **NMOS** solo usamos transistores canal N:
 
@@ -97,11 +97,11 @@ En **NMOS** solo usamos transistores canal N:
 * Abajo está la red lógica de transistores NMOS (conducen en **zona óhmica** con `"1"`, en **corte** con `"0"`):
   * **En serie = Y ($\cdot$)** para tirar la salida a `0`.
   * **En paralelo = O ($+$)** para tirar la salida a `0`.
-* Como la red de abajo tira hacia **`0`**, la función lógica de salida es siempre la **negada** de la red inferior. Por ejemplo, en *Junio 2025*: $(N_A \text{ serie } N_B) \parallel N_C \implies F(A,B,C) = \overline{A\cdot B + C}$.
+* Como la red de abajo tira hacia **`0`**, la función lógica de salida es siempre la **negada** de la red inferior. Por ejemplo, en *Febrero 2025*: $(N_A \text{ serie } N_B) \parallel N_C \implies F(A,B,C) = \overline{A\cdot B + C}$.
 
 ***
 
-### Familia 3 — DTL NAND (*Junio 2023, Junio 2022-2*)
+### Familia 3 — DTL NAND (*Febrero 2023, Febrero 2022-2*)
 
 Aquí aparecen los diodos y el BJT con valores fijos de examen UNED: **`1` = $5\ \text{V}$, `0` = $0.2\ \text{V}$, $V_\gamma = 0.7\ \text{V}$, $V_{BE,\text{sat}} = 0.8\ \text{V}$, $V_{CE,\text{sat}} = 0.2\ \text{V}$**.
 
@@ -169,7 +169,7 @@ $$
 
 ***
 
-### Nivel 2 — Puerta DTL NAND (*Junio 2023, P6*)
+### Nivel 2 — Puerta DTL NAND (*Febrero 2023, P6*)
 
 > **Enunciado:** En el circuito DTL NAND estándar ($V_{CC} = 5\ \text{V}$, `"1"=5 V`, `"0"=0.2 V`, $V_\gamma = 0.7\ \text{V}$, $V_{BE,\text{sat}}=0.8\ \text{V}$, $V_{CE,\text{sat}}=0.2\ \text{V}$), explica cómo trabaja cada componente y cuánto vale $V_O$ cuando $A = "0"$ y $B = "1"$.
 
@@ -187,7 +187,7 @@ $$
 
 ***
 
-### Nivel 3 — Puerta NMOS lógica (*Junio 2025, P6*)
+### Nivel 3 — Puerta NMOS lógica (*Febrero 2025, P6*)
 
 > **Enunciado:** Circuito NMOS alimentado a $V_{CC} = 10\ \text{V}$ con transistor de carga $N_R$ (puerta unida a $V_{CC}$) arriba, y abajo una red pull-down donde $N_A$ y $N_B$ están en serie entre sí, y esa rama está en paralelo con $N_C$. Analiza el funcionamiento de los transistores y el valor lógico de $F(A,B,C)$ para $(0,0,0)$ y $(1,1,1)$.
 
@@ -209,8 +209,8 @@ $$
 
 ## 🎯 Autoevaluación rápida
 
-1. En una puerta **CMOS NAND** (*2024 Jun-2, P6*) donde $P_1, P_2$ están en paralelo arriba y $N_1, N_2$ en serie abajo, indica exactamente qué transistores conducen (ON) y cuáles están en corte (OFF), y cuál es la salida $V_O$, cuando $A = "1"$ y $B = "0"$.
-2. En la puerta **TTL estándar** (con $I = "0"$), explica brevemente en qué estado están $T, T_A, T_B, T_C, D_0, T_D$ y cuánto vale $V_O$ cuando $A = "1"$ y $B = "0"$ (*2023 Jun-2, P6*).
+1. En una puerta **CMOS NAND** (*2024 Feb-2, P6*) donde $P_1, P_2$ están en paralelo arriba y $N_1, N_2$ en serie abajo, indica exactamente qué transistores conducen (ON) y cuáles están en corte (OFF), y cuál es la salida $V_O$, cuando $A = "1"$ y $B = "0"$.
+2. En la puerta **TTL estándar** (triestado), explica brevemente en qué estado están $T, T_A, T_B, T_C, D_0, T_D$ y cuánto vale $V_O$ cuando $A = "0"$, $B = "1"$ e $I = "0"$ (*2023 Feb-2, P6*).
 3. ¿Qué familia lógica tiene el **menor consumo estático** (casi cero cuando no conmuta) y cuál es la **más rápida** de las bipolares por evitar la saturación?
 
 :::note[Ver solución paso a paso]
@@ -220,9 +220,9 @@ $$
    * Entrada $A = 1$: **$N_1$ conduce (ON)**, **$P_1$ está en corte (OFF)**.
    * Entrada $B = 0$: **$N_2$ está en corte (OFF)**, **$P_2$ conduce (ON)**.
    * Como $N_1$ y $N_2$ están en serie y $N_2$ está abierto, el camino hacia Tierra queda cortado. En cambio, como $P_1$ y $P_2$ están en paralelo arriba y $P_2$ conduce, la salida se conecta a $V_D$: **$V_O = V_D$ (`"1"`)**.
-2. **TTL con $A=1, B=0, I=0$:**
-   * $I = 0 \implies$ **$T$ en corte**.
-   * En $T_A$: el emisor $A=5\ \text{V}$ queda en inversa, pero el emisor $B=0.2\ \text{V}$ queda en **directa**, fijando $V_{B(T_A)} = 0.2 + 0.8 = 1.0\ \text{V}$ (con $V_{BE,\text{sat}} = 0.8\ \text{V}$). Como ocurre siempre que *al menos una entrada* sea `"0"`, **$T_A$ entra en saturación** (baja $V_{B(T_B)} \approx 0.4\ \text{V} < 1.6\ \text{V}$).
+2. **TTL con $A=0, B=1, I=0$:**
+   * $I = 0 \implies$ **$T$ en corte** (y $D_1$ en corte).
+   * En $T_A$: el emisor $A=0.2\ \text{V}$ queda en **directa** y el emisor $B=5\ \text{V}$ queda en inversa, fijando $V_{B(T_A)} = 0.2 + 0.8 = 1.0\ \text{V}$ (con $V_{BE,\text{sat}} = 0.8\ \text{V}$). Como ocurre siempre que *al menos una entrada* sea `"0"`, **$T_A$ entra en saturación** (baja $V_{B(T_B)} \approx 0.4\ \text{V} < 1.6\ \text{V}$).
    * Resultado: **$T_B$ y $T_D$ en corte**; **$T_C$ (activa/conducción) y $D_0$ (directa)** conducen $\implies$ **$V_O \approx 3.4\text{–}3.6\ \text{V}$ (`"1"`)**.
 3. **Comparativa:** menor consumo estático $\implies$ **CMOS** (prácticamente cero); bipolar más rápida por trabajar fuera de saturación $\implies$ **ECL**.
 

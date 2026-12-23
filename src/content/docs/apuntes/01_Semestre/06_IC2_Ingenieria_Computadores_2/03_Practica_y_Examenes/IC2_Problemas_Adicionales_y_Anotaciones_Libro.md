@@ -47,21 +47,71 @@ tags:
 
 ### P3 · Tema 3 VLIW — Predicados y Especulativo *(`2026_Septiembre` P2)*
 
-Máquina VLIW de **3 slots**: `Op1 = ALU FP (3c)` | `Op2 = Memoria (2c)` | `Op3 = Saltos (2c)`.
-Código: `for (i=0; i<n; i++) if (b[i]==0) c[i]=a[i]+b[i]; else c[i]=a[i]-1;`
+Máquina VLIW de **3 operaciones por instrucción (`Op1`, `Op2`, `Op3`)** y **4 unidades funcionales**:
 
-* **(a) Sin predicados ni especulación:** los saltos dividen en 3 bloques básicos (`LD b[i]` → esperar 2c → `BEQZ` → esperar 2c). En la rama `then`: `LD a[i]` → `ADD` (3c) → `SD c[i]`; en la rama `else`: `LD a[i]` → `SUB #1` (3c) → `SD c[i]`. Penalización alta por huecos tras cada salto (mín. \~10–12 ciclos por iteración según rama).
-* **(b) Con predicados (`PRED_EQ p1, b[i], 0`):** se **eliminan los saltos internos** del `if-else`. Ambas ramas se aplanan y se ejecutan con guarda `p1` / `¬p1`, permitiendo solapar `LD a[i]` y `LD b[i]` desde el principio:
+* **ALU entera (1c):** `Op1, Op2, Op3` *(comparación, suma/resta entera, lógica y manipulación de predicados)*.
+* **ALU FP (3c):** solo `Op3` *(coma flotante — no usada aquí porque `a[], b[], c[]` son `int`)*.
+* **Memoria (2c):** solo `Op1` *(cargas `LD` y almacenamientos `SD` — máximo 1 acceso por ciclo)*.
+* **Saltos (2c):** solo `Op3` *(saltos condicionales e incondicionales)*.
+
+Código: `for (i=0; i<n; i++) if (b[i]==0) c[i]=a[i]+b[i]; else c[i]=a[i]-1;`
+*(Registros por iteración: `R1=&a[i]`, `R2=&b[i]`, `R3=&c[i]`, `R4=n-i`, `R5=b[i]`, `R6=a[i]`, `R7=c[i]`).*
+
+* **(a) Sin predicados ni especulación (4 bloques básicos: `inicio`, `then`, `else`, `fin`):**
   ```text
-  c1: ---                        | LD  b[i]       | ---
-  c2: ---                        | LD  a[i]       | ---
-  c3: PRED_EQ p1, b[i], 0 (3c)   | ---            | ---
-  c6: (p1)  ADD r1, a[i], b[i]   | ---            | ---
-  c7: (!p1) SUB r1, a[i], 1      | ---            | ---
-  c9: ---                        | SD  c[i], r1   | ---    (total ≈ 9–10c sin salto de cierre)
+  ciclo | Op1 (Mem 2c / ALU 1c) | Op2 (ALU 1c)     | Op3 (ALU 1c / Salto 2c)
+  inicio:
+    c1  | LD   R5, 0(R2)        | ---              | ---                 ; b[i] listo en c3
+    c2  | ---                   | ---              | ---
+    c3  | ---                   | ---              | BNEZ R5, else       ; lat 2c -> c5
+    c4  | ---                   | ---              | ---
+  then: (b[i]==0 -> c5..c9)
+    c5  | LD   R6, 0(R1)        | ---              | ---                 ; a[i] listo en c7
+    c6  | ---                   | ---              | ---
+    c7  | ADD  R7, R6, R5       | ---              | ---                 ; ALU 1c -> c8
+    c8  | SD   0(R3), R7        | ---              | JMP  fin            ; Mem Op1 + Salto Op3
+    c9  | ---                   | ---              | ---                 ; espera JMP 2c -> c10
+  else: (b[i]!=0 -> c5..c8, cae directo a fin)
+    c5  | LD   R6, 0(R1)        | ---              | ---                 ; a[i] listo en c7
+    c6  | ---                   | ---              | ---
+    c7  | SUBI R7, R6, #1       | ---              | ---                 ; ALU 1c -> c8
+    c8  | SD   0(R3), R7        | ---              | ---                 ; Mem 2c (sin JMP)
+  fin: (c10..c12 tras then | c9..c11 tras else)
+    f1  | ADDI R1, R1, #4       | ADDI R2, R2, #4  | SUBI R4, R4, #1     ; 3 ALU enteras 1c
+    f2  | ADDI R3, R3, #4       | ---              | BNEZ R4, inicio     ; ALU Op1 + Salto Op3
+    f3  | ---                   | ---              | ---                 ; lat salto 2c
   ```
-  *(Nota: el tiempo de comparación de predicado sigue la latencia indicada por el enunciado: 3c en ALU FP).*
-* **(c) Especulativo (`then` más probable):** se adelantan `LD a[i]` y `ADD r1, a[i], b[i]` **antes** de resolver el salto `BNEZ b[i], else` (pero **NO** se escribe `SD c[i]` hasta confirmar la rama para preservar el estado preciso). Si acierta (`b[i]==0`, camino rápido), se ahorra toda la espera del salto y cae a **\~6–7 ciclos**; si falla, ejecuta el código de recuperación (`SUB r1, a[i], 1` y `SD c[i]`).
+  * **Coste por iteración:** **`12 ciclos`** por la rama `then` y **`11 ciclos`** por la rama `else` *(fuerte penalización por los saltos internos de 2c y por no poder solapar `LD a[i]` con `LD b[i]`)*.
+
+* **(b) Con predicados (`PRED_EQ p1, p2, R5, #0`):** las operaciones de predicado tienen latencia de **comparación (1c en ALU entera)**; se eliminan los saltos internos del `if-else`, se solapan `LD b[i]` y `LD a[i]` en ciclos consecutivos (único puerto `Op1`), y `(p1) ADD` y `(p2) SUBI` se ejecutan **en paralelo** en dos ALUs enteras (1c):
+  ```text
+  ciclo | Op1 (Mem 2c / ALU 1c)    | Op2 (ALU 1c)          | Op3 (ALU 1c / Salto 2c)
+  inicio:
+    c1  | LD   R5, 0(R2)           | ---                   | ---                 ; b[i] -> c3
+    c2  | LD   R6, 0(R1)           | ADDI R2, R2, #4       | ---                 ; a[i] -> c4
+    c3  | PRED_EQ p1, p2, R5, #0   | ADDI R1, R1, #4       | SUBI R4, R4, #1     ; p1,p2 -> c4
+    c4  | (p1) ADD  R7, R6, R5     | (p2) SUBI R7, R6, #1  | ADDI R3, R3, #4     ; R7,R3 -> c5
+    c5  | SD  -4(R3), R7           | ---                   | BNEZ R4, inicio     ; Mem + Salto
+    c6  | ---                      | ---                   | ---                 ; lat 2c
+  ```
+  * **Coste por iteración:** **`6 ciclos` fijos** en ambas ramas *(nota: `p1` y `p2` son mutuamente excluyentes, por lo que solo una de las dos operaciones escribe en `R7`; si se usara `c5` como hueco de retardo del `BNEZ` emitido en `c4`, bajaría a 5c)*.
+
+* **(c) Procesamiento especulativo (`then` más probable):** se adelantan especulativamente `LD* R6, 0(R1)` y `ADD* R7, R6, R5` (marcadas con centinela / buffer temporal), pero **NUNCA se ejecuta `SD` antes de confirmar `BNEZ R5, recup`** para preservar el estado preciso de memoria:
+  ```text
+  ciclo | Op1 (Mem 2c / ALU 1c) | Op2 (ALU 1c)     | Op3 (ALU 1c / Salto 2c)
+  inicio:
+    c1  | LD   R5, 0(R2)        | ---              | ---                 ; b[i] -> c3
+    c2  | LD*  R6, 0(R1)        | ADDI R2, R2, #4  | ---                 ; a[i] espec. -> c4
+    c3  | ADDI R1, R1, #4       | SUBI R4, R4, #1  | BNEZ R5, recup      ; resuelve en c5
+    c4  | ADD* R7, R6, R5       | ADDI R3, R3, #4  | ---                 ; suma espec. -> c5
+    c5  | SD  -4(R3), R7        | ---              | BNEZ R4, inicio     ; confirma then!
+    c6  | ---                   | ---              | ---                 ; lat salto 2c
+  recup: (fallo de especulación si b[i] != 0; entra en c5 con R6 ya cargado)
+    c5  | SUBI R7, R6, #1       | ---              | ---                 ; anula ADD*, calc else
+    c6  | SD  -4(R3), R7        | ---              | BNEZ R4, inicio     ; Mem + Salto
+    c7  | ---                   | ---              | ---                 ; lat salto 2c
+  ```
+  * **Coste por iteración:** **`6 ciclos`** si acierta `then` (camino rápido, sin código de recuperación) y **`7 ciclos`** si falla (`else`, ejecuta `recup` sobrescribiendo `R7` antes del `SD`). *(Si no se ubica `ADD*` tras `BNEZ` en `c4`, el camino rápido sube 1c a 7c).*
 
 ### P4 · Tema 3 Vectorial — 8 Bancos Asíncronos y Matriz $4\times 4$ *(`2025_Febrero-2` P2)*
 
@@ -72,14 +122,22 @@ Código: `for (i=0; i<n; i++) if (b[i]==0) c[i]=a[i]+b[i]; else c[i]=a[i]-1;`
 * **(b) `stride = 2`:** $\gcd(8,2) = 2 \implies m_{\text{ef}} = 4$ (solo visita bancos **`0, 2, 4, 6`**). Elementos `4, 5, 6, 7` chocan en `0, 2, 4, 6` y deben esperar a $t = 8\tau$ $\implies$ 4 elementos cada 8 ciclos = **`0,5 elem/ciclo`** (50% del ancho de banda).
 * **(c) 2.ª columna de matriz $4\times 4$ almacenada por filas:** elementos en direcciones `1, 5, 9, 13` (**`stride = 4`**).
   * Bancos visitados: `1 mod 8 = 1`, `5 mod 8 = 5`, `9 mod 8 = 1` (**¡conflicto!**), `13 mod 8 = 5` (**¡conflicto!**).
-  * Como $m_{\text{ef}} = 8/\gcd(8,4) = 2$, **no** puede leer la columna sin conflictos en una sola ráfaga de 4 ciclos consecutivos: los dos últimos elementos esperan $8\tau$.
+  * Como $m_{\text{ef}} = 8/\gcd(8,4) = 2$, **no** puede leer la columna en un único acceso sin conflictos: los dos últimos elementos deben esperar a que los bancos `1` y `5` queden libres tras $T_a = 8\tau$.
+* **(d) Tiempo de lectura de la 2.ª columna a $f = 100\text{ MHz}$ ($\tau = 1/100\text{ MHz} = \mathbf{10\text{ ns}}$):**
+  * Peticiones en bancos `1, 5, 1, 5`:
+    * Elem. 0 (dir. `1`, banco `1`): petición $t = 0\tau$ $\rightarrow$ banco libre en $8\tau$, entrega $[8\tau, 9\tau]$.
+    * Elem. 1 (dir. `5`, banco `5`): petición $t = 1\tau$ $\rightarrow$ banco libre en $9\tau$, entrega $[9\tau, 10\tau]$.
+    * Elem. 2 (dir. `9`, banco `1`): espera a banco `1` libre en $t = 8\tau$ $\rightarrow$ entrega $[16\tau, 17\tau]$.
+    * Elem. 3 (dir. `13`, banco `5`): espera a banco `5` libre en $t = 9\tau$ $\rightarrow$ entrega **$[17\tau, 18\tau]$**.
+  * **Tiempo total:** $18\tau = 18 \times 10\text{ ns} = \mathbf{180\text{ ns}}$.
 
 ### P5 · Tema 4 — Red Omega $64\times 64$ *(`2022_Febrero-2` P3)* y Traza MSI
 
 * **Omega $p = 64$ ($n = \log_2 64 = 6$ etapas):**
-  * Conmutadores por etapa $= p/2 = \mathbf{32}$ $\implies$ **total conmutadores** $= 32 \times 6 = \mathbf{192}$.
+  * **(a) Total de conmutadores:** $p/2 = \mathbf{32}$ conmutadores/etapa $\times 6$ etapas $= \mathbf{192\text{ conmutadores}}$.
   * Encaminamiento **`17 -> 55`:** en 6 bits, `17 = 010001`₂ y `55 = 110111`₂.
-  * **`17 XOR 55`:** `010001 ⊕ 110111 = 100110`₂ $\implies$ n.º de conmutadores en estado **cruzado** $= \operatorname{popcount}(100110_2) = \mathbf{3}$ (etapas 0, 3 y 4; las etapas 1, 2 y 5 van **rectas**).
+  * **(b) Veces que usa la salida `1`:** en Omega, cada etapa $k$ conmuta según el bit correspondiente del **destino** (`0` = salida superior `0`, `1` = salida inferior `1`) $\implies \operatorname{popcount}(55) = \operatorname{popcount}(110111_2) = \mathbf{5\text{ veces}}$ *(etapas 0, 1, 3, 4 y 5)*.
+  * **(c) Veces que cruza (entrada a salida contraria):** **`17 XOR 55`** $= 010001_2 \oplus 110111_2 = 100110_2 \implies \operatorname{popcount}(100110_2) = \mathbf{3\text{ veces}}$ *(etapas 0, 3 y 4; las etapas 1, 2 y 5 van rectas)*.
 * **Mini-traza Coherencia de Caché MSI (3 estados: `I` Inválido, `S` Compartido, `M` Modificado/Sucio):**
   1. `P1` lee `x` (bus *Read Miss*) $\implies$ `P1: S`, `P2: I`, `P3: I`.
   2. `P2` lee `x` (bus *Read Miss*) $\implies$ `P1: S`, `P2: S`, `P3: I`.
@@ -92,14 +150,14 @@ Código: `for (i=0; i<n; i++) if (b[i]==0) c[i]=a[i]+b[i]; else c[i]=a[i]-1;`
 
 *(Permitidas únicamente aclaraciones y correcciones de erratas — descarga también la lista oficial de erratas en Ágora).*
 
-|       Pág. libro      | Figura / Tabla         | Qué anotar brevemente a lápiz                                                                                                               |
-| :-------------------: | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-|       **p. 27**       | Fig. 1.13              | `JUMP` actualiza `CP` en **`MEM`**; `SD` lee ambos registros y no tiene `WB`.                                                               |
-|       **p. 33**       | Fig. 1.19              | Reglas ASG: `ID_cons = WB_prod`, `IF_dest = MEM_jump`, exclusividad `IF/ID/MEM/WB`.                                                         |
-|       **p. 53**       | Fig. 1.39              | Orden Tomasulo: *Issue* (renombra en RS/`Qi`) → *Execute* (`Qj=Qk=∅`) → *CDB*.                                                              |
-|       **p. 103**      | Fig. 2.16              | En `if (cond)` el salto compilado se **invierte**. **¡Ojo: `2023`/`2024` usaron histéresis (`10→00`, `01→11`)!**                            |
-|    **pp. 223–227**    | Fig. 3.11              | Fórmulas `OPC`, `Tamaño`, `% Desaprovechado`; errata epílogo p. 226; salida `R1 != 24` en `2024_Sep`.                                       |
-|       **p. 237**      | VLIW predicados        | Latencia de `PRED_EQ` = indicada en enunciado; en especulativo no hacer `SD` antes del salto.                                               |
-| **pp. 259, 262, 272** | Figs. 3.29b / 3.37     | $m \ge T_a$, $m_{\text{ef}} = m/\gcd(m,s)$, `stride = N` en columna $N\times N$, y ambos criterios de solapamiento.                         |
-|       **p. 319**      | Tabla 4.1              | **Anillo = 1D**; Estrella/Sistólica = 2D; Hipercubo 4D $\cong$ Toro $4\times 4$ ($p=16, D=4, C=32$).                                        |
-|    **pp. 324–326**    | Multietapa $8\times 8$ | Cableado Omega/Baseline/Butterfly; cruces Omega $= \operatorname{popcount}(A\oplus B)$; distinguir enlace vs. modo conmutador en Butterfly. |
+|       Pág. libro      | Figura / Tabla         | Qué anotar brevemente a lápiz                                                                                                                                                                                                       |
+| :-------------------: | :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|       **p. 27**       | Fig. 1.13              | `JUMP` actualiza `CP` en **`MEM`**; `SD` lee ambos registros y no tiene `WB`.                                                                                                                                                       |
+|       **p. 33**       | Fig. 1.19              | Reglas ASG: `ID_cons = WB_prod`, `IF_dest = MEM_jump`, exclusividad `IF/ID/MEM/WB`.                                                                                                                                                 |
+|       **p. 53**       | Fig. 1.39              | Orden Tomasulo: *Issue* (renombra en RS/`Qi`) → *Execute* (`Qj=Qk=∅`) → *CDB*.                                                                                                                                                      |
+|       **p. 103**      | Fig. 2.16              | En `if (cond)` el salto compilado se **invierte**. **¡Ojo: `2023`/`2024` usaron histéresis (`10→00`, `01→11`)!**                                                                                                                    |
+|    **pp. 223–227**    | Fig. 3.11              | Fórmulas `OPC`, `Tamaño`, `% Desaprovechado`; errata epílogo p. 226; salida `R1 != 24` en `2024_Sep`.                                                                                                                               |
+|       **p. 237**      | VLIW predicados        | `PRED_EQ` tiene latencia de comparación (ALU entera, 1c en `2026_Sep`); comprobar restricciones de slots (`LD`/`SD` solo `Op1`); en especulativo **nunca** `SD` antes del salto.                                                    |
+| **pp. 259, 262, 272** | Figs. 3.29b / 3.37     | $m \ge T_a$, $m_{\text{ef}} = m/\gcd(m,s)$, `stride = N` en columna $N\times N$, y ambos criterios de solapamiento.                                                                                                                 |
+|       **p. 319**      | Tabla 4.1              | **Anillo = 1D**; Estrella/Sistólica = 2D; Hipercubo 4D $\cong$ Toro $4\times 4$ ($p=16, D=4, C=32$). **Errata oficial:** ancho de bisección $k$-aria $d$-cubo cerrada = **$2k^{d-1} = 2p/k$** (en el libro pone erróneamente `dp`). |
+|    **pp. 324–326**    | Multietapa $8\times 8$ | Cableado Omega/Baseline/Butterfly; cruces Omega $= \operatorname{popcount}(A\oplus B)$; distinguir enlace vs. modo conmutador en Butterfly.                                                                                         |

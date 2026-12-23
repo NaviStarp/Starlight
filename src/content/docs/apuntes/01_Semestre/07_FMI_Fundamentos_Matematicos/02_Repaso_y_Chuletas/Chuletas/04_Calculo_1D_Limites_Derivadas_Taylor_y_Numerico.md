@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 4.1 — Diferenciabilidad, monotonía, extremos y Weierstrass `[Muy frecuente]`
+## Tipo 4.1 — Diferenciabilidad, monotonía, extremos y Weierstrass
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Estudie la diferenciabilidad de `f` y calcule `f'`", "pruebe la existencia de mínimos/máximos absolutos", "determine los subintervalos de crecimiento/decrecimiento, puntos críticos y extremos locales/globales".
 
@@ -97,7 +99,9 @@ tags:
 
 ***
 
-## Tipo 4.2 — Función inversa, dominio y derivada `[Muy frecuente]`
+## Tipo 4.2 — Función inversa, dominio y derivada
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine la función inversa `f^{-1}` (y su dominio)", "estudie la diferenciabilidad de `f^{-1}` en `x = ...` y calcule su derivada `(f^{-1})'(y_0)`".
 
@@ -145,16 +149,18 @@ tags:
 
 ***
 
-## Tipo 4.3 — Polinomio de Taylor 1D y Cota de Error (Lagrange) `[Muy frecuente]`
+## Tipo 4.3 — Polinomio de Taylor 1D y Cota de Error (Lagrange)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule el polinomio de Taylor de orden `n` en el punto `x = a`", "reescriba el polinomio en potencias de `(x - a)`", "acote el error `|f(x) - p_n(x)|`".
 
 ### Receta paso a paso
 
-1. **Fórmula:**
+1. **Fórmula** *(para $f$ derivable $n$ veces en $a$)*:
    $\boxed{p_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}\,(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n}$
 2. **Reescribir un polinomio en potencias de $(x - a)$:** coincide exactamente con su Taylor de grado $n$ en $a$: $a_k = \frac{p^{(k)}(a)}{k!}$.
-3. **Acotar el error en $[c, d]$ (Resto de Lagrange):**
+3. **Acotar el error en $[c, d]$ (Resto de Lagrange):** si $f \in C^n([c, d])$, derivable $n+1$ veces en $(c, d)$ y $a \in [c, d]$, existe $\xi$ entre $a$ y $x$ tal que:
    $|f(x) - p_n(x)| = \frac{|f^{(n+1)}(\xi)|}{(n+1)!}\,|x - a|^{n+1} \le \frac{\max_{t\in[c,d]} |f^{(n+1)}(t)|}{(n+1)!}\cdot \left(\max_{x\in[c,d]} |x - a|\right)^{n+1}$
 
 **Error típico a evitar:** olvidar dividir por $k!$ (especialmente $2! = 2$ y $3! = 6$), o en la derivada segunda no simplificar/evaluar **antes** de expandir si solo te piden el valor en $a$.
@@ -191,13 +197,15 @@ Luego $p(x) = -1 + 5(x-2) + 4(x-2)^2 + (x-2)^3$.
 
 ***
 
-## Tipo 4.4 — Límites (L'Hôpital), Continuidad, Asíntotas y Bolzano `[Frecuente]`
+## Tipo 4.4 — Límites (L'Hôpital), Continuidad, Asíntotas y Bolzano
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule el límite", "estudie la continuidad / discontinuidades", "halle las asíntotas", "determine el número de raíces reales de `f(x) = 0`".
 
 ### Receta paso a paso
 
-1. **Regla de L'Hôpital:** solo aplicable directamente a $\frac{0}{0}$ o $\frac{\infty}{\infty}$. Deriva numerador y denominador **por separado**.
+1. **Regla de L'Hôpital:** exige $f, g$ derivables y $g'(x) \neq 0$ en un entorno reducido de $a$, e indeterminación $\frac{0}{0}$ o $\frac{\infty}{\infty}$. Deriva numerador y denominador **por separado**. *(Si $\lim f'/g'$ no existe porque oscila, la regla **no decide**: el límite original puede existir igualmente.)*
    * Si es $0 \cdot \infty$: pasa uno al denominador ($\frac{f}{1/g}$).
    * Si es $1^\infty, 0^0, \infty^0$: $L = \exp(\lim g\ln f)$ (o $\exp(\lim g(f-1))$ si es $1^\infty$).
 2. **Continuidad en $x = a$:** $\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = f(a)$.
@@ -229,11 +237,13 @@ $\lim_{x\to 0} \frac{1 + x - e^x}{x^2} \xrightarrow{\text{L'Hôpital}} \lim_{x\t
 2. $f'(x) = 3x^2 - 1 = 0 \implies x = \pm \frac{1}{\sqrt{3}}$:
    * $f(-1/\sqrt{3}) = 1 + \frac{2}{3\sqrt{3}} > 0$ (máximo local).
    * $f(1/\sqrt{3}) = 1 - \frac{2}{3\sqrt{3}} > 0$ (mínimo local, ya que $\frac{2}{3\sqrt{3}} < 1$).
-3. En $[-\frac{1}{\sqrt{3}}, +\infty)$ el mínimo es $> 0$, así que no corta más el eje $X$. Tiene **exactamente $1$ raíz real**.
+3. En $(-\infty, -\frac{1}{\sqrt{3}})$ se cumple $f'(x) > 0$ ($f$ estrictamente creciente), lo que garantiza la **unicidad** de la raíz en ese intervalo; y en $[-\frac{1}{\sqrt{3}}, +\infty)$ el mínimo es $f(1/\sqrt{3}) > 0$, así que no corta más el eje $X$. Tiene **exactamente $1$ raíz real**.
 
 ***
 
-## Tipo 4.5 — Supremo, ínfimo, sucesiones e Inducción `[Ocasional]`
+## Tipo 4.5 — Supremo, ínfimo, sucesiones e Inducción
+
+*Frecuencia en examen: Ocasional*
 
 1. **Supremo / ínfimo / máx / mín:** resuelve la inecuación como unión de intervalos. $\inf A$ (extremo izq.) es $\min A$ **solo si** $\inf A \in A$; análogo para $\sup A$ y $\max A$.
    * *Ejemplo (PED 2010):* $A = \{x : 1 < x^2 \le 2\} = [-\sqrt{2}, -1) \cup (1, \sqrt{2}] \implies \inf A = \min A = -\sqrt{2}$, $\sup A = \max A = \sqrt{2}$.
@@ -245,7 +255,9 @@ $\lim_{x\to 0} \frac{1 + x - e^x}{x^2} \xrightarrow{\text{L'Hôpital}} \lim_{x\t
 
 ***
 
-## Tipo 4.6 — Métodos Numéricos (Bisección, Newton y Diferencias Finitas) `[Ocasional]`
+## Tipo 4.6 — Métodos Numéricos (Bisección, Newton y Diferencias Finitas)
+
+*Frecuencia en examen: Ocasional*
 
 :::note[Exámenes sin calculadora (2024–2026)]
 Desde Febrero 2024 no se permite calculadora, por lo que no suelen pedirse iteraciones decimales largas. Conserva las fórmulas por si preguntan la expresión teórica o una iteración sencilla.

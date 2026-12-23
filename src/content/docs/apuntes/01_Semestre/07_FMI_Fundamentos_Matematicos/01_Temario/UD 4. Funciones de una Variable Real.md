@@ -197,7 +197,7 @@ $$
   $$
 
 * **Regla de L'Hôpital (para límites):**
-  Si $\lim_{x\to a} \frac{f(x)}{g(x)}$ da $\frac{0}{0}$ o $\frac{\infty}{\infty}$ y existe $\lim_{x\to a} \frac{f'(x)}{g'(x)} = L$, entonces el límite original también vale $L$.
+  Si $f$ y $g$ son **derivables** en un entorno reducido de $a$ con **$g'(x) \neq 0$** en dicho entorno, $\lim_{x\to a} \frac{f(x)}{g(x)}$ presenta indeterminación $\frac{0}{0}$ o $\frac{\infty}{\infty}$, y existe $\lim_{x\to a} \frac{f'(x)}{g'(x)} = L$ (finito o $\pm\infty$), entonces el límite original también vale $L$. *(Ojo: si $\lim_{x\to a} \frac{f'(x)}{g'(x)}$ **no existe** —p. ej., oscila—, la regla **no decide**: el límite original puede existir igualmente).*
   * *Si da $0 \cdot \infty$:* reescribe $f \cdot g = \frac{f}{1/g}$ para pasarlo a $\frac{0}{0}$ o $\frac{\infty}{\infty}$.
   * *Si da $1^\infty, 0^0, \infty^0$:* toma logaritmo y calcula $\exp\!\big(\lim g \ln f\big)$.
 
@@ -230,7 +230,7 @@ $$
 
 ### 10.4 Teorema de Taylor y Resto de Lagrange
 
-La idea del **Polinomio de Taylor** es muy sencilla: cerca de un punto $x = a$, podemos imitar cualquier función complicada usando un polinomio $p_n(x)$ que tenga el mismo valor, la misma pendiente, la misma curvatura, etc. en $a$:
+La idea del **Polinomio de Taylor** es muy sencilla: si $f$ es derivable $n$ veces en $x = a$, cerca de $a$ podemos imitar cualquier función complicada usando un polinomio $p_n(x)$ que tenga el mismo valor, la misma pendiente, la misma curvatura, etc. en $a$:
 
 $$
 p_n(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k
@@ -238,10 +238,10 @@ $$
 
 #### ¿Cuánto error cometemos al aproximar? (Resto de Lagrange)
 
-La diferencia entre la función real y el polinomio es $f(x) - p_n(x) = R_n(x)$, donde para algún punto intermedio $c$ entre $a$ y $x$:
+Si $f \in C^n([c, d])$ es **derivable $n+1$ veces** en $(c, d)$ y **$a \in [c, d]$**, entonces para cada $x \in [c, d]$ existe un punto intermedio $\xi$ entre $a$ y $x$ tal que $f(x) - p_n(x) = R_n(x)$:
 
 $$
-R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1} \implies |f(x) - p_n(x)| \le \frac{\max_{c} |f^{(n+1)}(c)|}{(n+1)!}\,|x - a|^{n+1}
+R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1} \implies |f(x) - p_n(x)| \le \frac{\max_{t \in [c, d]} |f^{(n+1)}(t)|}{(n+1)!}\,|x - a|^{n+1}
 $$
 
 **Desarrollos de Maclaurin ($a = 0$) que conviene tener a mano:**

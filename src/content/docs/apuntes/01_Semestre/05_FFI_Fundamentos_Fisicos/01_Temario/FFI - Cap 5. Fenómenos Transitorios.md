@@ -18,11 +18,11 @@ tags:
 # ⚡ Cap 5. Fenómenos Transitorios
 
 :::note[Enfoque de la Guía 26/27 y peso en exámenes (2022–2026)]
-**Peso en la guía:** 10 h. Entra en **PEC 2** y **ha caído en los 14 exámenes analizados sin excepción** como **Pregunta 4** (1–1.5 puntos).
+**Peso en la guía:** 10 h. Entra en **PEC 2** y **ha caído en 14 de los 15 exámenes analizados (2022–2026)** como **Pregunta 4** (1–1.5 puntos), con la única excepción de *2022 Sep* P4 (circuito en régimen permanente de CC).
 **Formatos observados:**
 
-* Conmutación simple (carga/descarga con carga inicial o dos baterías): *2026 Jun-2*, *2025 Sep*, *2025 Jun*, *2024 Sep*, *2024 Jun*, *2024 Jun-2*, *2023 Sep*, *2023 Jun*, *2023 Jun-2*, *2022 Jun*, *2022 Jun-2*.
-* **Doble conmutación** (cambia un interruptor en $t=0$ y otro en $t=t_1$): *2026 Jun* (abre $S_2$ y cierra $S_1$), *2025 Jun-2* (cierra $S_1, S_2$ en $t=0$ y abre $S_2$ en $t=8\ \text{ms}$).
+* Conmutación simple (carga/descarga con carga inicial o dos baterías): *2026 Sep*, *2026 Feb-2*, *2025 Sep*, *2025 Feb*, *2024 Sep*, *2024 Feb*, *2024 Feb-2*, *2023 Sep*, *2023 Feb*, *2023 Feb-2*, *2022 Feb*, *2022 Feb-2*.
+* **Doble conmutación** (cambia un interruptor en $t=0$ y otro en $t=t_1$): *2026 Feb* (abre $S_2$ y cierra $S_1$), *2025 Feb-2* (cierra $S_1, S_2$ en $t=0$ y abre $S_2$ en $t=8\ \text{ms}$).
 
 :::
 
@@ -93,7 +93,7 @@ donde:
 
   *(Si parte sin corriente, $I_0=0 \implies i_L(t) = \frac{V}{R}(1 - e^{-t/\tau})$ con $\tau = L/R$).*
 
-:::note[¡Ojo al signo de la carga inicial en el condensador! ( *2024 Jun*, *2023 Jun*)]
+:::note[¡Ojo al signo de la carga inicial en el condensador! ( *2024 Feb*, *2023 Feb*)]
 En varios exámenes dibujan el condensador con placa superior **negativa ($-$)** e inferior **positiva ($+$)** y dicen "carga inicial $Q_0 = 50\ \text{mC}$ con la polaridad señalada" conectada al polo $+$ de la batería arriba:
 
 * Si definimos $v_C = V_{\text{sup}} - V_{\text{inf}}$ en el sentido positivo de la fuente $V$, entonces **$v_C(0) = -\dfrac{Q_0}{C}$** (¡negativo!).
@@ -111,7 +111,7 @@ Sigue siempre estos **4 pasos mecánicos** (sirven tanto si hay 2 mallas como si
 1. **Paso 1 — Estado inicial ($t = 0^-$):**
    * Mira cómo estaban los interruptores *antes* de $t=0$ (en régimen permanente: $C$ = abierto, $L$ = corto).
    * Calcula **$v_C(0^-)$** (o **$i_L(0^-)$**). Por continuidad, ese es **$v_C(0^+)$** (o **$i_L(0^+)$**).
-   * *(¡Si el interruptor estaba abierto aislando una parte, cuidado: puede haber una batería al otro lado cargando al condensador o alimentando la bobina, como en 2026 Jun, 2026 Jun-2 o 2024 Jun-2!).*
+   * *(¡Si el interruptor estaba abierto aislando una parte, cuidado: puede haber una batería al otro lado cargando al condensador o alimentando la bobina, como en 2026 Feb, 2026 Feb-2 o 2024 Feb-2!).*
 
 2. **Paso 2 — Nuevo circuito para $t > 0$ (Thévenin visto desde $C$ o $L$):**
    * Dibuja el circuito con la **nueva posición** de los interruptores.
@@ -123,14 +123,14 @@ Sigue siempre estos **4 pasos mecánicos** (sirven tanto si hay 2 mallas como si
    * Para $L$: $i_L(\infty) = \dfrac{V_{Th}}{R_{Th}}$ (respetando la polaridad/sentido elegido), y $\tau = \dfrac{L}{R_{Th}}$.
 
 4. **Paso 4 — Escribe $v_C(t)$ o $i_L(t)$ y despeja lo que pidan:**
-   * Si piden otra corriente (ej. $i_{R_3}(t)$ en *2023 Jun-2*, o $i_1, i_2$ en *2022 Jun*): **¡NO** apliques la fórmula directamente a $i_{R_3}$ sin comprobar si $i_{R_3}(0^+)$ saltó! Mejor: calcula primero $v_C(t)$ o $i_L(t)$, y con ella resuelve el circuito resistivo en el instante $t$ (por LKV/LKC).
-   * Si piden el **tiempo hasta alcanzar un % del valor de equilibrio** (*2026 Jun-2*, *2024 Sep*, *2022 Jun-2*):
+   * Si piden otra corriente (ej. $i_{R_3}(t)$ en *2023 Feb-2*, o $i_1, i_2$ en *2022 Feb*): **¡NO** apliques la fórmula directamente a $i_{R_3}$ sin comprobar si $i_{R_3}(0^+)$ saltó! Mejor: calcula primero $v_C(t)$ o $i_L(t)$, y con ella resuelve el circuito resistivo en el instante $t$ (por LKV/LKC).
+   * Si piden el **tiempo hasta alcanzar un % del valor de equilibrio** (*2026 Feb-2*, *2024 Sep*, *2022 Feb-2*):
      * Si parte de cero: $1 - e^{-t/\tau} = 0.90 \implies t = -\tau \ln(0.10) = \tau \ln(10)$.
-     * Si **NO parte de cero** ($I_0 \neq 0$, ¡como en *2026 Jun-2* y *2024 Sep*!):
+     * Si **NO parte de cero** ($I_0 \neq 0$, ¡como en *2026 Feb-2* y *2024 Sep*!):
 
        $$
        i_L(t) = 0.90\,i_L(\infty) \implies i_L(\infty) + [i_L(0) - i_L(\infty)]e^{-t/\tau} = 0.90\,i_L(\infty) \implies e^{-t/\tau} = \frac{-0.10\,i_L(\infty)}{i_L(0) - i_L(\infty)}
        $$
 
        *(¡Error típico: usar $\tau\ln(10)$ cuando $i_L(0) \neq 0$!)*
-   * Si hay **una segunda conmutación en $t = t_1$** (*2025 Jun-2*): evalúa $v_C(t_1)$ en la fase 1 ($0 \le t \le t_1$), y úsalo como condición inicial $v_C(t_1^+)$ para la fase 2 ($t \ge t_1$) con la nueva $R_{Th2}, V_{Th2}, \tau_2$ y exponente $-(t - t_1)/\tau_2$.
+   * Si hay **una segunda conmutación en $t = t_1$** (*2025 Feb-2*): evalúa $v_C(t_1)$ en la fase 1 ($0 \le t \le t_1$), y úsalo como condición inicial $v_C(t_1^+)$ para la fase 2 ($t \ge t_1$) con la nueva $R_{Th2}, V_{Th2}, \tau_2$ y exponente $-(t - t_1)/\tau_2$.

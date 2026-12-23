@@ -193,6 +193,14 @@ Aunque en exámenes tipo test debes conocer el esquema propuesto en el libro, te
 
 :::
 
+:::note[Otros arquetipos clásicos de examen en Ramificación y Poda]
+Además de los cinco problemas del libro, en los exámenes oficiales de PREDA reaparecen con frecuencia estos dos arquetipos de minimización (montículo de mínimos):
+
+* **Empaquetado en recipientes (*Bin Packing*):** Colocar $n$ objetos indivisibles de volúmenes $V_1, \dots, V_n$ en el **mínimo número de recipientes** de capacidad $R$ ($V_i \le R$). Falla el voraz; en RyP cada objeto se intenta meter en alguno de los recipientes ya abiertos donde quepa o abrir uno nuevo (cota optimista válida: $\max\bigl(\text{abiertos},\, \lceil \sum_{i=1}^n V_i / R \rceil\bigr)$, mejorable descontando huecos inutilizables donde no cabe ningún objeto pendiente), con cota superior en el peor caso **$O(n!)$**.
+* **Franqueo / Sellos:** Dados $n$ valores distintos de sellos con stock limitado (p. ej., 3 de cada valor) y un tope máximo de sellos por carta (p. ej., 5), seleccionar el **mínimo número de sellos** cuya suma iguale exactamente un importe $C$. Al ser un problema de optimización con restricciones de disponibilidad y tope donde el voraz no garantiza el óptimo, el esquema adecuado en examen es **Ramificación y Poda**.
+
+:::
+
 ***
 
 ## 3. Resumen de cotas y montículos (Tema 7)

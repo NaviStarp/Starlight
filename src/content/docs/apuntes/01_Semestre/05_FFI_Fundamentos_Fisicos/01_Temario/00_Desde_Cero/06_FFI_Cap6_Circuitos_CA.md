@@ -63,7 +63,7 @@ $$
 ⚠️ **¡OJO! Pico vs. Eficaz (la trampa nº 1 del tema):**
 
 * Si el enunciado te da un número con ángulo diciendo *"valor eficaz"* o solo $\xi = 100\ \text{V}$ y fase $25^\circ$, ya está en **valor eficaz**.
-* Si el enunciado te da una fórmula en el tiempo como $\xi = 150\sin(50t)\ \text{V}$ (*2024 Jun*), el $150$ es el **valor PICO ($V_m$)**. Antes de calcular potencias, **divide entre $\sqrt{2}$**: $V_{\text{ef}} = \dfrac{150}{\sqrt{2}}$. (Además, aquí $\omega = 50\ \text{rad/s}$ es el número pegado a la $t$).
+* Si el enunciado te da una fórmula en el tiempo como $\xi = 150\sin(50t)\ \text{V}$ (*2024 Feb*), el $150$ es el **valor PICO ($V_m$)**. Antes de calcular potencias, **divide entre $\sqrt{2}$**: $V_{\text{ef}} = \dfrac{150}{\sqrt{2}}$. (Además, aquí $\omega = 50\ \text{rad/s}$ es el número pegado a la $t$).
 
 ***
 
@@ -94,7 +94,7 @@ Una vez cambias $R, L, C$ por sus impedancias $Z_R, Z_L, Z_C$:
 Un circuito entra en **resonancia** cuando la bobina y el condensador se cancelan mutuamente para que el conjunto parezca una resistencia pura (la corriente y el voltaje del generador van en fase, sin parte imaginaria $j$).
 
 * **Si es un circuito SERIE:** iguala la parte imaginaria de $Z_{\text{total}}$ a cero ($\omega L = \dfrac{1}{\omega C}$).
-* **Si es un circuito PARALELO** (*2024 Jun-2, 2022 Jun*): **NO uses $\omega = 1/\sqrt{LC}$ a lo loco si hay resistencias por medio**. Calcula la **admitancia total $Y_{\text{total}}$** (en forma $G + jB$) e iguala a cero su **parte imaginaria** ($\text{Im}(Y_{\text{total}}) = 0$).
+* **Si es un circuito PARALELO** (*2024 Feb-2, 2022 Feb*): **NO uses $\omega = 1/\sqrt{LC}$ a lo loco si hay resistencias por medio**. Calcula la **admitancia total $Y_{\text{total}}$** (en forma $G + jB$) e iguala a cero su **parte imaginaria** ($\text{Im}(Y_{\text{total}}) = 0$).
 
 ***
 
@@ -130,7 +130,7 @@ Imagina que pides una jarra grande de cerveza:
 
 ## 📝 Ejercicios resueltos paso a paso
 
-### Nivel 1 — Básico: Impedancia serie-paralelo y corriente (*Junio 2023, P5*)
+### Nivel 1 — Básico: Impedancia serie-paralelo y corriente (*Febrero 2023, P5*)
 
 > **Enunciado:** Un generador de $\boldsymbol{\xi} = 100\angle 45^\circ\ \text{V}$ (valor eficaz) alimenta tres ramas en paralelo: rama 1 ($Z_{L1} = 5j\,\Omega$), rama 2 ($R_1 = 2\,\Omega$ en serie con $Z_{L2} = 2j\,\Omega$), y rama 3 ($R_2 = 5\,\Omega$ en paralelo con $Z_C = -5j\,\Omega$, es decir, $R_2$ y $C$ son dos ramas más en paralelo al generador). Calcula la impedancia equivalente total vista por el generador y la corriente total $\mathbf{I}$.
 
@@ -169,7 +169,7 @@ Imagina que pides una jarra grande de cerveza:
 
 ***
 
-### Nivel 2 — Miniproblema real UNED: Resonancia en paralelo (*Junio 2024-2, P5*)
+### Nivel 2 — Miniproblema real UNED: Resonancia en paralelo (*Febrero 2024-2, P5*)
 
 > **Enunciado:** Un circuito tiene dos ramas en paralelo: la primera con $R = 10\,\Omega$ en serie con $L = 5\ \text{mH}$; la segunda con un condensador $C$. Si $\omega = 4000\ \text{rad/s}$, halla el valor de $C$ para que entre en resonancia.
 
@@ -187,7 +187,7 @@ Imagina que pides una jarra grande de cerveza:
 
 ***
 
-### Nivel 3 — Problema de examen: Potencia y fdp con onda temporal (*Junio 2024, P5*)
+### Nivel 3 — Problema de examen: Potencia y fdp con onda temporal (*Febrero 2024, P5*)
 
 > **Enunciado:** El generador suministra $\xi_1(t) = 150\sin(50t)\ \text{V}$ a cuatro ramas en paralelo: $L_1 = 0.1\ \text{H}$; ($R_1 = 5\,\Omega$ en serie con $L_2 = \frac{\sqrt{3}}{10}\ \text{H}$); $R_2 = 15\,\Omega$; y $C = 2\ \text{mF}$. Calcula el factor de potencia del circuito (y la potencia activa total suministrada).
 
@@ -221,20 +221,20 @@ Imagina que pides una jarra grande de cerveza:
 
 ## 🎯 Autoevaluación rápida
 
-1. Calcula el valor del condensador $C$ necesario para que entre en resonancia un circuito formado por dos ramas en paralelo: rama 1 con $R_1 = 8\,\Omega$ y $Z_L = 6j\,\Omega$; rama 2 con $R_2 = 8.34\,\Omega$ y un condensador $C$, sabiendo que $\omega = 5000\ \text{rad/s}$ (*2022 Jun, P5*).
-2. En el circuito de *Junio 2026, P5*: un generador de $\boldsymbol{\xi} = 50\angle 60^\circ\ \text{V}$ suministra una corriente total $\mathbf{I}_g = 31.5\angle 24^\circ\ \text{A}$ a tres ramas en paralelo: una impedancia desconocida $Z$, una resistencia $R = 10\,\Omega$, y la rama serie $(R_L + Z_L) = 4 + 3j\,\Omega$. Calcula la impedancia $Z$.
+1. Calcula el valor del condensador $C$ necesario para que entre en resonancia un circuito formado por dos ramas en paralelo: rama 1 con $R_1 = 8\,\Omega$ y $Z_L = 6j\,\Omega$; rama 2 con $R_2 = 8.34\,\Omega$ y un condensador $C$, sabiendo que $\omega = 5000\ \text{rad/s}$ (*2022 Feb, P5*).
+2. En el circuito de *Febrero 2026, P5*: un generador de $\boldsymbol{\xi} = 50\angle 60^\circ\ \text{V}$ suministra una corriente total $\mathbf{I}_g = 31.5\angle 24^\circ\ \text{A}$ a tres ramas en paralelo: una impedancia desconocida $Z$, una resistencia $R = 10\,\Omega$, y la rama serie $(R_L + Z_L) = 4 + 3j\,\Omega$. Calcula la impedancia $Z$.
 3. Un generador $\xi = 50\angle 0^\circ\ \text{V}$ (eficaz) a $\omega = 0.01\ \text{rad/s}$ alimenta dos ramas en paralelo: rama 1 con $R_1 = 3\,\Omega$ en serie con $C = 25\ \text{F}$, y rama 2 con $R_2 = 10\,\Omega$. Calcula el factor de potencia total del circuito (*2022 Sep, P5*).
 
 :::note[Ver solución paso a paso]
 
 
-1. **Resonancia (*2022 Jun, P5*):**
+1. **Resonancia (*2022 Feb, P5*):**
    * Admitancia rama 1: $Y_1 = \dfrac{1}{8 + 6j} = \dfrac{8 - 6j}{64 + 36} = 0.08 - 0.06j\ \text{S}$.
    * Admitancia rama 2: sea $X_C = \frac{1}{\omega C} > 0$, entonces $Z_2 = R_2 - j X_C$, y $\text{Im}(Y_2) = \dfrac{+X_C}{R_2^2 + X_C^2}$.
    * Igualamos $\text{Im}(Y_1 + Y_2) = 0$: $\dfrac{X_C}{8.34^2 + X_C^2} = 0.06 \implies 0.06 X_C^2 - X_C + 0.06(69.5556) = 0 \implies 0.06 X_C^2 - X_C + 4.1733 = 0$.
    * Ecuación de 2º grado: $X_C = \dfrac{1 \pm \sqrt{1 - 4(0.06)(4.1733)}}{0.12} \approx \dfrac{1 \pm 0}{0.12} = 8.33\,\Omega$ *(ojo: con el redondeo del enunciado $R_2 = 8.34\,\Omega$, el discriminante da $1 - 1.0016 = -0.0016 < 0$ y la calculadora marcaría `Math ERROR`; procede del redondeo del valor exacto $R_2 = 25/3 \approx 8.333\,\Omega$, por lo que se toma discriminante nulo)*.
    * Despejamos $C$: $C = \dfrac{1}{\omega X_C} = \dfrac{1}{5000\cdot 8.333} = \mathbf{2.4\times 10^{-5}\ \text{F}} = \mathbf{24\ \mu\text{F}}$.
-2. **Impedancia desconocida $Z$ (*2026 Jun, P5*):**
+2. **Impedancia desconocida $Z$ (*2026 Feb, P5*):**
    * Convertimos a binómica (calculadora en `DEG`):
      $\boldsymbol{\xi} = 50(\cos 60^\circ + j\sin 60^\circ) = 25 + 43.301j\ \text{V}$.
      $\mathbf{I}_g = 31.5(\cos 24^\circ + j\sin 24^\circ) = 28.777 + 12.812j\ \text{A}$.

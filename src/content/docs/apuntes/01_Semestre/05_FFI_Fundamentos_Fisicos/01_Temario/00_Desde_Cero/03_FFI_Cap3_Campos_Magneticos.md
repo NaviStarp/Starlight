@@ -104,7 +104,7 @@ En el examen no tienes que deducir integrales monstruosas casi nunca: usa direct
 | **3. Arco circular** de radio $R$ y ángulo $\theta$ | $B = \dfrac{\mu_0 I \theta}{4\pi R}$                       | **$\theta$ siempre en RADIANES** ($60^\circ = \pi/3$, media vuelta $=\pi$, vuelta completa $=2\pi \implies \frac{\mu_0 I}{2R}$). |
 | **4. Solenoide largo** ($n = N/\ell$ vueltas/m)     | $B_{\text{interior}} = \mu_0 n I$                          | En el exterior idealmente vale $0$.                                                                                              |
 
-:::note[Receta para circuitos con tramos rectos y arcos ( *2026 Jun, P3*)
+:::note[Receta para circuitos con tramos rectos y arcos ( *2026 Feb, P3*)
 
 1. Tacha cualquier tramo recto cuya prolongación pase por el punto $O$ donde te piden el campo: **aportan $0$**.
 2. Calcula por separado el tamaño $B$ de cada arco o segmento que quede.
@@ -163,7 +163,7 @@ $$
 
 En los exámenes de la UNED **solo hay 4 formas** de hacer cambiar el flujo. Apréndete estos 4 trucos y tienes el problema resuelto:
 
-1. **Espira quieta, campo $B(t)$ variable (*2023 Jun-2*):**
+1. **Espira quieta, campo $B(t)$ variable (*2023 Feb-2*):**
    $\Phi_B(t) = B(t)\cdot A_{\text{efectiva}}$. Solo derivas $B(t)$ respecto a $t$.
    * ⚠️ **Trampa clásica:** Si el campo $B(t)$ solo existe dentro de un círculo de radio $R = 10\ \text{cm}$, y tu espira mide $r = 12\ \text{cm}$, el área por la que pasa campo **es solo $\pi R^2$** (fuera de $R$ no hay campo!).
 
@@ -174,7 +174,7 @@ En los exámenes de la UNED **solo hay 4 formas** de hacer cambiar el flujo. Apr
    \mathcal{E}_{\text{máx}} = N\,B\,A\,\omega
    $$
 
-3. **Barra recta deslizándose sobre raíles en campo $\vec{B}$ perpendicular (*2024 Jun-2, 2023 Sep, 2022 Jun*):**
+3. **Barra recta deslizándose sobre raíles en campo $\vec{B}$ perpendicular (*2024 Feb-2, 2023 Sep, 2022 Feb*):**
    Cada trocito $dr$ de la barra que se mueve a velocidad $v(t)$ genera $d\mathcal{E} = v(t)\,B(r)\,dr$. Si el campo lo crea un hilo infinito ($B = \frac{\mu_0 I}{2\pi r}$) entre distancias $r_1$ y $r_2$:
 
    $$
@@ -183,7 +183,7 @@ En los exámenes de la UNED **solo hay 4 formas** de hacer cambiar el flujo. Apr
 
    *(Si la barra parte del reposo con aceleración $a$, simplemente pon $v(t) = a\cdot t$).*
 
-4. **Varilla o disco girando alrededor de un eje en $\vec{B}$ paralelo al eje (*2025 Jun, 2024 Sep*):**
+4. **Varilla o disco girando alrededor de un eje en $\vec{B}$ paralelo al eje (*2025 Feb, 2024 Sep*):**
    Un punto a distancia $r$ del centro tiene velocidad $v = \omega r$. Al integrar de $0$ a $R$ sale siempre esta fórmula comodín:
 
    $$
@@ -205,7 +205,7 @@ Cuando por una bobina cambia la corriente, ella misma se autoinduce un voltaje $
 
 ## 📝 Ejercicios resueltos paso a paso
 
-### Nivel 1 — Básico: Fuerza neta sobre espira junto a un hilo (*Junio 2026-2, P3*)
+### Nivel 1 — Básico: Fuerza neta sobre espira junto a un hilo (*Febrero 2026-2, P3*)
 
 > **Enunciado:** Un hilo recto muy largo lleva $I_1 = 20\ \text{A}$ hacia arriba. A $r = 2\ \text{cm}$ a su derecha hay una espira rectangular de alto $L_1 = 12\ \text{cm}$ y ancho $L_2 = 6\ \text{cm}$ con $I_2 = 5\ \text{A}$ en sentido horario (el lado más cercano al hilo lleva corriente hacia arriba). Calcula la fuerza neta sobre la espira.
 
@@ -258,7 +258,7 @@ Cuando por una bobina cambia la corriente, ella misma se autoinduce un voltaje $
 
 ***
 
-### Nivel 3 — Problema de examen: Biot-Savart con arcos (*Junio 2026, P3*)
+### Nivel 3 — Problema de examen: Biot-Savart con arcos (*Febrero 2026, P3*)
 
 > **Enunciado:** Por el circuito $ABCDA$ circula $I = 5\ \text{A}$ en sentido $A \to B \to C \to D \to A$. $AB$ y $CD$ son tramos rectos radiales hacia el centro $O$; $BC$ es un arco de radio $2R$ y $DA$ un arco de radio $R$, abarcando un ángulo $\theta = 60^\circ$. Con $R = 10\ \text{cm}$, calcula $\vec{B}$ en el centro $O$.
 
@@ -289,7 +289,7 @@ Cuando por una bobina cambia la corriente, ella misma se autoinduce un voltaje $
 ## 🎯 Autoevaluación rápida
 
 1. Un disco metálico de radio $R = 10\ \text{cm}$ gira a $1500\ \text{rpm}$ en un campo uniforme paralelo al eje de $B = 2\ \text{T}$. Calcula la diferencia de potencial entre el eje y el borde (*2024 Sep, P3*).
-2. Una espira circular de radio $r = 12\ \text{cm}$ rodea concéntricamente a una región cilíndrica de radio $R = 10\ \text{cm}$ donde hay un campo uniforme $B(t) = 2 + t\ \text{T}$ paralelo al eje. Calcula la f.e.m. inducida en la espira (*2023 Jun-2, P3b*).
+2. Una espira circular de radio $r = 12\ \text{cm}$ rodea concéntricamente a una región cilíndrica de radio $R = 10\ \text{cm}$ donde hay un campo uniforme $B(t) = 2 + t\ \text{T}$ paralelo al eje. Calcula la f.e.m. inducida en la espira (*2023 Feb-2, P3b*).
 3. Calcula la fuerza electromotriz en función del tiempo para una barra recta que desliza partiendo del reposo con aceleración $a = 5\ \text{m/s}^2$ sobre dos raíles situados a $r_1 = 2\ \text{cm}$ y $r_2 = 6\ \text{cm}$ de un cable largo con $I = 3\ \text{A}$ (*2023 Sep, P3*).
 
 :::note[Ver solución paso a paso]

@@ -76,7 +76,7 @@ La conectividad mide si el grafo «está de una pieza» o partido en islas aisla
   * **Unilateralmente conexo:** Para todo par $(u, v)$, existe un camino de $u$ a $v$ **o** de $v$ a $u$.
   * **Fuertemente conexo:** Para todo par $(u, v)$, existe un camino de $u$ a $v$ **y** otro de $v$ a $u$.
   * *(Nota)*: Las **componentes fuertemente conexas (CFC)** forman una **partición** del conjunto de vértices $N$; un vértice aislado o sin ciclos dirigidos que lo conecten con otros conforma por sí mismo una CFC de tamaño 1.
-* **Conectividad $k$ ($k$-conexo):** Un grafo no dirigido tiene **conectividad $\ge k$** si **$|N| \ge k + 1$** y al eliminar $k - 1$ vértices cualesquiera (junto con sus aristas) el grafo sigue siendo conexo. Tiene conectividad exactamente $k$ si, además, existe un conjunto de $k$ vértices cuya eliminación lo desconecta (o es el grafo completo $K_{k+1}$). Un grafo **biconexo** cumple $k \ge 2$.
+* **Conectividad $k$ ($k$-conexo):** Un grafo no dirigido tiene **conectividad $\ge k$** si **$|N| \ge k + 1$** y al eliminar $k - 1$ vértices cualesquiera (junto con sus aristas) el grafo sigue siendo conexo. Tiene conectividad exactamente $k$ si, además, existe un conjunto de $k$ vértices cuya eliminación lo desconecta (o es el grafo completo $K_{k+1}$). Un grafo **biconexo** con $|N| \ge 3$ cumple $k \ge 2$ *(el grafo trivial $K_2$ carece de puntos de articulación pero tiene conectividad $k = 1$)*.
 
 ***
 
@@ -84,16 +84,17 @@ La conectividad mide si el grafo «está de una pieza» o partido en islas aisla
 
 Hay dos formas clásicas de guardar un grafo con $n = |N|$ vértices y $a = |A|$ aristas. La elección correcta decide el rendimiento de Prim, Dijkstra o cualquier recorrido (ver ejemplo visual en [Matriz y lista de adyacencia](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/04_material_oficial/apoyo/matriz-y-lista-de-adyacencia)):
 
-| Operación / Característica     | Matriz de Adyacencia                                                    | Listas de Adyacencia                                                                  |
-| :----------------------------- | :---------------------------------------------------------------------- | :------------------------------------------------------------------------------------ |
-| **Espacio en memoria**         | $\Theta(n^2)$                                                           | $\Theta(n + a)$                                                                       |
-| **Crear Grafo**                | $O(1)$ *(o $O(n^2)$ si reserva e inicializa matriz fija de tamaño $n$)* | $O(1)$ *(o $O(n)$ si inicializa $n$ cabeceras vacías)*                                |
-| **Añadir Vértice**             | $O(n)$ *(redimensionando / rellenando fila y col.)*                     | $O(1)$                                                                                |
-| **Borrar Vértice**             | $O(n)$ *(limpiando fila y col.; $O(n^2)$ si se compacta la matriz)*     | $O(n + a)$ *(hay que recorrer todas las listas para eliminar sus aristas incidentes)* |
-| **Añadir Arista**              | $O(1)$                                                                  | $O(1)$                                                                                |
-| **Borrar Arista $(u, v)$**     | $O(1)$                                                                  | $O(\text{grado}(u)) \subseteq O(n)$                                                   |
-| **¿Son adyacentes $u$ y $v$?** | $O(1)$                                                                  | $O(\text{grado}(u)) \subseteq O(n)$                                                   |
-| **Obtener adyacentes de $u$**  | $O(n)$                                                                  | $O(1)$ devolver puntero a lista; $O(\text{grado}(u)) \subseteq O(n)$ recorrerlos      |
+| Operación / Característica     | Matriz de Adyacencia                                                                  | Listas de Adyacencia                                                                  |
+| :----------------------------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------ |
+| **Espacio en memoria**         | $\Theta(n^2)$                                                                         | $\Theta(n + a)$                                                                       |
+| **`CrearGrafo()`**             | $O(1)$ *(matriz vacía $0 \times 0$; o $O(n^2)$ si reserva matriz fija de tamaño $n$)* | $O(1)$ *(vector de listas vacío; o $O(n)$ si inicializa $n$ cabeceras)*               |
+| **`AñadirArista(u, v, p, g)`** | $O(1)$                                                                                | $O(1)$                                                                                |
+| **`AñadirVertice(v, g)`**      | $O(n)$ *(redimensionando / rellenando fila y col.)*                                   | $O(1)$                                                                                |
+| **`BorrarArista(v1, v2, g)`**  | $O(1)$                                                                                | $O(\text{grado}(v_1)) \subseteq O(n)$                                                 |
+| **`BorrarVertice(v, g)`**      | $O(n)$ *(limpiando fila y col.; $O(n^2)$ si se compacta la matriz)*                   | $O(n + a)$ *(hay que recorrer todas las listas para eliminar sus aristas incidentes)* |
+| **`Adyacente?(v1, v2, g)`**    | $O(1)$                                                                                | $O(\text{grado}(v_1)) \subseteq O(n)$                                                 |
+| **`Adyacentes(v, g)`**         | $O(n)$                                                                                | $O(1)$ devolver puntero a lista; $O(\text{grado}(v)) \subseteq O(n)$ recorrerlos      |
+| **`Etiqueta(v1, v2, g)`**      | $O(1)$                                                                                | $O(\text{grado}(v_1)) \subseteq O(n)$                                                 |
 
 :::note[Criterio de elección]
 
@@ -135,7 +136,7 @@ Recorrer un grafo consiste en visitar todos sus vértices alcanzables de forma s
 
 #### A. Puntos de articulación y biconexión (mediante DFS)
 
-Un **punto de articulación** es un vértice cuya eliminación desconecta el grafo (aumenta el número de componentes conexas). Un grafo es **biconexo** si es conexo, tiene al menos 3 vértices (o $k \ge 2$ para no triviales) y **carece de puntos de articulación**.
+Un **punto de articulación** es un vértice cuya eliminación desconecta el grafo (aumenta el número de componentes conexas). Un grafo es **biconexo** si es conexo y **carece de puntos de articulación** *(para $|N| \ge 3$ equivale a conectividad $k \ge 2$, mientras que $K_2$ es biconexo sin puntos de articulación pero tiene conectividad $k = 1$; coherente con [PREDA_Dudas_Grafos](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/04_material_oficial/apoyo/preda_dudas_grafos))*.
 
 Para localizarlos en **$O(n + a)$** (con listas) usando DFS:
 
@@ -292,7 +293,7 @@ $$
 
 | Método                   | Fórmula / Mecanismo                                                                                | Claves y Precauciones                                                                                                                                                         |
 | :----------------------- | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Módulo**               | $h(k) = k \bmod (M+1)$ (o $k \bmod m$)                                                             | Conviene elegir tamaño **$m$ primo**; evitar potencias de 10 o de 2 si las claves comparten patrones en sus últimos dígitos/bits.                                             |
+| **Módulo**               | $h(k) = k \bmod (M+1)$ (o $k \bmod m$)                                                             | Conviene elegir **$M$ primo cuando no se conoce la distribución de las claves**; evitar potencias de 10 o de 2 si las claves comparten patrones en sus últimos dígitos/bits.  |
 | **Cuadrado**             | Elevar $k^2$ y extraer los $c$ bits centrales $\in [0, 2^c-1]$ (o $c$ dígitos decimales centrales) | Todos los dígitos de $k$ influyen en el resultado. Ej.: $5678^2 = 322\mathbf{39}684 \Rightarrow 39$.                                                                          |
 | **Plegado (compresión)** | Dividir la clave en bloques de tamaño fijo y combinarlos (p. ej., suma o XOR $\oplus$)             | Rápido y válido para alfanuméricos, pero **permutaciones de los mismos bloques** (o de caracteres si el bloque mide 1 carácter) colisionan.                                   |
 | **Multiplicación**       | $h(k) = \lfloor m \cdot (k A \bmod 1) \rfloor$                                                     | Se usa típicamente $A = \varphi^{-1} = \dfrac{\sqrt{5}-1}{2} \approx 0.618$, la **inversa de la razón áurea** *(el libro la denomina simplemente «razón áurea» $\varphi_a$)*. |

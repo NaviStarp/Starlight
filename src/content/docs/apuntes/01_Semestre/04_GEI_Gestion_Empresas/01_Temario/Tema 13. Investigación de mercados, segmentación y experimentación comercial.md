@@ -134,11 +134,15 @@ Buscan dividir la población en dos grandes categorías con el máximo contraste
 
 ### Comparativa rápida de los 3 métodos dicotómicos
 
-| Método       | Qué maximiza                                | Fórmula clave                                                        | Intuición                                                                           |
-| ------------ | ------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Belson**   | Suma de desviaciones absolutas              | $\sum_{i=1}^{2} \lvert E_i - T_i \rvert$                             | Cuenta «cuántos consumidores sobran/faltan» frente a un reparto neutro.             |
-| **$\chi^2$** | Suma de discrepancias cuadráticas relativas | $\displaystyle S = \sum_{i=1}^{2} \frac{(E_i - T_i)^2}{T_i}$         | Penaliza más las desviaciones grandes y las relativiza al tamaño esperado $T_i$.    |
-| **Varianza** | Dispersión explicada entre las dos medias   | $\displaystyle D_{1-2} = \frac{N_1 N_2}{N}(\bar{y}_1 - \bar{y}_2)^2$ | Busca dos grupos grandes ($N_1 N_2$) con tasas de consumo lo más distintas posible. |
+| Método       | Qué maximiza                                | Fórmula clave                                                        | Intuición                                                                                                 |
+| ------------ | ------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Belson**   | Suma de desviaciones absolutas              | $\sum_{i=1}^{2} \lvert E_i - T_i \rvert$                             | Cuenta «cuántos consumidores sobran/faltan» frente a un reparto neutro *(menor capacidad discriminante)*. |
+| **$\chi^2$** | Suma de discrepancias cuadráticas relativas | $\displaystyle S = \sum_{i=1}^{2} \frac{(E_i - T_i)^2}{T_i}$         | Penaliza más las desviaciones grandes y las relativiza al tamaño esperado $T_i$.                          |
+| **Varianza** | Dispersión explicada entre las dos medias   | $\displaystyle D_{1-2} = \frac{N_1 N_2}{N}(\bar{y}_1 - \bar{y}_2)^2$ | Busca dos grupos grandes ($N_1 N_2$) con tasas de consumo lo más distintas posible.                       |
+
+:::note[Capacidad discriminante (pregunta frecuente de examen)]
+El **método de Belson** es el más sencillo de calcular, pero posee **menor capacidad discriminante** que el método de la $\chi^2$ y que el del análisis de la varianza (al no ponderar el tamaño relativo de los grupos ni elevar al cuadrado las desviaciones).
+:::
 
 ***
 

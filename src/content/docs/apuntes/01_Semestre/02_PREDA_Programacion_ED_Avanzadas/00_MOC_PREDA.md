@@ -20,6 +20,7 @@ tags:
 
 1. **2 Prácticas Java (BlueJ/JDK) OBLIGATORIAS:** sin ambas aprobadas, **el examen presencial no se corrige**. Exigen **asistencia presencial obligatoria** a las sesiones de laboratorio (también si vas a septiembre).
 2. **Trampa del test:** `3` aciertos + `1` fallo = **$2{,}7 < 3 \Rightarrow$ suspenso automático sin corrección del problema**.
+3. **Apartado 1 del problema excluyente:** en el problema de desarrollo (**4 puntos**), **fallar el apartado 1 anula los 4 puntos enteros** (los apartados 2, 3 y 4 solo se puntúan si el 1 es correcto).
 
 :::
 
@@ -27,14 +28,19 @@ tags:
 
 ## 🎯 Reglas Oficiales de Examen y Evaluación (2026/27)
 
-* **Formato:** Mixto — **6 preguntas tipo test** + **1 problema de desarrollo**.
+* **Formato:** Mixto — **6 preguntas tipo test** (contestadas en **hoja de lectura óptica**) + **1 problema de desarrollo (4 puntos)**.
 * **Duración:** **120 minutos**. **Material permitido:** **Ninguno**.
 * **Corrección test:** Acierto **`+1`**, Fallo **`-0,3`**, Blanco `0`. Mínimo **`3` puntos** en el test para corregir el problema.
-* **Nota mínima en examen para aprobar:** **`4,5`** sobre 10.
+* **Rúbrica obligatoria del problema de desarrollo (4 puntos, en orden estricto):**
+  1. Elección razonada del esquema + **estructura general del esquema** + aplicación al problema (**0,5 pts** — *excluyente: fallarlo anula los 4 puntos*).
+  2. Descripción de estructuras de datos necesarias (**0,5 pts, solo si 1 es correcto**).
+  3. Algoritmo completo refinando el esquema (**2,5 pts, solo si 1 es correcto**; demostración de optimalidad si Voraz; ecuaciones de recurrencia si PD).
+  4. Estudio del coste (**0,5 pts, solo si 1 es correcto**).
+* **Nota mínima en examen para aprobar:** **`4,5`** sobre 10, pero **solo aprueba si $0{,}8\cdot \text{Examen} + P_1 + P_2 \ge 5{,}0$** (sacar `4,5` requiere $P_1 + P_2 \ge 1{,}4$, p. ej. 2 Notables `+1,5`; con 2 Aprobados `+1,0` se necesita al menos **`5,0`** en el examen).
 * **Baremo discreto de prácticas (máx. +2 ptos):** por cada práctica aprobada: **Aprobado `+0,5`**, **Notable `+0,75`**, **Sobresaliente `+1`**. Compilación independiente del IDE + especificar versión de JDK. Plagio = suspenso todo el curso. Se conservan 1 curso adicional solo si **ambas** están aprobadas.
 * **Fórmula de nota final:**
   $$
-  \text{Nota Final} = 0{,}8 \cdot \text{Examen} + P_1 + P_2 \qquad (P_1, P_2 \in \{0{,}5,\ 0{,}75,\ 1{,}0\};\ \text{Test} \ge 3,\ \text{Examen} \ge 4{,}5)
+  \text{Nota Final} = 0{,}8 \cdot \text{Examen} + P_1 + P_2 \qquad (P_1, P_2 \in \{0{,}5,\ 0{,}75,\ 1{,}0\};\ \text{Test} \ge 3,\ \text{Examen} \ge 4{,}5,\ \text{Nota Final} \ge 5{,}0)
   $$
 
 ***
@@ -67,6 +73,7 @@ tags:
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (PREDA — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/02_repaso_y_chuletas/preda_roadmap)
   * [⚡ Guía Rápida de Examen (PREDA — Esquemas y Complejidades)](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/02_repaso_y_chuletas/preda_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
   * [📝 Plantillas de Desarrollo, Pseudocódigos Modelo y Checklist de Prácticas](/apuntes/01_semestre/02_preda_programacion_ed_avanzadas/03_practica_y_examenes/preda_plantillas_y_pseudocodigos_examen)

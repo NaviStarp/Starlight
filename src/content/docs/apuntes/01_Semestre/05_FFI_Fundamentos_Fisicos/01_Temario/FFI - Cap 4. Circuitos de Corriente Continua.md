@@ -83,7 +83,7 @@ tags:
 
 ### Análisis por corrientes de malla / tensiones de nudo
 
-* **Nudos:** Elige un nudo de referencia (tierra, $V_{\text{ref}} = 0$) y aplica LKC en cada nudo restante. Es el método más rápido en circuitos con muchas ramas en paralelo (como el puente de base de *2025 Jun-2* o los circuitos lógicos de la Pregunta 6).
+* **Nudos:** Elige un nudo de referencia (tierra, $V_{\text{ref}} = 0$) y aplica LKC en cada nudo restante. Es el método más rápido en circuitos con muchas ramas en paralelo (como el puente de base de *2025 Feb-2* o los circuitos lógicos de la Pregunta 6).
 * **Superposición (solo circuitos lineales):** Calcula el aporte de cada fuente independiente anulando las demás:
   * **Fuente de tensión ideal anulada $\longrightarrow$ Cortocircuito** ($V=0$, cable continuo).
   * **Fuente de corriente ideal anulada $\longrightarrow$ Circuito abierto** ($I=0$, rama cortada).
@@ -94,7 +94,7 @@ tags:
 
 Cualquier red lineal de dos terminales $A$ y $B$ puede sustituirse por una **fuente de tensión ideal $V_{Th}$ en serie con una resistencia $R_{Th}$**:
 
-1. **$V_{Th} = V_{AB,\text{abierto}}$:** Desconecta la carga (o el condensador/bobina en Cap. 5, o la base del BJT en *2025 Jun-2*) y calcula la tensión entre $A$ y $B$ en circuito abierto.
+1. **$V_{Th} = V_{AB,\text{abierto}}$:** Desconecta la carga (o el condensador/bobina en Cap. 5, o la base del BJT en *2025 Feb-2*) y calcula la tensión entre $A$ y $B$ en circuito abierto.
 2. **$R_{Th}$:** Con la carga desconectada, **anula todas las fuentes independientes** (tensión $\to$ corto; corriente $\to$ abierto) y calcula la resistencia equivalente vista entre $A$ y $B$.
    *(Si hubiera fuentes dependientes, aplica fuente de prueba $V_p/I_p$ o calcula $R_{Th} = V_{Th}/I_{cc}$).*
 
@@ -125,13 +125,13 @@ $$
 :::note[Dónde ahorras minutos en examen con Millman y Thévenin]
 
 
-1. **En el clásico circuito con 2 baterías y 3 resistencias de Cap. 5** (*2026 Jun-2*, *2025 Jun*, *2024 Sep*, *2024 Jun-2*):
+1. **En el clásico circuito con 2 baterías y 3 resistencias de Cap. 5** (*2026 Feb-2*, *2025 Feb*, *2024 Sep*, *2024 Feb-2*):
    Cuando quitas la bobina $L$ o el condensador $C$ para hallar el equilibrio $t\to\infty$, la red restante son **dos ramas con fuentes en paralelo** $\implies$ ¡$V_{Th}$ sale en una sola línea con Millman!
 
    $$
    V_{Th} = \frac{V_1/R_1 + V_2/R_2}{1/R_1 + 1/R_2}, \qquad R_{Th} = R_1 \parallel R_2 \ (+ R_3 \text{ si } R_3 \text{ está en serie con } L/C)
    $$
 
-2. **En la red de polarización del BJT de 2025 Jun-2** (P6): reducir las 3 fuentes (`20V`, `5V`, `12V`) + resistencias a su Thévenin convierte un circuito intimidante en una única malla de base $V_{Th} - I_B R_{Th} - V_{BE} - (1+\beta)I_B R_E = 0$.
+2. **En la red de polarización del BJT de 2025 Feb-2** (P6): reducir las 3 fuentes (`20V`, `5V`, `12V`) + resistencias a su Thévenin convierte un circuito intimidante en una única malla de base $V_{Th} - I_B R_{Th} - V_{BE} - (1+\beta)I_B R_E = 0$.
 
 :::

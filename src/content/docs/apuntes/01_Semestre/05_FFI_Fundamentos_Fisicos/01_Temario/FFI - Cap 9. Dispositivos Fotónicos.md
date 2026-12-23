@@ -47,7 +47,7 @@ La luz presenta **dualidad onda–corpúsculo**:
   * Un fotón solo puede excitar un electrón desde la banda de valencia a la banda de conducción (creando un par electrón–hueco) si su energía supera la banda prohibida (*gap*):
 
     $$
-    E_{\text{fot\'on}} \ge E_g \implies \lambda \le \lambda_{\text{corte}} = \frac{h c}{E_g}
+    E_{\text{fotón}} \ge E_g \implies \lambda \le \lambda_{\text{corte}} = \frac{h c}{E_g}
     $$
 
   * **Emisión espontánea vs. estimulada:**

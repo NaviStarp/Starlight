@@ -83,16 +83,17 @@ Factores determinantes:
 
 ### 2.2 Medidas de rentabilidad y rotación
 
-| Magnitud                                                  | Definición                                                                              | Fórmula                                                |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Beneficio económico / operativo / bruto ($BE$)**        | Generado por los activos de la empresa antes de intereses e impuestos.                  | —                                                      |
-| **Beneficio neto ($BN$)**                                 | Beneficio para los propietarios tras deducir los intereses de las deudas ($D \cdot i$). | $BN = BE - D \cdot i$                                  |
-| **Beneficio líquido ($BL$)**                              | Beneficio tras aplicar el tipo impositivo ($t$) del Impuesto de Sociedades.             | $BL = BN(1 - t)$                                       |
-| **Rentabilidad económica / bruta ($RE$)**                 | Beneficio económico por cada u.m. de activo.                                            | $\displaystyle RE = \frac{BE}{A}$                      |
-| **Rentabilidad financiera / neta ($RF$)**                 | Beneficio neto por cada u.m. de recursos propios aportados.                             | $\displaystyle RF = \frac{BN}{K}$                      |
-| **Rentabilidad financiera después de impuestos ($RF_D$)** | Rentabilidad neta de impuestos para los accionistas.                                    | $\displaystyle RF_D = \frac{(1 - t)BN}{K} = (1 - t)RF$ |
-| **Rentabilidad bruta de las ventas ($RV$)**               | Margen económico sobre el volumen de ventas ($V$).                                      | $\displaystyle RV = \frac{BE}{V}$                      |
-| **Rotación del capital total ($r_T$)**                    | Veces que el capital total está contenido en las ventas.                                | $\displaystyle r_T = \frac{V}{A}$                      |
+| Magnitud                                                  | Definición                                                                                                    | Fórmula                                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **Beneficio económico / operativo / bruto ($BE$)**        | Generado por los activos de la empresa antes de intereses e impuestos.                                        | —                                                                                |
+| **Beneficio neto ($BN$)**                                 | Beneficio para los propietarios tras deducir los intereses de las deudas ($D \cdot i$).                       | $BN = BE - D \cdot i$                                                            |
+| **Beneficio líquido ($BL$)**                              | Beneficio tras aplicar el tipo impositivo ($t$) del Impuesto de Sociedades.                                   | $BL = BN(1 - t)$                                                                 |
+| **Rentabilidad económica / bruta ($RE$)**                 | Beneficio económico por cada u.m. de activo.                                                                  | $\displaystyle RE = \frac{BE}{A}$                                                |
+| **Rentabilidad financiera / neta ($RF$)**                 | Beneficio neto por cada u.m. de recursos propios aportados.                                                   | $\displaystyle RF = \frac{BN}{K}$                                                |
+| **Rentabilidad financiera después de impuestos ($RF_D$)** | Rentabilidad neta de impuestos para los accionistas.                                                          | $\displaystyle RF_D = \frac{(1 - t)BN}{K} = (1 - t)RF$                           |
+| **Rentabilidad por dividendos**                           | Dividendos repartidos ($b \cdot BL$, con coeficiente de reparto $b$) por cada u.m. de recursos propios ($K$). | $\displaystyle \frac{\text{Dividendos}}{K} = \frac{b(1 - t)BN}{K} = b\cdot RF_D$ |
+| **Rentabilidad bruta de las ventas ($RV$)**               | Margen económico sobre el volumen de ventas ($V$).                                                            | $\displaystyle RV = \frac{BE}{V}$                                                |
+| **Rotación del capital total ($r_T$)**                    | Veces que el capital total está contenido en las ventas.                                                      | $\displaystyle r_T = \frac{V}{A}$                                                |
 
 ***
 
@@ -217,6 +218,7 @@ X = \frac{C_F}{p - c_v}
 $$
 
 * **Margen bruto unitario (o sobre costes variables)**: $m = p - c_v$.
+* **Condición de existencia**: para que exista punto muerto (con $C_F > 0$) debe cumplirse necesariamente **$p > c_v$** (margen bruto unitario positivo); si $p \le c_v$, ninguna cantidad de ventas permite cubrir los costes fijos.
 * **Margen de seguridad**: diferencia entre las ventas previstas y el punto muerto ($V_{\text{prev}} - X$).
 
 ***

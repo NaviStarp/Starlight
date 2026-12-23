@@ -71,10 +71,11 @@ tags:
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (DASO — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/03_daso_diseno_admin_so/02_repaso_y_chuletas/daso_roadmap)
   * [⚡ Guía Rápida de Examen (DASO — Estructuras, Fórmulas, Syscalls y Trampas)](/apuntes/01_semestre/03_daso_diseno_admin_so/02_repaso_y_chuletas/daso_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
   * [📝 Problemas Numéricos, Recetario C/Bash y Guiones de Desarrollo](/apuntes/01_semestre/03_daso_diseno_admin_so/03_practica_y_examenes/daso_problemas_numericos_y_recetario_c_bash)
-  * `Examenes/`: **15 exámenes oficiales UNED** (2022–2026, Febrero y Septiembre).
+  * `Examenes/`: **14 exámenes oficiales UNED únicos** (15 PDFs de 2022–2026, Febrero y Septiembre; *nota: `2025_Septiembre.pdf` es una copia duplicada de `2024_Septiembre.pdf`*).
 * **Material oficial (`04_Material_Oficial/`):**
   * [📘 Fundamentos del Sistema Operativo UNIX (2.ª ed., rev. 25/09/2026)](/apuntes/LIBRO_DyASO_2026-2027.pdf)
 * **Podcast (`05_Podcast/`):**

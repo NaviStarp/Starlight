@@ -27,31 +27,32 @@ tags:
 
 ***
 
-## 1. Radiografía de los 14 Exámenes Analizados (2022–2026)
+## 1. Radiografía de los 15 Exámenes Analizados (2022–2026)
 
-| Convocatoria    | Problema 1 (3–4 pts)                        | Problema 2 (4 pts)                                                                 | Problema 3 (3 pts)                                                 |
-| :-------------- | :------------------------------------------ | :--------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| **2022 Jun S1** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T2:** Smith 2b (`EE/NE/EN/NN`), `for x=1..10` + 2 `if`                           | **T4:** Baseline $8\times 8$ + `011 -> 111`                        |
-| **2022 Jun S2** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T2:** Bucles anidados (`100x1000`), Smith 1b + diseñar 2b                        | **T4:** Omega 64 proc (n.º conm., `17 -> 55`)                      |
-| **2022 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 Vectorial:** Filtrado $64\times 64$, $T_n$, 2 L/S + encad.                    | **T4:** Estática ($C=28, C_a=7, B=16 \Rightarrow K_8$)             |
-| **2023 Jun S1** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 3c`) | **T2:** Bucles anidados (`10x4`), Smith 2b **con histéresis**                      | **T4:** Butterfly $8\times 8$ + enrutamiento                       |
-| **2023 Jun S2** | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T2:** Elegir estado inicial (`A,B,C,D` sin flecha `C↔D`) bucle `for` 2,3,4       | **T4:** Omega $8\times 8$ + `100 -> 111` + *Shuffle*               |
-| **2023 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T3 VLIW:** `if-then-else`, DFC, VLIW + retardo + trazas                          | **T4:** Estática ($C=13, C_a=1, D=2 \Rightarrow$ Estrella 14)      |
-| **2024 Jun S1** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T2:** `for x=1..10` + par/múlt.3, Smith 2b **con histéresis** (`11`)             | **T4:** Baseline $8\times 8$ + `011 -> 111`                        |
-| **2024 Jun S2** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T3 Vectorial:** Dependencias, renombrado y vectorización                         | **T4:** Omega $8\times 8$ + `100 -> 111` + *Shuffle*               |
-| **2024 Sep**    | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T3 VLIW:** Desenrollar, segm. software, OPC, ciclos, % desp.                     | **T4:** Hipercubo 4D (`0101 -> 1100` por LSB) + $C_a, B$           |
-| **2025 Jun S1** | ASG 5 etapas + `JUMP` (`ADD` y `MULT` `2c`) | **T3 Vectorial:** VICTOR-1 bancos mín., `stride=20`, % BW                          | **T4:** Estática ($p=16, D=4, C=32 \Rightarrow$ Hiperc. 4D)        |
-| **2025 Jun S2** | ASG 5 etapas (`ADD` y `MULT` `2c`)          | **T3 Vectorial:** 8 bancos asíncrono ($8\tau$), `stride=1,2`, matriz $4\times 4$   | **T4:** Estática ($C=8, C_a=1, D=2 \Rightarrow$ Estrella 9)        |
-| **2025 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 Vectorial:** VICTOR-2 (idéntico a `2025 Jun S1`)                              | **T4:** Teoría Maestro/Esclavo + Redes Est. + Omega vs Crossbar    |
-| **2026 Jun S1** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T3 Vectorial:** Código + `VLR=48`, $T_{\text{arr}}$, $T_{\text{elem}}$ (3 casos) | **T4:** Test 3 preguntas (anillo 1D, hipercubo 5D=32, árbol $D=6$) |
-| **2026 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 VLIW:** `if (b[i]==0)` sin pred., con predicados y especulativo               | **T4:** Hipercubo 3D (dibujo, est/din, parámetros, `001->110`)     |
+| Convocatoria    | Problema 1 (3 pts)                          | Problema 2 (4 pts)                                                                 | Problema 3 (3 pts)                                                    |
+| :-------------- | :------------------------------------------ | :--------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| **2022 Feb S1** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T2:** Smith 2b (`EE/NE/EN/NN`), `for x=1..10` + 2 `if`                           | **T4:** Baseline $8\times 8$ + `011 -> 111`                           |
+| **2022 Feb S2** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T2:** Bucles anidados (`100x1000`), Smith 1b + diseñar 2b                        | **T4:** Omega 64 proc (n.º conm., `17 -> 55`)                         |
+| **2022 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 Vectorial:** Filtrado $64\times 64$, $T_n$, 2 L/S + encad.                    | **T4:** Estática ($C=28, C_a=7, B=16 \Rightarrow K_8$)                |
+| **2023 Feb S1** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 3c`) | **T2:** Bucles anidados (`10x4`), Smith 2b **con histéresis**                      | **T4:** Butterfly $8\times 8$ + enrutamiento                          |
+| **2023 Feb S2** | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T2:** Elegir estado inicial (`A,B,C,D` sin flecha `C↔D`) bucle `for` 2,3,4       | **T4:** Omega $8\times 8$ + `100 -> 111` + *Shuffle*                  |
+| **2023 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T3 VLIW:** `if-then-else`, DFC, VLIW + retardo + trazas                          | **T4:** Estática ($C=13, C_a=1, D=2 \Rightarrow$ Estrella 14)         |
+| **2024 Feb S1** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T2:** `for x=1..10` + par/múlt.3, Smith 2b **con histéresis** (`11`)             | **T4:** Baseline $8\times 8$ + `011 -> 111`                           |
+| **2024 Feb S2** | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T3 Vectorial:** Dependencias, renombrado y vectorización                         | **T4:** Omega $8\times 8$ + `100 -> 111` + *Shuffle*                  |
+| **2024 Sep**    | ASG 5 etapas + `JUMP` (`EX=1c` / `MULT 2c`) | **T3 VLIW:** Desenrollar, segm. software, OPC, ciclos, % desp.                     | **T4:** Hipercubo 4D (`0101 -> 1100` por LSB) + $C_a, B$              |
+| **2025 Feb S1** | ASG 5 etapas + `JUMP` (`ADD` y `MULT` `2c`) | **T3 Vectorial:** VICTOR-1 bancos mín., `stride=20`, % BW                          | **T4:** Estática ($p=16, D=4, C=32 \Rightarrow$ Hiperc. 4D)           |
+| **2025 Feb S2** | ASG 5 etapas (`ADD` y `MULT` `2c`)          | **T3 Vectorial:** 8 bancos asíncrono ($8\tau$), `stride=1,2`, matriz $4\times 4$   | **T4:** Estática ($C=8, C_a=1, D=2 \Rightarrow$ Estrella 9)           |
+| **2025 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 Vectorial:** VICTOR-2 (idéntico a `2025 Feb S1`)                              | **T4:** Teoría Maestro/Esclavo + Redes Est. + Omega vs Crossbar       |
+| **2026 Feb S1** | ASG 5 etapas (`EX=1c` / `MULT 2c`)          | **T3 Vectorial:** Código + `VLR=48`, $T_{\text{arr}}$, $T_{\text{elem}}$ (3 casos) | **T4:** Test 3 preguntas (anillo 1D, hipercubo 5D=32, árbol $D=6$)    |
+| **2026 Feb S2** | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T2:** Predictor de **Torneo híbrido** (`P0 gshare` + `P1` global + selector `M`) | **T4:** Test justificado (escalabilidad/eficiencia, $K_n$, hipercubo) |
+| **2026 Sep**    | ASG 5 etapas (`EX=1c` / `MULT 3c`)          | **T3 VLIW:** `if (b[i]==0)` sin pred., con predicados y especulativo               | **T4:** Hipercubo 3D (dibujo, est/din, parámetros, `001->110`)        |
 
 :::note[Patrón clarísimo]
 
 
 * **Problema 1:** **100 % Tema 1 (Cronograma ASG)** — ¡Hay que llevarlo perfecto para asegurar 3 puntos en 25–30 min!
-* **Problema 2:** En **Febrero** *(cuyos PDFs figuran archivados como `Jun S1`/`Jun S2`)* alterna entre **Tema 2 (Smith)** y **Tema 3 (Vectoriales)**; en **Septiembre** es **100 % Tema 3 (VLIW o Vectoriales)**.
-* **Problema 3:** **100 % Tema 4** — Estáticas (Tabla 4.1 + Hipercubo) o Dinámicas ($8\times 8$ Omega/Baseline/Butterfly + $p=64$).
+* **Problema 2:** En **Febrero** (`*_Febrero.pdf` / `*_Febrero-2.pdf`) alterna entre **Tema 2 (Smith y Torneo híbrido)** y **Tema 3 (Vectoriales)**; en **Septiembre** es **100 % Tema 3 (VLIW o Vectoriales)**.
+* **Problema 3:** **100 % Tema 4** — Estáticas (Tabla 4.1 + Hipercubo), Dinámicas ($8\times 8$ Omega/Baseline/Butterfly + $p=64$) o test teórico justificado (escalabilidad/redes).
 
 :::
 
@@ -73,7 +74,7 @@ tags:
    * La instrucción secuencial siguiente entra en `IF` en el ciclo de `ID` del `JUMP` y se **anula** (`xx`).
    * Como el examen dice *"se puede leer una instrucción en el mismo ciclo que se actualiza el CP"* y el `CP` se actualiza en **`MEM`** (Fig. 1.13, p. 27), la instrucción destino empieza su **`IF` en el mismo ciclo que `MEM` del `JUMP`**.
 4. **Apartado b) (`MULT` —y a veces `ADD`— de 2 o 3 ciclos en `EX`):**
-   * **Lee si afecta solo a `MULT` o también a `ADD`** (¡`2025_Junio` y `2025_Junio-2` incluyen `ADD`!).
+   * **Lee si afecta solo a `MULT` o también a `ADD`** (¡`2025_Febrero` y `2025_Febrero-2` incluyen `ADD`!).
    * **Cuenta las UFs aritméticas:** con **1** UF aritmética no se solapan dos `EX` aritméticas (la 2.ª espera en `ID`); con **2** UFs aritméticas sí se solapan 2 `EX` aritméticas. La **UF de direccionamiento** (`LD`/`SD`) siempre puede solapar su `EX` con una `EX` aritmética.
    * **¡Exclusividad de `MEM` y `WB`!** Aunque `EX` de `LD`/`SD` termine a la vez o alcance a una `MULT` más lenta, **dos instrucciones nunca pueden coincidir en `MEM` (ni en `WB`, `ID`, `IF`) en el mismo ciclo** (Fig. 1.19, p. 33).
 
@@ -83,7 +84,7 @@ tags:
 
 1. **Dibuja/verifica la máquina de estados del enunciado antes de nada:**
    * Smith estándar (p. 103): `11(ST) <-> 10(WT) <-> 01(WN) <-> 00(SN)` (MSB = predicción).
-   * Ojo si el enunciado cambia las flechas (histéresis o máquina propia como `2022_Junio` / `2023_Junio-2`).
+   * Ojo si el enunciado cambia las flechas (histéresis o máquina propia como `2022_Febrero` / `2023_Febrero-2`, o predictor de **Torneo híbrido** en `2026_Febrero-2` con `dir >> 2`).
 2. **Cuenta bien las ejecuciones reales del bucle:**
    * Bucle `for` o `do...while` de $K$ iteraciones (comprobación al final): **$K-1$ veces Efectivo (`T`) y $1$ vez No Efectivo (`NT`)**.
    * Sentencia `if (cond) then Op` dentro de bucle: aclara explícitamente que en ensamblador `if !(cond) goto fin_if` es **`T` cuando NO se cumple la condición** (salta el `then`) y **`NT` cuando SÍ se cumple**.

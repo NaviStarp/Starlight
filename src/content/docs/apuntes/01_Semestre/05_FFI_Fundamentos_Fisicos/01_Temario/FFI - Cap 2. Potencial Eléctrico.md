@@ -19,7 +19,7 @@ tags:
 
 :::note[Enfoque de la Guía 26/27 y peso en exámenes (2022–2026)]
 **Peso en la guía:** 20 h. Entra en **PEC 1** y cae sistemáticamente en el examen (antigua Pregunta 2, o Pregunta 1–3).
-**Temas estrella en UNED:** Cálculo de $V(r)$ en todo el espacio integrando $-\int \vec{E}\cdot d\vec{l}$ (hilos con referencia finita, esferas con cortezas, planos con placa metálica), esferas conductoras conectadas a baterías o puestas en contacto, superficies equipotenciales ($V=0$), y **condensadores con varios dieléctricos** en serie/paralelo.
+**Temas estrella en UNED:** Cálculo de $V(r)$ en todo el espacio integrando $-\int \vec{E}\cdot d\vec{l}$ (hilos con referencia finita, esferas con cortezas —como *2026 Feb-2* P2—, planos con placa metálica cuyo espesor metálico $E=0$ se descuenta de $\Delta V$ —como *2022 Feb* P2—), esferas conductoras conectadas a baterías o puestas en contacto, superficies equipotenciales ($V=0$), y **condensadores con varios dieléctricos** en serie/paralelo.
 :::
 
 ***
@@ -44,25 +44,25 @@ $$
    $$
 
 2. **Distribución continua (finita):** $V(\vec{r}) = \int \dfrac{K\,dq}{|\vec{r} - \vec{r}'|}$.
-   * Ejemplo real (*2022 Jun-2*): arco de circunferencia de radio $R=4\ \text{m}$ entre $\theta=0$ y $3\pi/2$ en el plano $XY$, evaluado en $P=(0,0,z)$: todos los puntos del arco están a la misma distancia $d = \sqrt{R^2 + z^2}$ de $P$, luego:
+   * Ejemplo real (*2022 Feb-2*): arco de circunferencia de radio $R=4\ \text{m}$ entre $\theta=0$ y $3\pi/2$ en el plano $XY$, evaluado en $P=(0,0,z)$: todos los puntos del arco están a la misma distancia $d = \sqrt{R^2 + z^2}$ de $P$, luego:
 
      $$
      V(0,0,z) = \frac{K Q_{\text{arco}}}{\sqrt{R^2 + z^2}}, \qquad Q_{\text{arco}} = \lambda \cdot \left(\frac{3\pi}{2} R\right)
      $$
 
 3. **Distribuciones infinitas (hilo o plano):** No se puede tomar $V(\infty) = 0$; siempre se fija un punto de referencia $r_0$ donde $V(r_0) = V_0$:
-   * **Hilo infinito ($\lambda$)** (*2024 Sep*, *2026 Jun*): como $E(r) = \dfrac{\lambda}{2\pi\varepsilon_0 r}$,
+   * **Hilo infinito ($\lambda$)** (*2024 Sep*, *2026 Feb*): como $E(r) = \dfrac{\lambda}{2\pi\varepsilon_0 r}$,
 
      $$
      V(r) - V(r_0) = -\int_{r_0}^r \frac{\lambda}{2\pi\varepsilon_0 r'}\,dr' = \frac{\lambda}{2\pi\varepsilon_0}\ln\!\left(\frac{r_0}{r}\right)
      $$
 
      *(Ojo: $r$ es la distancia perpendicular al hilo. Si el hilo está en el eje $X$, $r = \sqrt{y^2 + z^2}$).*
-   * **Plano infinito ($\sigma$):** $\Delta V = -\dfrac{\sigma}{2\varepsilon_0}\,\Delta |z|$ (para $z > 0$, $\Delta V = -\frac{\sigma}{2\varepsilon_0}\,\Delta z$; función lineal de la distancia al plano).
+   * **Plano infinito ($\sigma$):** $\Delta V = -\dfrac{\sigma}{2\varepsilon_0}\,\Delta |z|$ (para $z > 0$, $\Delta V = -\frac{\sigma}{2\varepsilon_0}\,\Delta z$; función lineal de la distancia al plano). *(Si se interpone una placa metálica paralela de espesor $e$, como en *2022 Feb* P2, dentro del metal $E=0$ y $\Delta V_{\text{metal}}=0$, por lo que ese espesor $e$ se **descuenta** del recorrido total al calcular $\Delta V$).*
 
 ### Cálculo de $V(r)$ por regiones (esferas y cilindros concéntricos)
 
-En problemas como *2026 Jun-2*, *2026 Jun* o *2025 Sep*:
+En problemas como *2026 Feb-2*, *2026 Feb* o *2025 Sep*:
 
 1. Halla primero $\vec{E}(r)$ en todas las regiones usando Gauss.
 2. Empieza **desde la región exterior** (si la carga es finita, $V(\infty)=0$; si hay tierra, $V_{\text{tierra}}=0$) e integra hacia adentro garantizando la **continuidad de $V(r)$ en cada frontera**:
@@ -78,7 +78,11 @@ En problemas como *2026 Jun-2*, *2026 Jun* o *2025 Sep*:
      E(r<a) = \frac{K Q}{a^3}r \implies V(r<a) = \frac{K Q}{2a}\left(3 - \frac{r^2}{a^2}\right)
      $$
 
-     *(Si está rodeada por corteza conductora de radio interior $a$ y exterior $2a$, usa los límites de cada capa).*
+     * **Esfera aislante de radio $a$ recubierta de corteza conductora de espesor $a$** ($R_i = a$, $R_e = 2a$, *2026 Feb-2* P2): en la corteza $V(a\le r\le 2a) = V(2a) = \dfrac{KQ}{2a}$, y al integrar hacia el interior se obtiene:
+
+       $$
+       V(r < a) = \frac{K Q}{2a}\left(2 - \frac{r^2}{a^2}\right) \qquad \text{(¡ojo: }2 - r^2/a^2\text{, frente a }3 - r^2/a^2\text{ en la esfera aislada!)}
+       $$
 
 ***
 
@@ -88,7 +92,7 @@ En problemas como *2026 Jun-2*, *2026 Jun* o *2025 Sep*:
 * **Propiedades:**
   1. El trabajo para mover una carga sobre una equipotencial es $W = q\Delta V = 0$.
   2. Las líneas de campo $\vec{E}$ son **siempre perpendiculares** a las superficies equipotenciales.
-* **Superficie equipotencial $V = 0$ de dos cargas opuestas** (*2024 Jun*, *2023 Jun*):
+* **Superficie equipotencial $V = 0$ de dos cargas opuestas** (*2024 Feb*, *2023 Feb*):
 
   $$
   \frac{K q_1}{r_1} + \frac{K q_2}{r_2} = 0 \implies \frac{r_1}{r_2} = \left|\frac{q_1}{q_2}\right| \implies r_1^2 = k^2 r_2^2
@@ -112,7 +116,7 @@ En problemas como *2026 Jun-2*, *2026 Jun* o *2025 Sep*:
     $$
 
     *(¡La esfera más pequeña tiene mayor densidad superficial $\sigma$!)*
-  * **Esferas concéntricas conectadas a baterías $V_1, V_2$** (*2024 Jun-2*):
+  * **Esferas concéntricas conectadas a baterías $V_1, V_2$** (*2024 Feb-2*):
     El potencial de cada esfera conductora concéntrica es la **superposición** de los potenciales que crean $Q_1$ y $Q_2$:
 
     $$
@@ -184,11 +188,11 @@ Un dieléctrico de permitividad $\varepsilon = \kappa \varepsilon_0$ (donde $\ka
   * **Con batería conectada ($V = \text{cte}$):** $Q = \kappa Q_0$, $E = E_0$, $U = \kappa U_0$ (aumenta la energía).
   * **Desconectado ($Q = \text{cte}$):** $V = V_0/\kappa$, $E = E_0/\kappa$, $U = U_0/\kappa$ (disminuye la energía).
 
-### Condensadores con varios dieléctricos (*2023 Jun-2* — Pregunta 2)
+### Condensadores con varios dieléctricos (*2023 Feb-2* — Pregunta 2)
 
 Para saber si se asocian en **serie** o en **paralelo**:
 
-1. **Corte perpendicular a las placas (paralelo al campo)** (el dieléctrico llena parte de la altura $e$ y el otro $L-e$ entre las mismas placas metálicas, como en *2023 Jun-2*):
+1. **Corte perpendicular a las placas (paralelo al campo)** (el dieléctrico llena parte de la altura $e$ y el otro $L-e$ entre las mismas placas metálicas, como en *2023 Feb-2*):
    * Ambos comparten la **misma diferencia de potencial $V$** $\implies$ **Paralelo:** $C = C_1 + C_2$.
    * Si el lado total es $L$ y el espesor de $\varepsilon_1$ es $e$:
 

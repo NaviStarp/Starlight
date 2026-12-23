@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 1.1 — Gauss-Jordan, matriz de paso P y matrices elementales `[Muy frecuente]`
+## Tipo 1.1 — Gauss-Jordan, matriz de paso P y matrices elementales
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule `red(A)`", "halle la matriz de paso `P` tal que `PA = red(A)`", "exprese `P` (o `A`) como producto de matrices elementales", "calcule `P^{-1}`", o "dadas `red(A)` y `P`, reconstruya `A` y resuelva `Ax = b`".
 
@@ -120,7 +122,9 @@ tags:
 
 ***
 
-## Tipo 1.2 — Sistemas lineales (Rouché-Frobenius y núcleo) `[Muy frecuente]`
+## Tipo 1.2 — Sistemas lineales (Rouché-Frobenius y núcleo)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Clasifique y resuelva el sistema lineal", "halle la matriz `A` del sistema y una base del `ker A`".
 
@@ -178,7 +182,9 @@ tags:
 
 ***
 
-## Tipo 1.3 — Determinantes y Matriz Inversa `[Frecuente]`
+## Tipo 1.3 — Determinantes y Matriz Inversa
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule el determinante", "estudie si es invertible y halle `A^{-1}`", "exprese `A^{-1}` y `A` como producto de matrices elementales".
 
@@ -235,7 +241,9 @@ $\det M = (-1)^{1+4} \cdot d \cdot \det\begin{pmatrix} e & 0 & e \\ 0 & f & 0 \\
 
 ***
 
-## Tipo 1.4 — Operaciones internas y propiedades `[Ocasional]`
+## Tipo 1.4 — Operaciones internas y propiedades
+
+*Frecuencia en examen: Ocasional*
 
 **Cuándo usarlo:** "Estudie si la operación `*` (o `+`, `o`, `<>`) es conmutativa, asociativa, si existe elemento neutro o elemento simétrico" (o tabla de Cayley).
 

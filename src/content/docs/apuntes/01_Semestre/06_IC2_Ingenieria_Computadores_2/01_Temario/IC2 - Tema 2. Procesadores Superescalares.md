@@ -28,7 +28,7 @@ Si un procesador segmentado (Tema 1) es una autopista de **un solo carril**, un 
 :::
 
 :::note[Peso en el Examen (Guía de Estudio y Análisis 2022–2026)]
-La Guía de Estudio destaca este tema como el **más denso y complejo** del temario (40 horas, Cap. 2 + Apéndice A). En el examen presencial, cuando cae en el **Problema 2 (4 puntos)** (convocatorias de Febrero: `2022_Junio`, `2022_Junio-2`, `2023_Junio`, `2023_Junio-2`, `2024_Junio`), pregunta **siempre** por **predicción dinámica de saltos** (máquinas de estados de **Smith de 1 y 2 bits**, diseño de predictores, tablas de trazas con **historial exclusivo vs. historial único/global**, bucles simples o anidados, cálculo de **porcentajes de acierto** y selección de estado inicial).
+La Guía de Estudio destaca este tema como el **más denso y complejo** del temario (40 horas, Cap. 2 + Apéndice A). En el examen presencial, cuando cae en el **Problema 2 (4 puntos)** (convocatorias de Febrero: `2022_Febrero`, `2022_Febrero-2`, `2023_Febrero`, `2023_Febrero-2`, `2024_Febrero`, `2026_Febrero-2`), pregunta **siempre** por **predicción dinámica de saltos** (máquinas de estados de **Smith de 1 y 2 bits**, diseño de predictores, tablas de trazas con **historial exclusivo vs. historial único/global**, bucles simples o anidados, selección de estado inicial y **predictores híbridos de torneo** con `gshare`, historial global y selector `M`).
 :::
 
 ***
@@ -122,7 +122,7 @@ Asocia a cada salto un **contador de saturación de $k$ bits**. El **bit más si
 *(En el contador de saturación estándar del libro: si es **E/T** se suma 1 saturando en `11`; si es **NE/NT** se resta 1 saturando en `00`. Desde los extremos `11` o `00` hacen falta **2 fallos consecutivos** para cambiar de predicción).*
 
 :::note[Atención a variantes de Smith en los exámenes UNED]
-Aunque el libro solo explica el **contador de saturación** (`ST <-> WT <-> WN <-> SN`), algunos exámenes dibujan **máquinas de estados personalizadas** (con **histéresis**, por ejemplo `D --NT--> B` en `2023_Junio-2`, o historial de los 2 últimos saltos `EE/NE/EN/NN` en `2022_Junio`, o piden *diseñar* un predictor que solo cambie de predicción tras 2 fallos seguidos en `2022_Junio-2`). **Lee SIEMPRE las flechas del diagrama del examen antes de empezar la tabla.**
+Aunque el libro solo explica el **contador de saturación** (`ST <-> WT <-> WN <-> SN`), algunos exámenes dibujan **máquinas de estados personalizadas** (con **histéresis**, por ejemplo `D --NT--> A` en `2023_Febrero-2`, o historial de los 2 últimos saltos `EE/NE/EN/NN` en `2022_Febrero`, o piden *diseñar* un predictor que solo cambie de predicción tras 2 fallos seguidos en `2022_Febrero-2`). **Lee SIEMPRE las flechas del diagrama del examen antes de empezar la tabla.**
 :::
 
 #### D. Predictores de 2 Niveles (Correlación de saltos)
@@ -216,7 +216,7 @@ Una excepción es **precisa** si al atenderla en la instrucción $i_n$, el estad
 
 ### 5.4 Limitaciones de los Superescalares (2.12)
 
-1. **Complejidad lógica y retardo de emisión:** para un repertorio de $n$ instrucciones y ancho de emisión $k$ (según el texto base §2.12, p. 190), la lógica de detección/selección crece como **$O(n^k)$** en área y **$O(\log n)$** en retardo *(y respecto al tamaño de ventana $W$, el hardware real de detección/selección crece polinómicamente como $O(W \cdot k)$ / $O(W^2)$)*, agravado por retardos de interconexión (cables).
+1. **Complejidad lógica y retardo de emisión:** para un repertorio de $n$ instrucciones y ancho de emisión $k$ (según el texto base §2.12, p. 190), la lógica de detección/selección crece como **$O(n^k)$** en complejidad/área y **$O(k^2 \log n)$** en retardo *(y respecto al tamaño de ventana $W$, el hardware real de detección/selección crece polinómicamente como $O(W \cdot k)$ / $O(W^2)$)*, agravado por retardos de interconexión (cables).
 2. **ILP intrínseco limitado:** dependencias RAW y saltos acotan el rendimiento de un único hilo. Soluciones futuras: VLIW/EPIC y paralelismo a nivel de hilos (**SMT** y multinúcleo **CMT**).
 
 ***
@@ -239,8 +239,8 @@ Una excepción es **precisa** si al atenderla en la instrucción $i_n$, el estad
 ### 7.1 Reglas de Oro para no equivocarse en el examen
 
 1. **Traducir el pseudocódigo a saltos reales (`if ... goto`):**
-   * **Bucle `for` o `do-while` con comprobación al final** (como `2022_Junio-2`, `2023_Junio`, `2023_Junio-2`): Si itera $K$ veces ($y=1 \dots K$, `if (y<=K) goto S2`), el salto se evalúa **$K$ veces**: las **$K-1$ primeras es Efectivo (T)** y la **última es No Efectivo (NT)**.
-   * **Condicional `if (cond) then Op` dentro de un bucle** (como `2022_Junio`, `2024_Junio`): En ensamblador se traduce invirtiendo la condición para saltar el bloque `then`:
+   * **Bucle `for` o `do-while` con comprobación al final** (como `2022_Febrero-2`, `2023_Febrero`, `2023_Febrero-2`): Si itera $K$ veces ($y=1 \dots K$, `if (y<=K) goto S2`), el salto se evalúa **$K$ veces**: las **$K-1$ primeras es Efectivo (T)** y la **última es No Efectivo (NT)**.
+   * **Condicional `if (cond) then Op` dentro de un bucle** (como `2022_Febrero`, `2024_Febrero`): En ensamblador se traduce invirtiendo la condición para saltar el bloque `then`:
      ```text
      if !(cond) goto fin_if    // Salto S2: T si cond es FALSA; NT si cond es VERDADERA
          Op;
@@ -249,12 +249,12 @@ Una excepción es **precisa** si al atenderla en la instrucción $i_n$, el estad
      *(Aclararlo explícitamente por escrito en el examen demuestra dominio y evita cualquier ambigüedad sobre qué sentido es `T` y cuál `NT`).*
 2. **Historial exclusivo vs. Historial único (global):**
    * **Historial exclusivo:** Cada salto (`S1`, `S2`, `S3`...) tiene su **propio** predictor independiente (misma máquina de estados, estados separados).
-   * **Historial único (un solo predictor compartido):** Hay **UN ÚNICO registro/estado** que se actualiza en orden cronológico de ejecución con **todos** los saltos (`S2 -> S3 -> S1 -> S2 -> ...`). ¡Mucho cuidado con el **orden de ejecución dentro de cada iteración**! En un bucle `for x=1..10` con `S2`, `S3` dentro y `S1` al final, el orden cronológico por iteración es **`S2` $\rightarrow$ `S3` $\rightarrow$ `S1`**. ¡En bucles anidados (`2022_Junio-2`, `2023_Junio`), el salto interno `S2` se ejecuta $K$ veces seguidas y luego `S1` 1 vez!
+   * **Historial único (un solo predictor compartido):** Hay **UN ÚNICO registro/estado** que se actualiza en orden cronológico de ejecución con **todos** los saltos (`S2 -> S3 -> S1 -> S2 -> ...`). ¡Mucho cuidado con el **orden de ejecución dentro de cada iteración**! En un bucle `for x=1..10` con `S2`, `S3` dentro y `S1` al final, el orden cronológico por iteración es **`S2` $\rightarrow$ `S3` $\rightarrow$ `S1`**. ¡En bucles anidados (`2022_Febrero-2`, `2023_Febrero`), el salto interno `S2` se ejecuta $K$ veces seguidas y luego `S1` 1 vez!
 3. **Leer SIEMPRE las flechas del diagrama de estados del examen:**
    * **Smith estándar (2 bits, saturación):** `11(ST) <-> 10(WT) <-> 01(WN) <-> 00(SN)` (libro Fig. 2.16b).
-   * **Smith con histéresis (2 bits):** `10(WT) --NT--> 00(SN)` y `01(WN) --T--> 11(ST)` (¡usado en **`2023_Junio`** y **`2024_Junio`**!).
-   * **Variante de `2023_Junio-2` (`A, B, C, D`):** En el diagrama oficial **no existe flecha directa entre `C` y `D`**; lee siempre el diagrama impreso en el enunciado antes de trazar la tabla.
-   * **Variante de `2022_Junio` (`EE/E, NE/E, EN/E, NN/N`):** Comprueba cada transición en la figura del enunciado antes de rellenar la tabla.
+   * **Smith con histéresis (2 bits):** `10(WT) --NT--> 00(SN)` y `01(WN) --T--> 11(ST)` (¡usado en **`2023_Febrero`** y **`2024_Febrero`**!).
+   * **Variante de `2023_Febrero-2` (`A, B, C, D`):** En el diagrama oficial **no existe flecha directa entre `C` y `D`** y desde `D` con `NT` salta directamente a `A` (`D --NT--> A`); lee siempre el diagrama impreso en el enunciado antes de trazar la tabla.
+   * **Variante de `2022_Febrero` (`EE/E, NE/E, EN/E, NN/N`):** Comprueba cada transición en la figura del enunciado antes de rellenar la tabla.
 4. **Cálculo de porcentajes de acierto:**
 
    $$
@@ -265,9 +265,9 @@ Una excepción es **precisa** si al atenderla en la instrucción $i_n$, el estad
 
 ***
 
-### 7.2 Ejemplo Resuelto 1: `2024_Junio` (Smith 2 bits, Historial Exclusivo vs. Único)
+### 7.2 Ejemplo Resuelto 1: `2024_Febrero` (Smith 2 bits, Historial Exclusivo vs. Único)
 
-**Enunciado (`2024_Junio`, Problema 2):**
+**Enunciado (`2024_Febrero`, Problema 2):**
 
 ```text
 for x=1 to 10                    // Salto S1
@@ -342,7 +342,7 @@ Máquina de estados: Smith 2 bits **con histéresis** (`11: T`, `10: T`, `01: NT
 
 ***
 
-### 7.3 Ejemplo Resuelto 2: `2022_Junio-2` (Bucles Anidados, Smith 1 bit y Diseño con 2 Fallos)
+### 7.3 Ejemplo Resuelto 2: `2022_Febrero-2` (Bucles Anidados, Smith 1 bit y Diseño con 2 Fallos)
 
 **Enunciado:**
 
@@ -401,3 +401,21 @@ S2:  Operación;
   $$
   \%\text{Éxito} = \frac{99\,999}{101\,000} \times 100 = \mathbf{99{,}01\ \%}
   $$
+
+***
+
+### 7.4 Predictor de Torneo Híbrido (`2026_Febrero-2`, Problema 2)
+
+Formato reciente de examen (2.5.4.7) que combina **dos predictores de 2 niveles (`P0` y `P1`)** y un **selector `M`** que decide qué predicción utilizar en cada salto:
+
+* **Arquitectura en `2026_Febrero-2`:**
+  * **`P0` (`gshare`):** `BHR` de 2 bits (inicial `00`) + `PHT` de 4 entradas de 2 bits (`00, 01, 10, 11`). Índice $= \text{hash}_2(\text{dir}) \oplus \text{BHR}$.
+  * **`P1` (historial global):** `BHR` de 1 bit (inicial `0`) + `PHT` de 4 entradas de 2 bits (`00, 01, 10, 11`). Índice $= \text{hash}_1(\text{dir}) \parallel \text{BHR}$ *(orden de la Fig. 2.17, p. 104: `hash` en los bits altos y `BHR` en los bits bajos)*.
+  * **Selector `M`:** `PHT` de 2 entradas con contadores de saturación de **1 bit** (ambos inicialmente a `0`), indexada con el último bit de `dir >> 2`. Si el contador vale **`0`** elige **`P0`**; si vale **`1`** elige **`P1`**.
+* **Reglas críticas de examen (¡3 trampas habituales!):**
+  1. **Descarte de los 2 bits de alineamiento (`dir >> 2`):** con instrucciones de 32 bits (4 bytes), los 2 LSB de la dirección son siempre `00` y **se eliminan antes de aplicar `hash`**. Para las direcciones de `2026_Febrero-2`:
+     * `512` (`1000000000₂`) $\xrightarrow{\gg 2}$ `128` (`10000000₂`) $\implies$ `hash_2 = 00`, `hash_1 = 0`.
+     * `520` (`1000001000₂`) $\xrightarrow{\gg 2}$ `130` (`10000010₂`) $\implies$ `hash_2 = 10`, `hash_1 = 0`.
+     * `528` (`1000010000₂`) $\xrightarrow{\gg 2}$ `132` (`10000100₂`) $\implies$ `hash_2 = 00`, `hash_1 = 0`.
+  2. **Actualización independiente y tabla exacta de `M`:** en cada salto, **ambos** `P0` y `P1` actualizan su `PHT` (contador de saturación de 2 bits) y desplazan su `BHR` metiendo el resultado real por la derecha (`T=1, NT=0`). Después, `M` actualiza su contador según las reglas explícitas del enunciado *(en `2026_Febrero-2`: solo decrementa si `P1` acierta y `P0` falla; incrementa en los otros tres casos)*.
+  3. **Cómputo de porcentajes de acierto (apartado d):** el acierto global de `M` se calcula sobre todos los saltos, mientras que para `P0` y `P1` **solo se contabilizan los saltos en los que `M` seleccionó a ese predictor**. Con la secuencia `512(T), 520(NT), 528(T), 512(T), 520(NT), 528(T), 512(T), 520(NT)` y `P1 = hash || BHR`: `M` selecciona `P0, P1, P0, P1, P1, P0, P1, P1` logrando **`M = 5/8 (62,5 %)`**, **`P0 = 2/3 (66,67 %)`** y **`P1 = 3/5 (60,0 %)`**.

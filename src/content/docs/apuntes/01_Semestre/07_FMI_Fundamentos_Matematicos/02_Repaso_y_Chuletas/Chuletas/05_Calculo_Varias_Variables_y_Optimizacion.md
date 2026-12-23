@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 5.1 — Derivadas parciales, orden superior, direccional y plano tangente `[Muy frecuente]`
+## Tipo 5.1 — Derivadas parciales, orden superior, direccional y plano tangente
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la derivada direccional / según el vector `v`", "calcule el plano tangente", "calcule la derivada parcial `D_{12121} F`", "encuentre las direcciones con `D_v f = 1`".
 
@@ -87,7 +89,9 @@ $D_{12121} F(x, y) = 7^3 (-2)^2 e^{7x-2y} = 343 \cdot 4\, e^{7x-2y} = 1372 e^{7x
 
 ***
 
-## Tipo 5.2 — Regla de la Cadena (jacobianas, EDPs e integrales en $(x,y)$) `[Muy frecuente]`
+## Tipo 5.2 — Regla de la Cadena (jacobianas, EDPs e integrales en (x, y))
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine la matriz jacobiana de la composición `f = g o h` en el punto...", "pruebe la identidad en derivadas parciales", "calcule la derivada de `g(x,y) = int_0^{u(x,y)} ... ds`".
 
@@ -99,7 +103,7 @@ $D_{12121} F(x, y) = 7^3 (-2)^2 e^{7x-2y} = 343 \cdot 4\, e^{7x-2y} = 1372 e^{7x
   *(Si la composición es sencilla, puedes sustituir $\mathbf{h}$ dentro de $\mathbf{g}$ y derivar directamente para comprobar.)*
 * Para $h(x, y, z) = f(u(x,y,z),\ v(x,y,z))$ con $f: \mathbb{R}^2 \to \mathbb{R}$ genérica:
   $D_i h = D_1 f(u, v)\, D_i u + D_2 f(u, v)\, D_i v$
-* Para $g(x, y) = \int_c^{u(x,y)} \varphi(s)\,ds$: escribe $g = H \circ u$ con $H'(t) = \varphi(t)$ (1er TFC, Teorema 16.1), luego $\boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a})}$.
+* Para $g(x, y) = \int_c^{u(x,y)} \varphi(s)\,ds$: escribe $g = H \circ u$ con $H'(t) = \varphi(t)$ (1er TFC, Teorema 16.1), luego $\boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a})}$. En el caso general con ambos límites variables, $g(x, y) = \int_{v(x,y)}^{u(x,y)} \varphi(s)\,ds \implies \boxed{\nabla g(\mathbf{a}) = \varphi(u(\mathbf{a}))\,\nabla u(\mathbf{a}) - \varphi(v(\mathbf{a}))\,\nabla v(\mathbf{a})}$.
 
 ***
 
@@ -134,17 +138,25 @@ Multiplicando y sumando: $x^2 D_1 h + y^2 D_2 h + z^2 D_3 h = (-D_1 f - D_2 f) +
 
 ***
 
-## Tipo 5.3 — Matriz Hessiana, Formas Cuadráticas y Taylor en $\mathbb{R}^2$ y $\mathbb{R}^k$ `[Muy frecuente]`
+## Tipo 5.3 — Matriz Hessiana, Formas Cuadráticas y Taylor en R2 y Rk
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la matriz Hessiana de `G` en `a`", "clasifique la forma cuadrática", "determine el polinomio de Taylor de orden 2 de `f` en `(a, b)` o en `a \in R^k`".
 
 ### Receta paso a paso
 
 1. **Matriz Hessiana:** $\nabla^2 f(\mathbf{a}) = \big(D_{ij} f(\mathbf{a})\big)_{i,j=1}^k$ (simétrica si $f$ es $C^2$).
-2. **Clasificar forma cuadrática $Q(\mathbf{x}) = \mathbf{x}^T H \mathbf{x}$ (menores principales dominantes $\Delta_1, \dots, \Delta_k$, Teorema 15.2):**
-   * $\Delta_i > 0\ \forall i \implies$ **Definida positiva** (todos los autovalores $> 0$).
-   * $(-1)^i \Delta_i > 0$ ($\Delta_1 < 0,\ \Delta_2 > 0,\ \Delta_3 < 0, \dots$) $\implies$ **Definida negativa** (todos $< 0$).
-   * $\Delta_k \neq 0$ sin seguir ninguno de los dos patrones $\implies$ **Indefinida** (autovalores de distinto signo).
+2. **Clasificar forma cuadrática $Q(\mathbf{x}) = \mathbf{x}^T H \mathbf{x}$ ($H$ simétrica, Teorema 15.2):**
+   * **Por menores principales dominantes ($\Delta_1, \dots, \Delta_k$):**
+     * $\Delta_i > 0\ \forall i \implies$ **Definida positiva (DP)**.
+     * $(-1)^i \Delta_i > 0$ ($\Delta_1 < 0,\ \Delta_2 > 0,\ \Delta_3 < 0, \dots$) $\implies$ **Definida negativa (DN)**.
+     * $\Delta_k \neq 0$ sin seguir ninguno de los dos patrones $\implies$ **Indefinida**.
+   * **Por autovalores $\lambda_1, \dots, \lambda_k$ de $H$** *(imprescindible si algún menor principal es nulo, en particular $\Delta_k = 0$)*:
+     * Todos $\lambda_i > 0 \implies$ **DP**; todos $\lambda_i < 0 \implies$ **DN**.
+     * Todos $\lambda_i \ge 0$ (y alguno $= 0$) $\implies$ **Semidefinida positiva (SDP)** ($Q(\mathbf{x}) \ge 0$).
+     * Todos $\lambda_i \le 0$ (y alguno $= 0$) $\implies$ **Semidefinida negativa (SDN)** ($Q(\mathbf{x}) \le 0$).
+     * Existen $\lambda_i > 0$ y $\lambda_j < 0 \implies$ **Indefinida**.
 3. **Taylor de orden 2 en $\mathbb{R}^k$ (fórmula vectorial):**
    $\boxed{p_2(\mathbf{x}) = f(\mathbf{a}) + \nabla f(\mathbf{a})^T (\mathbf{x} - \mathbf{a}) + \frac{1}{2}(\mathbf{x} - \mathbf{a})^T \nabla^2 f(\mathbf{a})\,(\mathbf{x} - \mathbf{a})}$
    * **Caso 2D en $(a, b)$:**
@@ -193,18 +205,25 @@ En $(1, 0)$, $1 + 2x + 3y = 3$:
 
 ***
 
-## Tipo 5.4 — Extremos relativos, globales y convexidad en $\mathbb{R}^2$ `[Frecuente]`
+## Tipo 5.4 — Extremos relativos, globales y convexidad en R2 y Rk
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Determine el gradiente y todos los puntos críticos", "halle los máximos y mínimos locales y absolutos de `f(x, y)`".
 
 ### Receta paso a paso (Teorema 15.3)
 
 1. **Puntos críticos:** resuelve $\nabla f(\mathbf{x}) = \mathbf{0}$.
-2. **Clasificación en cada punto crítico $\mathbf{a} \in \mathbb{R}^2$** con $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
-   * $\Delta_1 > 0,\ \Delta_2 > 0 \implies$ **Mínimo local estricto**.
-   * $\Delta_1 < 0,\ \Delta_2 > 0 \implies$ **Máximo local estricto**.
-   * $\Delta_2 < 0 \implies$ **Punto de silla** (no es extremo).
-   * $\Delta_2 = 0 \implies$ **No decide** (estudia el signo de $f(\mathbf{x}) - f(\mathbf{a})$ por curvas/rectas).
+2. **Clasificación en cada punto crítico $\mathbf{a}$ ($f \in C^2$, criterio general en $\mathbb{R}^k$, $k \ge 2$):** clasifica $H = \nabla^2 f(\mathbf{a})$ (por menores o autovalores):
+   * $H$ **definida positiva (DP)** $\implies$ **Mínimo local estricto**.
+   * $H$ **definida negativa (DN)** $\implies$ **Máximo local estricto**.
+   * $H$ **indefinida** $\implies$ **Punto de silla** (no es extremo).
+   * $H$ **semidefinida o nula** $\implies$ **No decide** (estudiar directamente el signo de $\Delta f = f(\mathbf{x}) - f(\mathbf{a})$).
+   * **Caso particular en $\mathbb{R}^2$** con $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
+     * $\Delta_1 > 0,\ \Delta_2 > 0 \implies$ **Mínimo local estricto** (DP).
+     * $\Delta_1 < 0,\ \Delta_2 > 0 \implies$ **Máximo local estricto** (DN).
+     * $\Delta_2 < 0 \implies$ **Punto de silla** (indefinida).
+     * $\Delta_2 = 0 \implies$ **No decide**: evaluar $\Delta f = f(\mathbf{x}) - f(\mathbf{a})$ por trayectorias/curvas sirve para **probar punto de silla** (si cambia de signo), pero **no basta** para probar extremo local (se exige demostrar signo constante en todo un entorno de $\mathbf{a}$).
 3. **Atajo para extremos globales:**
    * Si $f(\mathbf{x})$ es **suma de cuadrados** ($\ge 0$) y existe $\mathbf{a}$ con $f(\mathbf{a}) = 0$, entonces $\mathbf{a}$ es **mínimo absoluto (global)** directamente.
    * Si $\nabla^2 f(\mathbf{x})$ es semidefinida positiva en todo un abierto convexo, $f$ es convexa y todo mínimo local es global.
@@ -253,13 +272,15 @@ En $(1, 0)$, $1 + 2x + 3y = 3$:
 
 ***
 
-## Tipo 5.5 — Topología en $\mathbb{R}^k$ y Límites en varias variables `[Ocasional]`
+## Tipo 5.5 — Topología en Rk y Límites en varias variables
+
+*Frecuencia en examen: Ocasional*
 
 * **Topología de $A \subset \mathbb{R}^k$** *(regla práctica válida para recintos regulares definidos por inecuaciones de funciones continuas; no para segmentos ni puntos aislados)*: $\text{Int}(A)$ (desigualdades estrictas $<$), $\partial A$ (bordes $=$), $\overline{A} = A \cup \partial A$. **Abierto:** $A = \text{Int}(A)$. **Cerrado:** $\partial A \subset A$. **Compacto:** cerrado y acotado.
   * *Ejemplo:* $A = \{1 < x^2 + y^2 \le 4\}$ no es abierto (contiene borde $r=2$), no es cerrado (falta borde $r=1$), es acotado, luego no es compacto.
 * **Límites en $\mathbb{R}^2$:**
   * **No existe:** límites iterados distintos o trayectorias ($y = mx$, $y = mx^2$) cuyo resultado depende de $m$. *(Ej. $\frac{xy}{x^2+y^2}$ por $y=mx$ da $\frac{m}{1+m^2}$; $\frac{x^2y}{x^4+y^2}$ por $y=mx^2$ da $\frac{m}{1+m^2}$.)*
-  * **Sí existe:** acotar $|f(x,y) - L| \le g(x,y) \to 0$ (por ej. $|x^2\ln(x^2)\cos(\frac{\pi}{xy})| \le |x^2\ln(x^2)| \to 0$) o polares independientes de $\theta$.
+  * **Sí existe:** acotar $|f(x,y) - L| \le g(x,y) \to 0$ (p. ej. $|x^2\ln(x^2)\cos(\frac{\pi}{xy})| \le |x^2\ln(x^2)| \to 0$), o **acotación uniforme en polares**: $|f(a+r\cos\theta, b+r\sin\theta) - L| \le g(r) \to 0$ con $g(r)$ independiente de $\theta$. *(Ojo: que el límite puntual $\lim_{r\to 0^+} f(a+r\cos\theta, b+r\sin\theta) = L$ sea independiente de $\theta$ NO garantiza la existencia del límite; p. ej. $\frac{x^2 y}{x^4+y^2} = \frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta+\sin^2\theta} \to 0$ para todo $\theta$ fijo, pero por $y = x^2$ vale $\frac{1}{2}$.)*
 * **Definición formal de diferenciabilidad en $\mathbf{a} = (0,0)$:**
   * Comprueba que existen parciales en $(0,0)$ y verifica $\displaystyle\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{h}) - f(\mathbf{0}) - \nabla f(\mathbf{0})^T \mathbf{h}}{\|\mathbf{h}\|} = 0$.
   * *Ejemplo:* $f(x,y) = \dfrac{x^2 y^2}{x^2+y^2}$ si $(x,y)\neq(0,0)$, $0$ en $(0,0) \implies \nabla f(0,0) = (0,0)$ y en polares $\dfrac{r^4\cos^2\theta\sin^2\theta}{r^3} \le r \to 0 \implies$ **diferenciable en $(0,0)$**.

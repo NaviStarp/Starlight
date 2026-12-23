@@ -118,7 +118,7 @@ Para no confundir los términos de la tabla del núcleo:
 
 * **Mecanismo IPC**: cada forma de comunicación (tiene una tabla configurable en el espacio del núcleo por mecanismo, de tamaño $N_T$).
 * **Recurso**: realización concreta de un mecanismo (una entrada en su tabla, indexada por **$I_T$**).
-* **Instancia**: utilización de un recurso por un proceso mediante un descriptor numérico **$N_{\text{IPC}}$** *(identificador global del sistema compartido por los procesos que acceden al mismo recurso)*.
+* **Instancia**: utilización de un recurso por un proceso mediante un descriptor numérico **$N_{\text{IPC}}$** *(identificador global del sistema compartido por los procesos que acceden al mismo recurso; nota: en el libro oficial, pp. 285 y 287, aparece la errata «único para cada proceso», cuando en realidad $N_{\text{IPC}}$ es único a nivel global del sistema)*.
 
 Cada entrada de cualquiera de las tres tablas incluye una estructura **`ipc_perm`**:
 

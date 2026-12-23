@@ -21,12 +21,12 @@ tags:
 # ⚡ Cap 8. Familias Lógicas
 
 :::note[Enfoque de la Guía 26/27 y peso en exámenes (2022–2026)]
-**Peso en la guía:** 10 h. **NO entra en la PEC 2** (se estudia tras Navidad), pero **es fija en el examen final** (Pregunta 6 de 1 punto en *2026 Jun-2*, *2025 Jun*, *2024 Sep*, *2024 Jun*, *2024 Jun-2*, *2023 Sep*, *2023 Jun*, *2023 Jun-2*, *2022 Jun*, *2022 Jun-2* — ¡10 de 14 exámenes!).
+**Peso en la guía:** 10 h. **NO entra en la PEC 2** (se estudia tras Navidad), pero **es fija en el examen final** (Pregunta 6 de 1 punto en *2026 Feb-2*, *2025 Feb*, *2024 Sep*, *2024 Feb*, *2024 Feb-2*, *2023 Sep*, *2023 Feb*, *2023 Feb-2*, *2022 Feb*, *2022 Feb-2* — ¡10 de 15 exámenes!; en *2026 Sep* P6 cayó un BJT con interruptor).
 **Las 3 topologías favoritas de la UNED:**
 
 1. **Puerta TTL NAND** con multiemisor, transistor expansor/separador de fase $T_B$ y salida *totem-pole* ($T_C, D_0, T_D$) (*5 exámenes*).
-2. **Puerta DTL NAND** con diodos de entrada, desplazadores de nivel $D_3, D_4$ y BJT inversor (*3 exámenes, incl. variante 2026 Jun-2*).
-3. **Puerta lógica NMOS y CMOS** (*2025 Jun*, *2024 Jun-2*).
+2. **Puerta DTL NAND** con diodos de entrada, desplazadores de nivel $D_3, D_4$ y BJT inversor (*3 exámenes, incl. variante 2026 Feb-2*).
+3. **Puerta lógica NMOS y CMOS** (*2025 Feb*, *2024 Feb-2*).
 
 :::
 
@@ -52,7 +52,7 @@ En **lógica positiva**, el nivel alto ($V_H$) es `"1"` lógico y el nivel bajo 
   *(Indican cuánto ruido eléctrico aguanta una señal entre la salida de una puerta y la entrada de la siguiente sin cambiar de valor lógico).*
 * **Flexibilidad lógica:**
   * **Fan-in:** número máximo de entradas de la puerta.
-  * **Fan-out:** número máximo de entradas idénticas que puede alimentar una salida sin salirse de $V_{OH}$/$V_{OL}$: $\min\left(\left\lfloor \dfrac{I_{OL\max}}{I_{IL}} \right\rfloor,\ \left\lfloor \dfrac{I_{OH\max}}{I_{IH}} \right\rfloor\right)$.
+  * **Fan-out:** número máximo de entradas idénticas que puede alimentar una salida sin salirse de $V_{OH}$/$V_{OL}$: $\min\!\left(\left\lfloor \left|\dfrac{I_{OL\max}}{I_{IL}}\right| \right\rfloor,\ \left\lfloor \left|\dfrac{I_{OH\max}}{I_{IH}}\right| \right\rfloor\right)$.
 * **Disipación de potencia ($P_D$):** media entre nivel alto y bajo, $P_D = V_{CC}\dfrac{I_{CCH} + I_{CCL}}{2}$.
 * **Velocidad de actuación:** Retardo de propagación $t_P = \dfrac{t_{PHL} + t_{PLH}}{2}$.
 * **Producto potencia–retardo ($P_D \cdot t_P$):** Energía por conmutación \[pJ o fJ]; mide la eficiencia global de una familia.
@@ -65,7 +65,7 @@ En todas ellas, los BJT conmutan entre **corte** y **saturación**, lo que limit
 
 ### Parámetros estándar UNED para análisis paso a paso
 
-Cuando el enunciado no indique otros (*2022 Jun-2*, *2023 Jun*, *2024 Sep*, etc.):
+Cuando el enunciado no indique otros (*2022 Feb-2*, *2023 Feb*, *2024 Sep*, etc.):
 
 * Lógica positiva: `"1" = 5 V`, `"0" = 0.2 V`, $V_{CC} = 5\ \text{V}$.
 * Diodos de silicio: $V_\gamma = 0.7\ \text{V}$ (o $0.6\text{--}0.7\ \text{V}$).
@@ -75,21 +75,21 @@ Cuando el enunciado no indique otros (*2022 Jun-2*, *2023 Jun*, *2024 Sep*, etc.
 
 Transistores en paralelo con resistencias de base: si alguna entrada está en `"1"`, ese BJT satura y lleva la salida $V_O$ a $V_{CE,\text{sat}} = 0.2\ \text{V}$ (`"0"`). Es una **NOR**. Hoy obsoleta por bajo *fan-out* y pobre margen de ruido.
 
-### 2. Lógica DTL (Diodo–Transistor) — Puerta NAND (*2023 Jun*, *2022 Jun-2*)
+### 2. Lógica DTL (Diodo–Transistor) — Puerta NAND (*2023 Feb*, *2022 Feb-2*)
 
 Esquema clásico: entradas $A, B$ conectadas a los **cátodos** de diodos $D_1, D_2$ con ánodos al nudo $P$; resistencia $R$ de $V_{CC}$ a $P$; dos diodos en serie $D_3, D_4$ de $P$ a la base de $T$ (con $R_B$ a tierra) y $R_C$ en colector.
 
 * **Para que $T$ sature** haría falta $V_P \ge V_{\gamma D_3} + V_{\gamma D_4} + V_{BE,\text{sat}} = 0.7 + 0.7 + 0.8 = \mathbf{2.2\ \text{V}}$.
-* **Caso 1 — Alguna entrada en `"0"` ($0.2\ \text{V}$)** (*2023 Jun*: $A=0, B=1$):
+* **Caso 1 — Alguna entrada en `"0"` ($0.2\ \text{V}$)** (*2023 Feb*: $A=0, B=1$):
   1. El diodo de esa entrada ($D_1$) entra en **conducción directa**, fijando $V_P = V_A + V_\gamma = 0.2 + 0.7 = \mathbf{0.9\ \text{V}}$.
   2. El otro diodo ($D_2$, con cátodo a $5\ \text{V}$) queda **en inversa (corte)** porque $V_P - V_B = 0.9 - 5 < 0$.
   3. Como $V_P = 0.9\ \text{V} < 2.2\ \text{V}$ (ni siquiera supera $0.7+0.7=1.4\ \text{V}$), **$D_3$ y $D_4$ están en corte**, no llega corriente a la base de $T$, **$T$ está en corte** $\implies$ **$V_O \approx V_{CC} = 5\ \text{V}$ (`"1"`)**.
-* **Caso 2 — Todas las entradas en `"1"` ($5\ \text{V}$)** (*2022 Jun-2*: $A=1, B=1$):
+* **Caso 2 — Todas las entradas en `"1"` ($5\ \text{V}$)** (*2022 Feb-2*: $A=1, B=1$):
   1. Si conducen $D_3, D_4$ y satura $T$, entonces $V_P = 0.7 + 0.7 + 0.8 = 2.2\ \text{V}$.
   2. Como los cátodos de $D_1, D_2$ están a $5\ \text{V} > 2.2\ \text{V}$, **$D_1$ y $D_2$ están en corte** (inversa).
   3. Toda la corriente de $R$ va hacia $D_3, D_4$, entra en la base de $T$ (descontando $V_{BE,\text{sat}}/R_B$), **$T$ entra en saturación** $\implies$ **$V_O = V_{CE,\text{sat}} = 0.2\ \text{V}$ (`"0"`)**.
 
-### 3. Lógica TTL (Transistor–Transistor) — Puerta NAND / Triestado UNED (*2024 Sep*, *2024 Jun*, *2023 Sep*, *2023 Jun-2*, *2022 Jun*)
+### 3. Lógica TTL (Transistor–Transistor) — Puerta NAND / Triestado UNED (*2024 Sep*, *2024 Feb*, *2023 Sep*, *2023 Feb-2*, *2022 Feb*)
 
 El circuito estrella de los exámenes UNED combina:
 
@@ -136,9 +136,9 @@ $$
 
 ***
 
-## 8.6 Familia Lógica MOS y CMOS (*2025 Jun*, *2024 Jun-2*)
+## 8.6 Familia Lógica MOS y CMOS (*2025 Feb*, *2024 Feb-2*)
 
-| Característica                       | **NMOS** (*2025 Jun*)                                                                        | **CMOS (NMOS + PMOS)** (*2024 Jun-2*)                                                   |
+| Característica                       | **NMOS** (*2025 Feb*)                                                                        | **CMOS (NMOS + PMOS)** (*2024 Feb-2*)                                                   |
 | :----------------------------------- | :------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
 | **Red Pull-Up (arriba, a $V_{DD}$)** | Transistor carga $N_R$ (puerta a $V_{DD}$ o deplexión; siempre conduce como resistencia)     | **Red PMOS** (dual/complementaria a la de abajo): conduce cuando entrada = `"0"`        |
 | **Red Pull-Down (abajo, a GND)**     | **Red NMOS** de lógica: conduce cuando entrada = `"1"`                                       | **Red NMOS**: conduce cuando entrada = `"1"`                                            |
@@ -151,12 +151,12 @@ $$
   * **Transistores en SERIE** $\implies$ condición **AND** ($\cdot$) para conectar a masa.
   * **Transistores en PARALELO** $\implies$ condición **OR** ($+$) para conectar a masa.
   * Como la red NMOS tira la salida hacia **`0`**, la función final es la **negada** de la red NMOS:
-    * Ej. *2025 Jun*: $N_A, N_B$ en serie, y ese conjunto en paralelo con $N_C \implies F(A,B,C) = \overline{A\cdot B + C}$.
+    * Ej. *2025 Feb*: $N_A, N_B$ en serie, y ese conjunto en paralelo con $N_C \implies F(A,B,C) = \overline{A\cdot B + C}$.
       * Para $(0,0,0)$: $N_A, N_B, N_C$ en **corte**, y sin corriente DC de salida el transistor de carga $N_R$ carga la salida en **saturación** hasta el umbral del corte ($V_O = V_{DD} - V_{TN}$, nivel `"1"`).
       * Para $(1,1,1)$: $N_A, N_B, N_C$ conducen (zona **óhmica**), $N_R$ en **saturación** $\implies F = 0$ ($\approx 0\ \text{V}$).
-* En **CMOS** (*2024 Jun-2*):
+* En **CMOS** (*2024 Feb-2*):
   * **PMOS** conduce con entrada **`0`** (corte con `1`). **NMOS** conduce con entrada **`1`** (corte con `0`).
-  * Las redes arriba (PMOS) y abajo (NMOS) son siempre **duales**: si abajo están en serie (como $N_1, N_2$ en *2024 Jun-2*), arriba los PMOS ($P_1, P_2$) están en paralelo $\implies$ **NAND** ($V_O = \overline{A\cdot B}$). Si abajo están en paralelo y arriba en serie $\implies$ **NOR** ($V_O = \overline{A + B}$).
+  * Las redes arriba (PMOS) y abajo (NMOS) son siempre **duales**: si abajo están en serie (como $N_1, N_2$ en *2024 Feb-2*), arriba los PMOS ($P_1, P_2$) están en paralelo $\implies$ **NAND** ($V_O = \overline{A\cdot B}$). Si abajo están en paralelo y arriba en serie $\implies$ **NOR** ($V_O = \overline{A + B}$).
 
 ### Resumen comparativo de Familias Lógicas
 

@@ -108,7 +108,7 @@ Cuando tengas varias capas (ej.: esfera maciza + corteza conductora), **empieza 
   $$
 
   *(La esfera más grande se queda con más carga total, pero la más pequeña tiene mayor densidad superficial $\sigma = Q/(4\pi R^2)$).*
-* **Dos esferas concéntricas conectadas a baterías $V_1$ y $V_2$** (*2024 Jun-2*):
+* **Dos esferas concéntricas conectadas a baterías $V_1$ y $V_2$** (*2024 Feb-2*):
   Como el potencial total es suma del que crea la esfera interior ($Q_1$) y la exterior ($Q_2$):
   * En la superficie de la esfera $1$ (está dentro de la $2$, donde el potencial de $Q_2$ vale $\frac{KQ_2}{R_2}$): $V_1 = \dfrac{K Q_1}{R_1} + \dfrac{K Q_2}{R_2}$.
   * En la superficie de la esfera $2$: $V_2 = \dfrac{K Q_1}{R_2} + \dfrac{K Q_2}{R_2}$.
@@ -166,7 +166,7 @@ Depende de si el condensador sigue enchufado a la pila o no:
 * **Enchufado a la pila ($V$ fijo):** La capacidad sube a $\kappa C_0 \implies$ la pila mete más carga ($Q = \kappa Q_0$) y sube la energía ($U = \kappa U_0$).
 * **Desenchufado de la pila ($Q$ fija, la carga no tiene a dónde ir):** Al subir $C = \kappa C_0$, el voltaje baja ($V = V_0/\kappa$) y la energía disminuye ($U = U_0/\kappa$).
 
-### Condensador relleno con DOS dieléctricos distintos (*2023 Jun-2*)
+### Condensador relleno con DOS dieléctricos distintos (*2023 Feb-2*)
 
 Para saber si forman una asociación en **paralelo** o en **serie**, mira cómo está cortado el relleno respecto a las placas metálicas:
 
@@ -227,7 +227,7 @@ Para saber si forman una asociación en **paralelo** o en **serie**, mira cómo 
 
 ***
 
-### Nivel 2 — Miniproblema real UNED: Condensador con dos dieléctricos (*Junio 2023-2, P2*)
+### Nivel 2 — Miniproblema real UNED: Condensador con dos dieléctricos (*Febrero 2023-2, P2*)
 
 > **Enunciado:** Dos placas cuadradas metálicas de lado $L$ y separación $d$ forman un condensador de capacidad en vacío $C_0 = \dfrac{\varepsilon_0 L^2}{d}$. Rellenamos todo el espacio poniendo un dieléctrico $\varepsilon_1 = 4\varepsilon_0$ ocupando una franja de altura $e = L/3$ (de placa a placa) y otro $\varepsilon_2 = 3\varepsilon_0$ ocupando el resto de altura $L - e = 2L/3$. Halla $C_{\text{total}}$ en función de $C_0$.
 
@@ -243,7 +243,7 @@ Para saber si forman una asociación en **paralelo** o en **serie**, mira cómo 
 
 ***
 
-### Nivel 3 — Problema de examen: Esferas conectadas a baterías (*Junio 2024-2, P1*)
+### Nivel 3 — Problema de examen: Esferas conectadas a baterías (*Febrero 2024-2, P1*)
 
 > **Enunciado:** Dos cortezas esféricas conductoras concéntricas muy finas de radios $R_1 = 10\ \text{cm}$ y $R_2 = 25\ \text{cm}$ se conectan a dos baterías (respecto a tierra) a potenciales $V_1 = 10\ \text{V}$ y $V_2 = 20\ \text{V}$ respectivamente. Calcula la carga $Q_1$ y $Q_2$ en cada esfera.
 

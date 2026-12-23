@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 3.1 — Evaluación por linealidad y Matriz asociada M(F; A, B) `[Muy frecuente]`
+## Tipo 3.1 — Evaluación por linealidad y Matriz asociada M(F; A, B)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule razonadamente `F(v)`", "halle la matriz asociada `M(F; A, B)`" (en $\mathbb{R}^n$, $\mathcal{P}_n$ o $\mathcal{M}_2$).
 
@@ -75,7 +77,9 @@ Calculamos $F(\mathbf{a}_j)$ y dividimos por $b_1 = 5$ para obtener la coordenad
 
 ***
 
-## Tipo 3.2 — Cambio de bases en aplicaciones lineales `[Frecuente]`
+## Tipo 3.2 — Cambio de bases en aplicaciones lineales
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Conociendo `M(F; A, B)`, calcule `M(F; A', B')`", "dada `F` en base `U`, halle `M(F; V, U)`", o "calcule `M(F; B, A)`".
 
@@ -108,7 +112,9 @@ $\boxed{M(F; A', B') = M_{B \to B'} \; M(F; A, B) \; M_{A' \to A}}$
 
 ***
 
-## Tipo 3.3 — Núcleo e Imagen (dimensión, base y ecuaciones) `[Frecuente]`
+## Tipo 3.3 — Núcleo e Imagen (dimensión, base y ecuaciones)
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Determine la dimensión, base y/o ecuaciones implícitas de `ker F` o `Im F` respecto de la base `A` (o `B`)".
 
@@ -162,7 +168,9 @@ Sea $M = M(F; A, B) \in \mathcal{M}_{m \times n}$:
 
 ***
 
-## Tipo 3.4 — Diagonalización de matrices y potencias `[Muy frecuente]`
+## Tipo 3.4 — Diagonalización de matrices y potencias
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Determine los valores propios y subespacios asociados", "estudie si es diagonalizable y halle `D` y `B` (o la base `A`)", "calcule `C^k`".
 

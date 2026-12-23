@@ -15,13 +15,13 @@ tags:
 
 # 📝 Problemas Tipo de Examen Resueltos (2022–2026)
 
-Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de la UNED (2022–2026)**, resueltos paso a paso y adaptados tanto para **miniproblemas numéricos exactos** como para **problemas prácticos de desarrollo** de la Guía 2026/27.
+Recopilación de **los arquetipos reales que se repiten en los 15 exámenes de la UNED (2022–2026)** —incluyendo `2026_Septiembre.pdf` (flujo eléctrico en hemisferio superior, puente CA $V_{AB}$ y BJT con interruptor)—, resueltos paso a paso y adaptados tanto para **miniproblemas numéricos exactos** como para **problemas prácticos de desarrollo** de la Guía 2026/27.
 
 ***
 
 ## Bloque I: Electromagnetismo (Cap. 1 – Cap. 3)
 
-### Problema 1 — Ley de Gauss cilíndrica + Conductor a tierra (*Junio 2026, P1*)
+### Problema 1 — Ley de Gauss cilíndrica + Conductor a tierra (*Febrero 2026, P1*)
 
 > **Enunciado:** Un alambre infinito con densidad lineal uniforme $\lambda = 20\ \mu\text{C/m}$ está en el eje de una superficie cilíndrica infinita conductora muy delgada de radio $R = 10\ \text{cm}$ conectada a tierra. Calcular: (a) $\sigma$ inducida en la superficie interior; (b) $\vec{E}$ en todo el espacio; (c) $V$ en todo el espacio.
 
@@ -58,7 +58,7 @@ Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de l
 
 ***
 
-### Problema 2 — Flujo eléctrico en caras laterales (*Junio 2026, P2 — Estilo Miniproblema*)
+### Problema 2 — Flujo eléctrico en caras laterales (*Febrero 2026, P2 — Estilo Miniproblema*)
 
 > **Enunciado:** Calcular el flujo eléctrico que atraviesa todas las caras laterales (excepto la base) de una pirámide de base hexagonal de lado $s = 5\ \text{cm}$, siendo $\vec{E} = 10\ \text{N/C}$ uniforme y perpendicular entrando por la base hacia el vértice.
 
@@ -88,7 +88,7 @@ Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de l
 
 ***
 
-### Problema 3 — Gauss esférico con densidad no uniforme $\rho(r)$ (*Junio 2025, P1*)
+### Problema 3 — Gauss esférico con densidad no uniforme $\rho(r)$ (*Febrero 2025, P1*)
 
 > **Enunciado:** Esfera metálica maciza de radio $R_1 = 10\ \text{cm}$ rodeada por corteza esférica conductora de radios $R_i = 25\ \text{cm}$ y $R_e = 30\ \text{cm}$ (sin carga neta inicial). Entre ambas existe $\rho(r) = 4/r^2\ [\text{C/m}^3]$. Hallar la carga en $R_1$, $R_i$ y $R_e$.
 
@@ -116,7 +116,7 @@ Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de l
 
 ***
 
-### Problema 4 — Biot-Savart en espira con segmentos radiales y arcos (*Junio 2026, P3*)
+### Problema 4 — Biot-Savart en espira con segmentos radiales y arcos (*Febrero 2026, P3*)
 
 > **Enunciado:** Alambre $ABCDA$ por el que circula $I = 5\ \text{A}$ (sentido $A \to B \to C \to D \to A$). $BC$ es un arco de radio $2R$ y $DA$ un arco de radio $R$, con ángulo central $\theta = 60^\circ$ y $R = 10\ \text{cm}$. Calcular $\vec{B}$ en el centro $O$.
 
@@ -146,9 +146,9 @@ Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de l
 
 ***
 
-### Problema 5 — Inducción de Faraday por movimiento (*Junio 2024-2, P3* y *Junio 2025, P3*)
+### Problema 5 — Inducción de Faraday por movimiento (*Febrero 2024-2, P3* y *Febrero 2025, P3*)
 
-**Caso A (Barra acelerada junto a hilo infinito — *Junio 2024-2, P3*):**
+**Caso A (Barra acelerada junto a hilo infinito — *Febrero 2024-2, P3*):**
 
 > Hilo recto infinito con $I = 3\ \text{A}$. Dos raíles paralelos entre $r_1 = 2\ \text{cm}$ y $r_2 = 8\ \text{cm}$ cerrados por $R = 3\ \mu\Omega$. Barra móvil parte del reposo con aceleración $a = 6\ \text{m/s}^2$. Hallar $I_{\text{ind}}(t)$.
 
@@ -166,7 +166,7 @@ Recopilación de **los arquetipos reales que se repiten en los 14 exámenes de l
   I_{\text{ind}}(t) = \frac{|\mathcal{E}(t)|}{R} = \frac{4.991\times 10^{-6}\,t}{3\times 10^{-6}} = \mathbf{1.664\,t\ \text{A}}
   $$
 
-**Caso B (Alambre giratorio en $\vec{B}$ uniforme — *Junio 2025, P3* — Estilo Miniproblema):**
+**Caso B (Alambre giratorio en $\vec{B}$ uniforme — *Febrero 2025, P3* — Estilo Miniproblema):**
 
 > Alambre de longitud $L = 15\ \text{cm}$ gira a $\omega = 12\ \text{rad/s}$ en $\vec{B} = 2\ \text{T}$ paralelo al eje de giro. Calcular la fem inducida.
 
@@ -178,7 +178,7 @@ $$
 
 ## Bloque II: Circuitos (Cap. 4 – Cap. 6)
 
-### Problema 6 — Transitorio RL con doble interruptor (*Junio 2026, P4*)
+### Problema 6 — Transitorio RL con doble interruptor (*Febrero 2026, P4*)
 
 > **Enunciado:** Régimen permanente con $S_2$ cerrado y $S_1$ abierto. En $t=0$ se cierra $S_1$ y se abre $S_2$. Calcular $i_L$ a los $t = 2\ \text{ms}$. Datos: $R_1 = 9\,\Omega$, $R_2 = 2\,\Omega$, $L = 10\ \text{mH}$, $V_1 = 30\ \text{V}$, $V_2 = 20\ \text{V}$.
 
@@ -204,7 +204,7 @@ $$
 
 ***
 
-### Problema 7 — Transitorio RL con tiempo hasta el 90% del equilibrio (*Junio 2026-2, P4*)
+### Problema 7 — Transitorio RL con tiempo hasta el 90% del equilibrio (*Febrero 2026-2, P4*)
 
 > **Enunciado:** $S_1$ estuvo abierto mucho tiempo; en $t=0$ se cierra $S_1$. ¿Cuánto tarda $i_L$ en llegar al $90\%$ de su valor de equilibrio? Datos: $V_1 = 25\ \text{V}$, $V_2 = 20\ \text{V}$, $R_1 = 2\,\Omega$, $R_2 = 3\,\Omega$, $R_3 = 2\,\Omega$, $L = 6\ \text{mH}$.
 
@@ -249,7 +249,7 @@ $$
 
 ***
 
-### Problema 8 — Alterna: Potencia activa y factor de potencia (*Junio 2024, P5*)
+### Problema 8 — Alterna: Potencia activa y factor de potencia (*Febrero 2024, P5*)
 
 > **Enunciado:** Hallar el factor de potencia del circuito con 4 ramas en paralelo: rama 1 ($L_1 = 0.1\ \text{H}$), rama 2 ($R_1 = 5\,\Omega$ en serie con $L_2 = \sqrt{3}/10\ \text{H}$), rama 3 ($R_2 = 15\,\Omega$), rama 4 ($C = 2\ \text{mF}$). Generador $\xi_1 = 150\sin(50t)\ \text{V}$. *(Añadimos también el cálculo de $P$ como práctica completa).*
 
@@ -287,7 +287,7 @@ $$
 
 ## Bloque III: Electrónica y Familias Lógicas (Cap. 7 – Cap. 8)
 
-### Problema 9 — Análisis de BJT comprobando saturación (*Junio 2026, P6*)
+### Problema 9 — Análisis de BJT comprobando saturación (*Febrero 2026, P6*)
 
 > **Enunciado:** Calcular $V_{CE}$ y la potencia disipada en $R_e$. Datos: $R_b = 2000\,\Omega$, $R_e = 100\,\Omega$, $R_c = 200\,\Omega$, $V_b = 10\ \text{V}$, $V_c = 25\ \text{V}$, $V_{CE,\text{sat}} = 0\ \text{V}$, $V_{BE} = 0.7\ \text{V}$, $\beta = 100$.
 
@@ -339,7 +339,7 @@ $$
 
 ***
 
-### Problema 11 — Puerta lógica NAND TTL triestado UNED (*Junio 2022 / Septiembre 2023 / Junio 2024 / Septiembre 2024*)
+### Problema 11 — Puerta lógica NAND TTL triestado UNED (*Febrero 2022 / Septiembre 2023 / Febrero 2024 / Septiembre 2024*)
 
 > **Enunciado típico:** Analizar cómo funciona cada dispositivo y la salida $V_O$ en el circuito TTL triestado con $A = 0$, $B = 0$, $I = 0$ (*Sep 2024*) y con $A = 1$, $B = 1$, $I = 0$ (*Sep 2023*). (`"1" = 5 V`, `"0" = 0.2 V`, $V_{CC}=5\ \text{V}$, $V_\gamma = 0.7\ \text{V}$, $V_{BE,\text{sat}}=0.8\ \text{V}$, $V_{CE,\text{sat}}=0.2\ \text{V}$).
 
@@ -363,7 +363,7 @@ $$
 
 ### Problema 12 — Condensador plano con dos dieléctricos *(Cap. 2)*
 
-> **Enunciado:** Placas de área $S = 0{,}02\ \text{m}^2$ separadas $d = 2\ \text{mm}$, con dos dieléctricos $\varepsilon_{r1} = 2$ y $\varepsilon_{r2} = 4$ ($\varepsilon_0 = 8{,}854\times 10^{-12}\ \text{F/m}$). Calcula $C_{\text{eq}}$ si: (a) ocupan la mitad del área cada uno (**paralelo**); (b) ocupan la mitad del espesor cada uno (**serie**).
+> **Enunciado:** Placas de área $S = 0{,}02\ \text{m}^2$ separadas $d = 2\ \text{mm}$, con dos dieléctricos $\varepsilon_{r1} = 2$ y $\varepsilon_{r2} = 4$ ($\varepsilon_0 = 8{,}854\times 10^{-12}\ \text{F/m}$; *nota: en los exámenes UNED el encabezado oficial da $\varepsilon_0 = 8{,}85\times 10^{-12}\ \text{C}^2/(\text{N}\cdot\text{m}^2)$, con lo que resultan $265{,}50\ \text{pF}$ y $236{,}00\ \text{pF}$*). Calcula $C_{\text{eq}}$ si: (a) ocupan la mitad del área cada uno (**paralelo**); (b) ocupan la mitad del espesor cada uno (**serie**).
 
 * **(a) Paralelo** (mismo voltaje, áreas $S/2$):
   $C_{\text{par}} = \frac{\varepsilon_0 (S/2)(\varepsilon_{r1} + \varepsilon_{r2})}{d} = \frac{8{,}854\times 10^{-12}\cdot 0{,}01\cdot 6}{2\times 10^{-3}} = \mathbf{265{,}62\ \text{pF}}$
@@ -391,7 +391,7 @@ Por simetría cilíndrica, $\oint \vec{B}\cdot d\vec{l} = B(2\pi r) = \mu_0 I_{\
 
 1. **Tramo 1 ($0 \le t \le 10\ \text{ms}$):** $\tau_1 = R_1 C = 10\ \text{ms} \implies v_C(10\ \text{ms}) = 10(1 - e^{-1}) = \mathbf{6{,}321\ \text{V}}$.
 2. **Tramo 2 ($t \ge 10\ \text{ms}$):** condición inicial $v_C(t_1^+) = 6{,}321\ \text{V}$, $v_C(\infty) = 0$, $\tau_2 = R_2 C = 20\ \text{ms}$:
-   $v_C(30\ \text{ms}) = 6{,}321\,e^{-(30-10)/20} = 6{,}321\,e^{-1} = \mathbf{2{,}326\ \text{V}}$
+   $v_C(30\ \text{ms}) = 6{,}321\,e^{-(30-10)/20} = 6{,}321\,e^{-1} = \mathbf{2{,}325\ \text{V}}$
    *(Recuerda también la apertura de interruptor **en paralelo con $R_2$** de `2025 Sep P4`: al abrirse, $R_2$ entra en la malla y da $i_L(0{,}5) = 1 + e^{-1} = 1{,}368\ \text{A}$.)*
 
 ***
@@ -399,8 +399,9 @@ Por simetría cilíndrica, $\oint \vec{B}\cdot d\vec{l} = B(2\pi r) = \mu_0 I_{\
 ### Problema 15 — Resonancia en paralelo y solo módulos *(Cap. 6)*
 
 * **Resonancia en paralelo:** nunca uses $\omega_0 = 1/\sqrt{LC}$ si hay resistencia en serie con $L$ o $C$. Calcula la **admitancia total** $\mathbf{Y} = \mathbf{Y}_1 + \mathbf{Y}_2$ e impón **$\operatorname{Im}(\mathbf{Y}) = 0$**.
-* **Solo módulos (Teorema del Coseno):** si conoces $|\mathbf{I}_g|$, $|\mathbf{I}_1|$ y $|\mathbf{I}_2|$ con $\mathbf{I}_g = \mathbf{I}_1 + \mathbf{I}_2$, el desfase $\theta$ entre $\mathbf{I}_1$ e $\mathbf{I}_2$ cumple:
-  $|\mathbf{I}_g|^2 = |\mathbf{I}_1|^2 + |\mathbf{I}_2|^2 + 2|\mathbf{I}_1||\mathbf{I}_2|\cos\theta$
+* **Solo módulos (Teorema del Coseno):** si conoces $|\mathbf{I}_g|$, $|\mathbf{I}_1|$ y $|\mathbf{I}_2|$ con $\mathbf{I}_g = \mathbf{I}_1 + \mathbf{I}_2$, el desfase $\alpha$ entre $\mathbf{I}_1$ e $\mathbf{I}_2$ cumple:
+  $|\mathbf{I}_g|^2 = |\mathbf{I}_1|^2 + |\mathbf{I}_2|^2 + 2|\mathbf{I}_1||\mathbf{I}_2|\cos\alpha$
+  **¡Cuidado con el signo de $\alpha$!** $\arccos$ solo devuelve el valor absoluto: en *2026 Feb-2* P5 la rama paralela $R_2\parallel Z_2$ es **inductiva**, así que la corriente se **retrasa** respecto a la tensión ($\alpha = -62{,}72^\circ < 0$); tomar $+\alpha$ daría erróneamente una impedancia capacitiva.
 
 ***
 
@@ -417,15 +418,21 @@ Por simetría cilíndrica, $\oint \vec{B}\cdot d\vec{l} = B(2\pi r) = \mu_0 I_{\
 ### Problema 17 — Esquemas rápidos de Familias Lógicas *(Cap. 8)*
 
 ```text
-DTL NAND:     Vcc --[R]-- P --|>|--|>|-- Base(T) --GND(E)   |   CMOS NAND:   VDD --+--[P1]--+--[P2]--+
-              A --|<|-- P,  B --|<|-- P                     |                      |        |        |--> Vo
-                                                            |                      +--[N1]--[N2]--GND
-TTL triestado: Vcc --[R1]-- B(TA) --C(TA)-- B(TB) --[R3]-GND
+DTL NAND:      Vcc --[R]-- P --|>|--|>|-- Base(T) --GND(E)
+               A --|<|-- P,  B --|<|-- P
+
+CMOS NAND:          +--[P1(A)]--+
+               VDD -+           +--+--> Vo
+                    +--[P2(B)]--+  |
+                                   +--[N1(A)]--[N2(B)]--GND
+
+TTL triestado: Vcc --[R1]-- B(TA) --C(TA)-- B(TB) --[R3]--GND
                A,B -> emisores TA;  I -> Base(T), Col(T) -> 3er emisor TA y cátodo D1 -> Base(TC) -> D0 -> Vo
-ECL OR/NOR:   Par diferencial (T1, T2) con emisor común a VEE=-5,2 V (VBB fija) -> NUNCA satura (máx. velocidad)
+
+ECL OR/NOR:    Par diferencial (T1, T2) con emisor común a VEE=-5,2 V (VBB fija) -> NUNCA satura (máx. velocidad)
 ```
 
-* **Márgenes de ruido:** $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$. **Fan-out:** $\min(I_{OH\max}/I_{IH},\ I_{OL\max}/I_{IL})$.
+* **Márgenes de ruido:** $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$. **Fan-out:** $\min\!\left(\left\lfloor\left|I_{OH\max}/I_{IH}\right|\right\rfloor,\ \left\lfloor\left|I_{OL\max}/I_{IL}\right|\right\rfloor\right)$.
 
 ***
 

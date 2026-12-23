@@ -74,10 +74,14 @@ Si te dan $\text{SNR}_{\text{dB}} = 30\ \text{dB}$, primero convierte: $\text{SN
 
 ### 4.1 Tasa de datos ($N$) vs. Tasa de señalización ($S$)
 
-Un **elemento de dato** es un bit; un **elemento de señal** es la parte mínima de la señal (pulso). Si cada elemento de señal transporta $r = \log_2 L$ bits:
-$S = c \cdot \frac{N}{r} \quad (\text{baudios}), \qquad S_{\text{med}} = \frac{1}{2} \cdot \frac{N}{r} \text{ (caso típico } c = 1/2\text{)}$
+Un **elemento de dato** es un bit; un **elemento de señal** es la parte mínima de la señal (pulso). Se define **$r = \text{bits / elemento de señal}$** (n.º de elementos de dato transportados por cada elemento de señal):
 
-* $N$ = tasa de bits (bps) | $S$ = tasa de baudios (elementos de señal/s) | $c$ = factor de caso ($c_{\min}, c_{\max}, c_{\text{med}} = 1/2$).
+* **Tasa de baudios nominal (elementos de señal/s):**
+  $S_{\text{nom}} = \frac{N}{r} \quad (\text{baudios})$
+* **Tasa de señalización media (para estimar ancho de banda medio en NRZ/AMI):**
+  $S_{\text{med}} = c \cdot \frac{N}{r} \quad \text{(factor de caso } c = \tfrac{1}{2} \text{ en el caso medio típico; } c = 1 \text{ en el peor caso)}$
+* **¡Cuidado con $r$!** La expresión $r = \log_2 M$ (o $\log_2 L$) **solo** aplica a modulación $M$-aria sin redundancia (Cap. 5) o a codificaciones multinivel puras como `2B1Q` ($L = 4 \implies r = 2$); **NO** aplica a esquemas con transiciones forzadas o redundancia como **Manchester / RZ** ($r = 1/2$), **AMI** ($L = 3$, pero $r = 1$) ni **`8B6T`** ($L = 3$, pero $r = 8/6 = 4/3$).
+* $N$ = tasa de bits (bps) | $S$ = tasa de baudios (elementos de señal/s) | $c$ = factor de caso ($0 \le c \le 1$).
 
 ### 4.2 Codificación de línea (tabla maestra de examen)
 
@@ -122,6 +126,8 @@ Añade bits redundantes para garantizar suficientes transiciones (sincronizació
    $\text{SNR}_{\text{dB}} = 6{,}02 \cdot n_b + 1{,}76 \ \text{dB}$
 3. **Tasa de bits PCM:**
    $R = f_s \cdot n_b$
+   * **PCM inverso:** si te dan la tasa $R$ y el ancho de banda $B$ (muestreo de Nyquist $f_s = 2B$), despeja $n_b = \dfrac{R}{2B}$ para calcular $L = 2^{n_b}$ y $\text{SNR}_{\text{dB}} = 6{,}02\,n_b + 1{,}76\ \text{dB}$.
+   * **PCM multicanal / estéreo ($k$ canales):** $R = k \cdot f_s \cdot n_b$ *(estéreo: $k = 2$)*.
 
 * *Companding* ($\mu$-law / A-law): cuantificación no uniforme para señales de voz.
 * **Modulación Delta (DM):** solo codifica la diferencia (`+1` o `-1`, 1 bit/muestra) respecto a la muestra anterior; sufre sobrecarga de pendiente y ruido granular.
@@ -172,6 +178,11 @@ $B_{\text{ASK binaria}} = (1+d)N = 2 \cdot (1+d)\frac{N}{2} = \mathbf{2 \cdot B_
 | **WDM**             | Longitudes de onda (fibra óptica) | Es FDM aplicado a luz (láseres de distintos colores; DWDM).                                                             |
 | **TDM síncrona**    | Ranuras de tiempo (*slots*)       | Cada fuente tiene turno fijo (desperdicia ranuras si está inactiva). Suele añadir **bits de sincronización** por trama. |
 | **TDM estadística** | Ranuras de tiempo bajo demanda    | Solo asigna ranuras a fuentes activas; requiere **dirección** en cada ranura.                                           |
+
+* **Fórmulas clave de TDM síncrona** ($n$ fuentes de igual tasa $R_{\text{fuente}}$, $u$ bits por unidad/ranura y $s$ bits de sincronización por trama, típicamente $s = 0$ o $1$):
+  * **Tasa de tramas:** $R_{\text{trama}} = \dfrac{R_{\text{fuente}}}{u}$ (tramas/s) · **Duración de trama:** $T_{\text{trama}} = \dfrac{1}{R_{\text{trama}}}$.
+  * **Bits por trama:** $L_{\text{trama}} = n \cdot u + s$ · **Tasa de salida:** $R_{\text{sal}} = R_{\text{trama}} \cdot L_{\text{trama}} = R_{\text{trama}} \cdot (n\cdot u + s)$.
+  * **Duración de bit de salida:** $T_{b,\text{sal}} = \dfrac{1}{R_{\text{sal}}}$ · **Duración de ranura (*slot*):** $T_{\text{ranura}} = \dfrac{u}{R_{\text{sal}}}$ *(sin bits de sync: $T_{\text{trama}} / n$)*.
 
 ### 6.2 Espectro ensanchado (*Spread Spectrum*)
 

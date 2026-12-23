@@ -22,7 +22,7 @@ tags:
 
 
 * Entender por qué un condensador y una bobina **tardan un tiempo en adaptarse** cuando abres o cierras un interruptor.
-* Memorizar **UNA sola fórmula universal** que resuelve el 100% de los problemas de transitorios de FFI (¡este tema ha caído en los 14 exámenes seguidos!).
+* Memorizar **UNA sola fórmula universal** que resuelve el 100% de los problemas de transitorios de FFI (¡este tema ha caído en **14 de los 15 exámenes oficiales** analizados 2022–2026; solo *2022 Sep* P4 fue CC permanente!).
 * Esquivar las 3 trampas típicas donde cae la gente: polaridad inicial negativa, ramas desconectadas y calcular tiempos al 90% cuando el valor inicial no es cero.
 
 :::
@@ -99,11 +99,11 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
 :::note[Lee estas 3 trampas antes de hacer cualquier ejercicio]
 
 
-1. **Trampa 1 — Polaridad invertida de carga inicial (*2024 Jun, 2023 Sep, 2023 Jun*):**
-   Si la pila tiene el $+$ arriba, solemos medir $v_C$ positivo en la placa de arriba. Si el dibujo te marca la placa superior de $C$ con un **$-$** y la inferior con un **$+$**, entonces $v_C(0^+)$ es **NEGATIVO**: $v_C(0^+) = -\dfrac{Q_0}{C}$.
+1. **Trampa 1 — Polaridad invertida de carga inicial (*2024 Feb, 2023 Sep, 2023 Feb*):**
+   Fíjate siempre tanto en los signos $+$ y $-$ del condensador como en qué lado está la **barra larga (`+`) de la pila**. Si sus polaridades están enfrentadas (por ejemplo, en *2024 Feb* y *2023 Feb* la pila tiene el $+$ arriba y $C$ el $-$ arriba; en *2023 Sep* la pila tiene la barra larga ($+$) **abajo** y $C$ tiene el $+$ **arriba**), entonces al tomar como referencia el sentido de la pila el voltaje inicial es **NEGATIVO**: $v_C(0^+) = -\dfrac{Q_0}{C}$.
 2. **Trampa 2 — Resistencia que se queda colgando al abrir un interruptor:**
    Cuando un interruptor se abre, cualquier resistencia que quede desconectada por un extremo ya **NO participa en $R_{Th}$**. Dibuja siempre el circuito nuevo sin los cables cortados (pero cuidado si el interruptor estaba **en paralelo** con una resistencia, como en *Sep 2025 P4*: entonces al abrirse la resistencia **entra** en la malla).
-3. **Trampa 3 — Pedir el tiempo hasta el 80% o 90% cuando $x(0^+) \neq 0$ (*2026 Jun-2, 2024 Sep*):**
+3. **Trampa 3 — Pedir el tiempo hasta el 80% o 90% cuando $x(0^+) \neq 0$ (*2026 Feb-2, 2024 Sep*):**
    No uses fórmulas cortas tipo $\tau\ln(10)$ si la bobina o el condensador **ya tenían corriente/voltaje antes de cerrar el interruptor**. Plantea directamente $x(t) = 0.90\cdot x(\infty)$ en la fórmula maestra y despeja $t$ con $\ln$ (como practicaste en el módulo `00`).
 
 :::
@@ -114,12 +114,12 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
 
 ### Nivel 1 — Básico (Trampa de signo): RC con carga inicial invertida (*Septiembre 2023, P4*)
 
-> **Enunciado:** Una pila $V = 100\ \text{V}$ (+ arriba), un interruptor que se cierra en $t=0$, una resistencia $R = 20\,\Omega$ y un condensador $C = 5\ \text{mF}$ están en serie. Inicialmente el condensador tiene una carga $Q_0 = 250\ \text{mC}$ con el signo **$+$ abajo y $-$ arriba** (al revés que la pila!). Calcula $v_C$ (con el $+$ arriba) pasados $t = 100\ \text{ms}$.
+> **Enunciado:** Una pila $V = 100\ \text{V}$ (con la barra larga **$+$ abajo** y $-$ arriba en el dibujo oficial), un interruptor que se cierra en $t=0$, una resistencia $R = 20\,\Omega$ y un condensador $C = 5\ \text{mF}$ están en serie. Inicialmente el condensador tiene una carga $Q_0 = 250\ \text{mC}$ con el signo **$+$ arriba y $-$ abajo** (¡polaridad opuesta a la pila!). Calcula la tensión en el condensador pasados $t = 100\ \text{ms}$.
 
 1. **Convertir a SI:** $C = 5\times 10^{-3}\ \text{F}$, $Q_0 = 250\times 10^{-3}\ \text{C} = 0.25\ \text{C}$, $t = 100\times 10^{-3} = 0.1\ \text{s}$.
 
 2. **Estado inicial $v_C(0^+)$:**
-   El módulo es $Q_0/C = 0.25 / (5\times 10^{-3}) = 50\ \text{V}$. Como la placa de arriba tiene el **$-$** (al revés de nuestra referencia con el $+$ de la pila arriba):
+   El módulo es $Q_0/C = 0.25 / (5\times 10^{-3}) = 50\ \text{V}$. Tomando como referencia positiva el sentido de la pila ($+$ abajo, $-$ arriba), como inicialmente $C$ tiene el $+$ arriba (al revés que la pila):
 
    $$
    v_C(0^+) = \mathbf{-50\ \text{V}}
@@ -136,6 +136,9 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
    $$
    v_C(0.1) = 100 + (-50 - 100)\,e^{-0.1/0.1} = 100 - 150\,e^{-1} = 100 - 150\cdot 0.36788 = \mathbf{44.82\ \text{V}}
    $$
+
+   *(Con el $+$ ya en la placa inferior, igual que la pila; si se toma como referencia el $+$ inicial arriba, $v_C(0^+)=+50\ \text{V}$ y $v_C(\infty)=-100\ \text{V} \implies v_C(0.1) = -44.82\ \text{V}$).*
+   *(Contraste: si la pila y el condensador tuvieran la **misma polaridad**, sería $v_C(0^+)=+50\ \text{V}$ y $v_C(\infty)=+100\ \text{V} \implies v_C(0.1)=100 + (50-100)e^{-1} = \mathbf{81.61\ \text{V}}$.)*
 
 ***
 
@@ -165,7 +168,7 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
 
 ***
 
-### Nivel 3 — Problema de examen: Tiempo hasta el 90% con Thévenin (*Junio 2026-2, P4*)
+### Nivel 3 — Problema de examen: Tiempo hasta el 90% con Thévenin (*Febrero 2026-2, P4*)
 
 > **Enunciado:** En una red con dos pilas: izquierda $V_1 = 25\ \text{V}$ (+ arriba) con $R_1 = 2\,\Omega$ e interruptor $S_1$ (abierto antes de $t=0$); centro con bobina $L = 6\ \text{mH}$ en serie con $R_3 = 2\,\Omega$; derecha con $R_2 = 3\,\Omega$ y pila $V_2 = 20\ \text{V}$ (+ arriba). En $t=0$ se cierra $S_1$. ¿Cuánto tiempo tarda $i_L$ en alcanzar el $90\%$ de su valor en el equilibrio?
 
@@ -217,9 +220,9 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
 
 ## 🎯 Autoevaluación rápida
 
-1. Un circuito $RL$ serie ($L = 6\ \text{H}$, $R = 2\,\Omega$) con bobina inicialmente descargada ($i_L(0) = 0$) se conecta en $t=0$ a una batería. ¿Cuánto tarda la corriente en llegar al $90\%$ de su valor final? (*2022 Jun-2, P4*).
+1. Un circuito $RL$ serie ($L = 6\ \text{H}$, $R = 2\,\Omega$) con bobina inicialmente descargada ($i_L(0) = 0$) se conecta en $t=0$ a una batería. ¿Cuánto tarda la corriente en llegar al $90\%$ de su valor final? (*2022 Feb-2, P4*).
 2. En el circuito de *Septiembre 2025, P4*: una pila $V = 20\ \text{V}$, una resistencia $R_1 = 10\,\Omega$, una resistencia $R_2 = 10\,\Omega$ **con un interruptor en paralelo con ella** (que estuvo cerrado mucho tiempo y se **abre** en $t=0$), y una bobina $L = 10\ \text{H}$, todos en serie en la malla. Calcula la intensidad por la bobina a los $t = 0.5\ \text{s}$ de abrir el interruptor.
-3. En un circuito RC (*Junio 2025, P4*), vimos en el tema 4 que el Thévenin de la red visto por $C = 8\ \text{mF}$ era $V_{Th} = 18\ \text{V}$ y $R_{Th} = 3\,\Omega$. Antes de cerrar $S_1$, $C$ estaba conectado únicamente a la rama derecha ($V_2 = 16\ \text{V}, R_2 = 2\,\Omega$) en permanente. Calcula el tiempo hasta alcanzar el $90\%$ de $v_C(\infty)$.
+3. En un circuito RC (*Febrero 2025, P4*), vimos en el tema 4 que el Thévenin de la red visto por $C = 8\ \text{mF}$ era $V_{Th} = 18\ \text{V}$ y $R_{Th} = 3\,\Omega$. Antes de cerrar $S_1$, $C$ estaba conectado únicamente a la rama derecha ($V_2 = 16\ \text{V}, R_2 = 2\,\Omega$) en permanente. Calcula el tiempo hasta alcanzar el $90\%$ de $v_C(\infty)$.
 
 :::note[Ver solución paso a paso]
 
@@ -229,7 +232,7 @@ No intentes hacer el problema de cabeza en el mismo esquema del examen. Dibuja e
    * **Antes de $t=0$ (interruptor cerrado, régimen permanente):** el interruptor cortocircuita $R_2$ y la bobina $L$ es un corto, así que solo limita $R_1$: $i_L(0^+) = i_L(0^-) = \dfrac{V}{R_1} = \dfrac{20}{10} = \mathbf{2\ \text{A}}$.
    * **Después de $t=0$ (interruptor abierto):** $R_2$ entra en serie en la malla $V\text{--}R_1\text{--}R_2\text{--}L$, de modo que $R_{Th} = R_1 + R_2 = 20\,\Omega$, $i_L(\infty) = \dfrac{20}{20} = \mathbf{1\ \text{A}}$ y $\tau = \dfrac{L}{R_1 + R_2} = \dfrac{10}{20} = \mathbf{0.5\ \text{s}}$.
    * **Fórmula maestra en $t = 0.5\ \text{s}$:** $i_L(0.5) = 1 + (2 - 1)\,e^{-0.5/0.5} = 1 + e^{-1} = \mathbf{1.368\ \text{A}}$.
-3. **Tiempo al 90% en RC (*2025 Jun, P4*):**
+3. **Tiempo al 90% en RC (*2025 Feb, P4*):**
    * Antes de cerrar $S_1$, $C$ cargado por $V_2 = 16\ \text{V}$ (abierto en permanente $\implies$ no cae nada en $R_2$ ni $R_3$): $v_C(0^+) = 16\ \text{V}$.
    * Tras cerrar $S_1$: $v_C(\infty) = V_{Th} = 18\ \text{V}$, $\tau = R_{Th} C = 3\cdot (8\times 10^{-3}) = 0.024\ \text{s} = 24\ \text{ms}$.
    * Buscamos $0.90\cdot 18 = 16.2\ \text{V}$:

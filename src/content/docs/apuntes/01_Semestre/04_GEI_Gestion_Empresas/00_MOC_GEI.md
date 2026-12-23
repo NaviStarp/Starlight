@@ -79,9 +79,10 @@ tags:
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (GEI — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/04_gei_gestion_empresas/02_repaso_y_chuletas/gei_roadmap)
   * [⚡ Guía Rápida de Examen (GEI — Fórmulas y Reglas Clave)](/apuntes/01_semestre/04_gei_gestion_empresas/02_repaso_y_chuletas/gei_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
-  * [📝 16 Problemas Numéricos Resueltos Tipo Test](/apuntes/01_semestre/04_gei_gestion_empresas/03_practica_y_examenes/gei_problemas_numericos_resueltos)
+  * [📝 19 Problemas Numéricos Resueltos Tipo Test](/apuntes/01_semestre/04_gei_gestion_empresas/03_practica_y_examenes/gei_problemas_numericos_resueltos)
   * `Examenes/`: **15 exámenes oficiales UNED** (2022–2026, Febrero y Septiembre).
 * **Material oficial (`04_Material_Oficial/`):**
   * 14 resúmenes oficiales en PDF (`Resumen Tema 01.pdf` .. `Resumen_Tema_14.pdf`) + `Clases/` (`Clase 14.10.2026`, `Clase 21.10.2026`).

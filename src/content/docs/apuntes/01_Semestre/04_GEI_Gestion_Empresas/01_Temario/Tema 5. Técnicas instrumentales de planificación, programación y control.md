@@ -82,6 +82,11 @@ $$
 3. Trazar rectas paralelas a esa función objetivo lo más alejadas (maximizar) o próximas (minimizar) posible al origen que sigan tocando la región factible *(regla válida cuando $c_1, c_2 > 0$; en general, avanzar en el sentido de $\nabla Z = (c_1, c_2)$ para maximizar o de $-\nabla Z$ para minimizar)*.
 4. Determinar el punto (vértice) de la región factible donde toca la última paralela: sus coordenadas son la **solución óptima**.
 
+* **Casuística de soluciones en PL**:
+  * **Ninguna solución**: las restricciones son incompatibles (región factible vacía) o el valor óptimo no está acotado.
+  * **Solución óptima única**: la recta de la función objetivo toca un único vértice de la región factible.
+  * **Infinitas soluciones óptimas**: la recta de la función objetivo es **paralela a una restricción activa** en la frontera óptima, por lo que todos los puntos del segmento comprendido entre los dos vértices extremos (y esos dos vértices) proporcionan el mismo valor óptimo de $Z$.
+
 ***
 
 ## 3. Gráficas de Gantt
@@ -97,7 +102,7 @@ Con **barras horizontales** se reflejan los tiempos necesarios para realizar cad
 
 ## 4. Método PERT en ambiente de certeza
 
-El método **PERT** (*Program Evaluation and Review Technique*) permite planificar, ejecutar y controlar proyectos complejos con relaciones de precedencia, tiempo y medios limitados (técnicas afines: **PEP**, **CPM** y **método de los potenciales o método Roy**).
+El método **PERT** (*Program Evaluation and Review Technique*) permite planificar, ejecutar y controlar proyectos complejos con relaciones de precedencia, tiempo y medios limitados. Entre las técnicas afines destacan **PEP**, **CPM** y el **método de los potenciales o método Roy**: a diferencia del PERT (donde las actividades son flechas y los nudos son sucesos), en el **método Roy** las **actividades se representan en los nudos (vértices)** y las **flechas representan únicamente las relaciones de precedencia** entre ellas (por lo que no requiere actividades ficticias).
 
 * **Requisitos**: relacionar actividades, estimar su duración y determinar su orden de precedencia.
 * **Objetivos**: anticipar la **duración mínima** del proyecto, determinar las **actividades críticas** y obtener información de holguras y recursos.
@@ -149,6 +154,12 @@ Para una actividad $(i, j)$ de duración $d_{ij}$ que va del nudo origen $i$ al 
 | **Holgura total ($H_T$)**         | Margen máximo de retraso sin alargar la duración total del proyecto (sales lo antes posible $E_i$ y llegas como muy tarde a $L_j$).                   | $H_T = L_j - E_i - d_{ij}$ |
 | **Holgura libre ($H_L$)**         | Margen de retraso sin retrasar el inicio más temprano ($E_j$) de las actividades siguientes (sales en $E_i$ y llegas antes de $E_j$).                 | $H_L = E_j - E_i - d_{ij}$ |
 | **Holgura independiente ($H_I$)** | Margen disponible incluso en el peor escenario de llegada al origen ($L_i$) y sin retrasar el destino ($E_j$) *(si da $< 0$, suele truncarse a $0$)*. | $H_I = E_j - L_i - d_{ij}$ |
+
+Usando las oscilaciones de los nudos ($O_i = L_i - E_i \Rightarrow L_i = E_i + O_i$ y $O_j = L_j - E_j \Rightarrow E_j = L_j - O_j$), las tres holguras se relacionan directamente mediante:
+
+$$
+H_L = H_T - O_j \qquad\qquad H_I = H_T - O_i - O_j
+$$
 
 :::note[Regla clave de las actividades críticas]
 **Nunca hay holgura en las actividades críticas**: $H_T = 0$, $H_L = 0$ y $H_I = 0$ (dado que los nudos críticos cumplen $E_i = L_i$ y $E_j = L_j$).

@@ -38,9 +38,9 @@ tags:
 
 
 * **Simetría esférica** (si $\rho = \rho(r)$): capas esféricas de espesor $dr \implies dV = 4\pi r^2\,dr$.
-  * Ejemplo real (*2025 Jun*): $\rho(r) = 4/r^2 \implies Q(r) = \int_{R_1}^r \frac{4}{r'^2}\,4\pi r'^2\,dr' = 16\pi(r - R_1)$.
+  * Ejemplo real (*2025 Feb*): $\rho(r) = 4/r^2 \implies Q(r) = \int_{R_1}^r \frac{4}{r'^2}\,4\pi r'^2\,dr' = 16\pi(r - R_1)$.
 * **Simetría cilíndrica** (si $\rho = \rho(r)$ en longitud $L$): cortezas cilíndricas $\implies dV = 2\pi r L\,dr$.
-  * Ejemplo real (*2022 Jun*): $\rho(r) = 6r \implies Q_{\text{enc}} = \int_{R_1}^r 6r'\,(2\pi r' L)\,dr' = 4\pi L (r^3 - R_1^3)$ *(en 2023 Jun es $\rho(r) = 5r^2$)*.
+  * Ejemplo real (*2022 Feb*): $\rho(r) = 6r \implies Q_{\text{enc}} = \int_{R_1}^r 6r'\,(2\pi r' L)\,dr' = 4\pi L (r^3 - R_1^3)$ *(en 2023 Feb es $\rho(r) = 5r^2$)*.
 
 :::
 
@@ -55,7 +55,7 @@ $$
 $$
 
 * **Principio de superposición:** $\vec{F}_{\text{total}} = \sum_i \vec{F}_{i}$ (para distribución continua: $\vec{F} = q \int d\vec{E}$).
-* **Equilibrio estático** (*2022 Jun-2*, *2022 Sep*):
+* **Equilibrio estático** (*2022 Feb-2*, *2022 Sep*):
   * Péndulo frente a plano infinito: $\tan\theta = \dfrac{F_e}{m g} = \dfrac{q E}{m g}$.
   * Carga levitando bajo/sobre plano cargado: $m g = |q| E$.
 
@@ -69,16 +69,16 @@ Se define como la fuerza por unidad de carga de prueba positiva: $\vec{E}(\vec{r
 
 | Geometría                                     | Módulo del campo $E$                                                                                      | Dirección y sentido                               |
 | :-------------------------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------ |
-| **Carga puntual $q$**                         | $E = \dfrac{K q}{r^2} = \dfrac{q}{4\pi\varepsilon_0 r^2}$                                                 | Radial ($\hat{u}_r$), saliente si $q>0$           |
-| **Hilo infinito ($\lambda$)**                 | $E = \dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{2 K \lambda}{r}$                                       | Radial perpendicular al hilo ($\hat{u}_\rho$)     |
+| **Carga puntual $q$**                         | $E = \dfrac{K \lvert q\rvert}{r^2} = \dfrac{\lvert q\rvert}{4\pi\varepsilon_0 r^2}$                       | Radial ($\hat{u}_r$), saliente si $q>0$           |
+| **Hilo infinito ($\lambda$)**                 | $E = \dfrac{\lvert\lambda\rvert}{2\pi\varepsilon_0 r} = \dfrac{2 K \lvert\lambda\rvert}{r}$               | Radial perpendicular al hilo ($\hat{u}_\rho$)     |
 | **Anillo de radio $R$ en su eje ($z$)**       | $E_z = \dfrac{K Q z}{(R^2 + z^2)^{3/2}}$                                                                  | Eje del anillo ($\hat{u}_z$)                      |
 | **Disco de radio $R$ en su eje ($z$)**        | $E = \dfrac{\lvert\sigma\rvert}{2\varepsilon_0}\left(1 - \dfrac{\lvert z\rvert}{\sqrt{R^2 + z^2}}\right)$ | Perpendicular al disco (saliente si $\sigma > 0$) |
-| **Plano infinito aislante ($\sigma$)**        | $E = \dfrac{\sigma}{2\varepsilon_0}$ *(¡no depende de la distancia!)*                                     | Perpendicular al plano, saliente si $\sigma>0$    |
-| **Conductor en equilibrio en su superficie**  | $E_{\text{sup}} = \dfrac{\sigma}{\varepsilon_0}$ *(el doble que el aislante)*                             | Normal hacia fuera                                |
-| **Dos placas paralelas ($+\sigma, -\sigma$)** | $E_{\text{int}} = \dfrac{\sigma}{\varepsilon_0}$, $E_{\text{ext}} = 0$                                    | De placa $+$ a placa $-$                          |
+| **Plano infinito aislante ($\sigma$)**        | $E = \dfrac{\lvert\sigma\rvert}{2\varepsilon_0}$ *(¡no depende de la distancia!)*                         | Perpendicular al plano, saliente si $\sigma>0$    |
+| **Conductor en equilibrio en su superficie**  | $E_{\text{sup}} = \dfrac{\lvert\sigma\rvert}{\varepsilon_0}$ *(el doble que el aislante)*                 | Normal hacia fuera                                |
+| **Dos placas paralelas ($+\sigma, -\sigma$)** | $E_{\text{int}} = \dfrac{\lvert\sigma\rvert}{\varepsilon_0}$, $E_{\text{ext}} = 0$                        | De placa $+$ a placa $-$                          |
 
 :::note[Trampa clásica de examen: Plano infinito + Hilo infinito]
-En *2023 Jun-2*, *2025 Jun-2* y *2022 Sep* piden $\vec{E}$ en un punto debido a **varios planos inclinados** o **un plano + un hilo**.
+En *2023 Feb-2*, *2025 Feb-2* y *2022 Sep* piden $\vec{E}$ en un punto debido a **varios planos inclinados** o **un plano + un hilo**.
 
 * No apliques Gauss al sistema entero si no hay simetría global: usa **superposición vectorial** $\vec{E} = \vec{E}_1 + \vec{E}_2$.
 * Para un hilo paralelo al eje $X$ que pasa por $(y_0, z_0)$, el vector distancia perpendicular hasta $P=(x,y,z)$ es $\vec{r}_\perp = (0,\, y - y_0,\, z - z_0)$ y:
@@ -91,7 +91,7 @@ En *2023 Jun-2*, *2025 Jun-2* y *2022 Sep* piden $\vec{E}$ en un punto debido a 
 
 ### Movimiento de cargas puntuales en campos eléctricos uniformes
 
-Si una partícula de carga $q$ y masa $m$ entra en $\vec{E}$ uniforme (*2025 Jun-2*):
+Si una partícula de carga $q$ y masa $m$ entra en $\vec{E}$ uniforme (*2025 Feb-2*):
 
 * Aceleración constante: $\vec{a} = \dfrac{q\vec{E}}{m}$ (**¡ojo al signo de $q$!** Para el electrón, $q = -1.602\times 10^{-19}\ \text{C}$, va en sentido opuesto a $\vec{E}$).
 * Si entra con $\vec{v}_0 \perp \vec{E}$ (por ejemplo $\vec{v}_0 = v_0\hat{u}_y$ y $\vec{E} = E\hat{u}_z$):
@@ -129,17 +129,17 @@ Un dipolo consiste en dos cargas $+q$ y $-q$ separadas una distancia $\vec{d}$ (
 
   * Si $\vec{E}$ es uniforme y $S$ es plana: $\Phi_E = \vec{E} \cdot \vec{S} = E S \cos\theta$.
   * En **superficies cerradas**, $\hat{n}$ siempre apunta **hacia el exterior**.
-* **Cálculo directo cuando $\vec{E}$ depende de las coordenadas** (*2026 Jun-2*):
+* **Cálculo directo cuando $\vec{E}$ depende de las coordenadas** (*2026 Feb-2*):
   Si $\vec{E}(x,y,z) = (2+y)\hat{u}_y + z^3\hat{u}_z$:
   * En una cara paralela al plano $XZ$ en $y=c$, $d\vec{S} = \pm dx\,dz\,\hat{u}_y$, luego $y=c$ es constante en toda esa cara y $\Phi = \pm(2+c)\,A_{\text{cara}}$.
-* **Truco de superficie cerrada sin carga interior** (*2026 Jun*):
+* **Truco de superficie cerrada sin carga interior** (*2026 Feb*):
   Si $\Phi_{\text{total}} = \Phi_{\text{base}} + \Phi_{\text{caras laterales}} = 0$ (porque $Q_{\text{int}} = 0$):
 
   $$
   \Phi_{\text{laterales}} = -\Phi_{\text{base}}
   $$
 
-  *(En la pirámide hexagonal de 2026 Jun con $\vec{E}$ entrante perpendicular a la base, $\Phi_{\text{base}} = -E A_{\text{hex}}$ y por tanto $\Phi_{\text{laterales}} = +E A_{\text{hex}}$ sin tener que integrar las 6 caras inclinadas).*
+  *(En la pirámide hexagonal de 2026 Feb con $\vec{E}$ entrante perpendicular a la base, $\Phi_{\text{base}} = -E A_{\text{hex}}$ y por tanto $\Phi_{\text{laterales}} = +E A_{\text{hex}}$ sin tener que integrar las 6 caras inclinadas).*
 
 ***
 
@@ -165,7 +165,7 @@ $$
 
 ## 1.7 Conductores en equilibrio electrostático y apantallamiento
 
-Propiedades fundamentales que **siempre evalúan** (en *2023 Sep*, *2025 Jun*, *2026 Jun*):
+Propiedades fundamentales que **siempre evalúan** (en *2023 Sep*, *2025 Feb*, *2026 Feb*):
 
 1. **Campo en el interior del material conductor:** $\vec{E}_{\text{int}} = \mathbf{0}$ siempre.
 2. **Potencial constante:** Todo un mismo conductor es una **región equipotencial** ($V = \text{cte}$ en su interior y superficie).
@@ -183,8 +183,8 @@ Propiedades fundamentales que **siempre evalúan** (en *2023 Sep*, *2025 Jun*, *
      q_{R_i} + q_{R_e} = Q_{\text{corteza}} \implies \boxed{q_{R_e} = Q_{\text{corteza}} - q_{R_i} = Q_{\text{corteza}} + Q_{\text{interior}}}
      $$
 
-   * **Si la corteza está conectada a tierra** (*2026 Jun*): su potencial es $V = 0$, la carga de la superficie exterior escapa a tierra ($q_{R_e} = 0$ si no hay nada por fuera), el campo fuera de la corteza conectada a tierra es $E(r > R_e) = 0$, pero **en la cara interior $R_i$ sí sigue existiendo carga inducida** $q_{R_i} = -Q_{\text{interior}}$.
-5. **Cavidad no concéntrica dentro de esfera conductora** (*2025 Jun*):
+   * **Si la corteza está conectada a tierra** (*2026 Feb*): su potencial es $V = 0$, la carga de la superficie exterior escapa a tierra ($q_{R_e} = 0$ si no hay nada por fuera), el campo fuera de la corteza conectada a tierra es $E(r > R_e) = 0$, pero **en la cara interior $R_i$ sí sigue existiendo carga inducida** $q_{R_i} = -Q_{\text{interior}}$.
+5. **Cavidad no concéntrica dentro de esfera conductora** (*2025 Feb*):
    * La carga $q$ en la cavidad induce $-q$ en la pared de la cavidad (de forma no uniforme).
    * En la superficie **exterior** de la esfera aparece una carga $Q_{\text{ext}} = Q_{\text{conductor}} + q$ que, por estar apantallada por el metal ($E=0$ en el medio), se distribuye **uniformemente** sobre la esfera exterior. Para $r \ge R_{\text{ext}}$, actúa como carga puntual $Q_{\text{conductor}} + q$ en el centro $O_1$.
 
@@ -193,8 +193,8 @@ Propiedades fundamentales que **siempre evalúan** (en *2023 Sep*, *2025 Jun*, *
 :::note[Checklist rápida para Miniproblemas del Cap. 1]
 
 
-* ¿Te piden flujo a través de un prisma/esfera atravesado por un plano o hilo? **Usa Gauss:** $Q_{\text{enc}}/\varepsilon_0$ ($\sigma\cdot A_{\text{corte}}/\varepsilon_0$ o $\lambda\cdot L_{\text{corte}}/\varepsilon_0$), sin hacer integrales. (*2024 Sep*, *2024 Jun-2*).
+* ¿Te piden flujo a través de un prisma/esfera atravesado por un plano o hilo? **Usa Gauss:** $Q_{\text{enc}}/\varepsilon_0$ ($\sigma\cdot A_{\text{corte}}/\varepsilon_0$ o $\lambda\cdot L_{\text{corte}}/\varepsilon_0$), sin hacer integrales. (*2024 Sep*, *2024 Feb-2*).
 * ¿Piden la carga total de un cilindro/esfera con $\rho(r)$? Integra $\int \rho(r)\,dV$ con el $dV$ adecuado ($2\pi r L\,dr$ o $4\pi r^2\,dr$) y no olvides pasar los cm a metros. (*2022 Sep*).
-* ¿Piden densidad superficial $\sigma$ en la cara interna de un cilindro/esfera conductora? $\sigma_{R_i} = q_{R_i}/S_{R_i}$, y recuerda el **signo negativo** de la carga inducida. (*2026 Jun*, *2023 Jun*).
+* ¿Piden densidad superficial $\sigma$ en la cara interna de un cilindro/esfera conductora? $\sigma_{R_i} = q_{R_i}/S_{R_i}$, y recuerda el **signo negativo** de la carga inducida. (*2026 Feb*, *2023 Feb*).
 
 :::

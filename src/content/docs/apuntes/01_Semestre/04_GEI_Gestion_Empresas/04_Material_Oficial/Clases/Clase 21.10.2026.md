@@ -71,6 +71,10 @@ Consiste en lograr que los miembros de la empresa cumplan sus funciones mediante
   * **Teoría Y**: Asume que las personas ven el trabajo de forma natural, tienen autocontrol, buscan asumir responsabilidades, son creativas y se motivan con el reconocimiento. Provoca un estilo de liderazgo **democrático**.
 * **Teoría Z (William Ouchi)**: Modelo de inspiración japonesa centrado en el empleo a largo plazo/vitalicio, consenso grupal en las decisiones, responsabilidad colectiva, evaluación y promoción lentas y atención integral al empleado.
 
+  :::note[Matiz Tipo J vs. Teoría Z original de Ouchi]
+  Para el examen UNED memoriza estos rasgos tal como figuran en clase y manual; no obstante, por rigor (ver [Tema 2](/apuntes/01_semestre/04_gei_gestion_empresas/01_temario/tema-2-el-proceso-de-dirección-de-la-empresa)), estos principios corresponden en la obra original de Ouchi al modelo japonés puro (**Tipo J**), mientras que su **Teoría Z** para empresas occidentales combina decisiones por consenso con **responsabilidad individual**.
+  :::
+
 ### 5. La función de control
 
 Consiste en comparar el rendimiento real con lo planificado para corregir desviaciones negativas.

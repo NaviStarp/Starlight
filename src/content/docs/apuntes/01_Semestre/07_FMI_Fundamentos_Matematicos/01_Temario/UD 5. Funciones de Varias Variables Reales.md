@@ -138,7 +138,7 @@ $$
   * El gradiente $\nabla f(\mathbf{a})$ apunta siempre en la **dirección de máximo crecimiento** de la función.
 
 * **¿Cómo saber rápido si es diferenciable? (Teorema 14.1):**
-  Si todas las derivadas parciales existen y son **continuas** en un entorno de $\mathbf{a}$ (clase $C^1$), entonces es **diferenciable** (y por tanto también continua).
+  Si todas las derivadas parciales existen y son **continuas** en un entorno de $\mathbf{a}$ (clase $C^1$), entonces es **diferenciable** (y por tanto también continua). *(¡Cuidado!: en varias variables, la mera existencia de derivadas parciales —e incluso de todas las derivadas direccionales— **NO implica** continuidad ni diferenciabilidad.)*
 
 #### Regla de la Cadena (Proposición 14.4 — ¡sale muchísimo!)
 
@@ -229,12 +229,13 @@ Para buscar los máximos y mínimos relativos de $f$ en un conjunto abierto:
    $$
 
 2. **Paso 2 — Clasificar cada punto crítico $\mathbf{a}$ con $\nabla^2 f(\mathbf{a})$:**
-   En 2 variables, calcula $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
-   * **$\Delta_1 > 0$ y $\Delta_2 > 0$** (Def. positiva) $\implies$ **Mínimo local estricto**.
-   * **$\Delta_1 < 0$ y $\Delta_2 > 0$** (Def. negativa) $\implies$ **Máximo local estricto**.
-   * **$\Delta_2 < 0$** (Indefinida) $\implies$ **Punto de silla** (sube por unas direcciones y baja por otras).
-   * **$\Delta_2 = 0$** (Semidefinida o nula) $\implies$ **El criterio NO decide.**
-     * *Qué hacer entonces:* mira directamente el signo de $f(\mathbf{x}) - f(\mathbf{a})$ cerca de $\mathbf{a}$ o acércate a $\mathbf{a}$ por rectas/curvas sencillas que pasen por él (p. ej. $y=0$ o $y=x$ si $\mathbf{a}=(0,0)$): si cambia de signo, es **punto de silla**.
+   * **En $\mathbb{R}^k$ ($k \ge 3$):** clasifica $H = \nabla^2 f(\mathbf{a})$ con la tabla anterior (**DP** $\implies$ mínimo local estricto; **DN** $\implies$ máximo local estricto; **Indefinida** $\implies$ punto de silla; **Semidefinida o nula** $\implies$ no decide).
+   * **En 2 variables ($\mathbb{R}^2$)**, calcula $\Delta_1 = D_{11}f(\mathbf{a})$ y $\Delta_2 = \det \nabla^2 f(\mathbf{a}) = D_{11}D_{22} - (D_{12})^2$:
+     * **$\Delta_1 > 0$ y $\Delta_2 > 0$** (Def. positiva) $\implies$ **Mínimo local estricto**.
+     * **$\Delta_1 < 0$ y $\Delta_2 > 0$** (Def. negativa) $\implies$ **Máximo local estricto**.
+     * **$\Delta_2 < 0$** (Indefinida) $\implies$ **Punto de silla** (sube por unas direcciones y baja por otras).
+     * **$\Delta_2 = 0$** (Semidefinida o nula) $\implies$ **El criterio NO decide.**
+       * *Qué hacer entonces:* acercarte por rectas/curvas sencillas (p. ej. $y=0$ o $y=x$ si $\mathbf{a}=(0,0)$) sirve para probar **punto de silla** si $f(\mathbf{x}) - f(\mathbf{a})$ cambia de signo, pero **no basta** para probar extremo local (requiere demostrar signo constante en todo un entorno de $\mathbf{a}$).
 
 ### 15.4 Concavidad y Convexidad en varias variables
 

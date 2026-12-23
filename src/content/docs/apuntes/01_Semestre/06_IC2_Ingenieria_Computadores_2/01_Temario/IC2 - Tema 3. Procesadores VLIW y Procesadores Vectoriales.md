@@ -30,7 +30,7 @@ Los superescalares (Tema 2) pagan un coste altísimo en silicio por planificar e
 **Tema estrella de las convocatorias de Septiembre y muy frecuente en Febrero (Problema 2, 4 puntos):**
 
 * **VLIW (`2023_Septiembre`, `2024_Septiembre`, `2026_Septiembre`):** Conversión a código VLIW, **desenrollamiento de bucles**, **segmentación software** (prólogo/núcleo/epílogo), **planificación de trazas** (bloques básicos + DFC + movimiento), **operaciones con predicado**, **procesamiento especulativo**, cálculo de **OPC, ciclos totales, tamaño en memoria y % de espacio desaprovechado**.
-* **Vectoriales (`2022_Septiembre`, `2024_Junio-2`, `2025_Junio`, `2025_Junio-2`, `2025_Septiembre`, `2026_Junio`):** Análisis de dependencias y renombramiento, traducción de bucles a **código vectorial**, **bancos de memoria y _stride_** (n.º mínimo de bancos, conflictos de banco, gráficas síncrono/asíncrono, % ancho de banda, matrices por filas), y cálculo de **$T_{\text{arranque}}$, $T_{\text{elemento}}$, $T_n$, $R_n$** con **convoyes, encadenamiento y solapamiento entre convoyes**.
+* **Vectoriales (`2022_Septiembre`, `2024_Febrero-2`, `2025_Febrero`, `2025_Febrero-2`, `2025_Septiembre`, `2026_Febrero`):** Análisis de dependencias y renombramiento, traducción de bucles a **código vectorial**, **bancos de memoria y _stride_** (n.º mínimo de bancos, conflictos de banco, gráficas síncrono/asíncrono, % ancho de banda, matrices por filas), y cálculo de **$T_{\text{arranque}}$, $T_{\text{elemento}}$, $T_n$, $R_n$** con **convoyes, encadenamiento y solapamiento entre convoyes**.
 
 :::
 
@@ -299,7 +299,7 @@ Epílogo (5 ciclos, drena las 3 últimas iteraciones):
 
 ***
 
-### 7.2 Ejemplo Vectorial Bancos de Memoria (Parte II): `2025_Junio` y `2025_Septiembre` (VICTOR-1/2)
+### 7.2 Ejemplo Vectorial Bancos de Memoria (Parte II): `2025_Febrero` y `2025_Septiembre` (VICTOR-1/2)
 
 **Datos:** $T_a = 6$ ciclos, $T_{\text{elem}} = 1$ ciclo, ancho de banco = 8 bytes (1 palabra), direccionamiento por bytes.
 
@@ -324,7 +324,7 @@ Epílogo (5 ciclos, drena las 3 últimas iteraciones):
 
 ***
 
-### 7.3 Ejemplo Vectorial Convoyes y Solapamiento (Parte II): `2026_Junio` (Problema 2)
+### 7.3 Ejemplo Vectorial Convoyes y Solapamiento (Parte II): `2026_Febrero` (Problema 2)
 
 **Código original:**
 

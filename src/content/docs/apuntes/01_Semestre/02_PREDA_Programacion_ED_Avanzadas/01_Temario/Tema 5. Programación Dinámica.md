@@ -191,8 +191,14 @@ $$
 E(i, j) = \begin{cases} 0 & \text{si } i = j \\ \min_{i \le k < j}\{E(i, k) + E(k+1, j) + d_{i-1} d_k d_j\} & \text{si } i < j \end{cases}
 $$
 
-* **Tabla y orden de llenado:** `mult[1..N, 1..N]` (triangular superior). Diagonal principal a `0`, y relleno **por diagonales** `diag = 1..N-1` (`j = i + diag`). La solución está en `mult[1, N]`.
-* **Reconstrucción (`pos[1..N, 1..N]` + `EscribeParentizado`):** Guarda el punto de corte `k` óptimo en `pos[i, j]`; luego imprime recursivamente `(`, subcadena `i..k`, subcadena `k+1..j`, `)` en tiempo $O(N)$.
+* **Tabla y orden de llenado:** `mult[1..N, 1..N]` (o `m[1..N, 1..N]`, triangular superior). Diagonal principal a `0`, y relleno **por diagonales** `diag = 1..N-1` (`j = i + diag`). La solución está en `mult[1, N]`.
+* **Reconstrucción de la parentización óptima:**
+  * **Con tabla auxiliar `pos[1..N, 1..N]` (`EscribeParentizado`):** Guarda el punto de corte `k` óptimo en `pos[i, j]`; luego imprime recursivamente `(`, subcadena `i..k`, subcadena `k+1..j`, `)` en tiempo **$O(N)$**.
+  * **Sin tabla auxiliar (únicamente desde `m[i, j]` / `mult[i, j]`):** Dado un intervalo $[i, j]$ con $i < j$, basta buscar un corte $k \in [i, j - 1]$ que cumpla la igualdad de la recurrencia:
+    $$
+    m[i, j] = m[i, k] + m[k + 1, j] + d_{i-1} d_k d_j
+    $$
+    y reconstruir recursivamente sobre $[i, k]$ y $[k+1, j]$ *(coste de reconstrucción $O(N^2)$ en el peor caso, dominado igualmente por el $O(N^3)$ del llenado)*.
 * **Coste:** **$O(N^3)$** temporal y **$O(N^2)$** espacial.
 
 ***
@@ -261,20 +267,30 @@ donde $\delta(x_i, y_j) = 0$ si $x_i = y_j$, y $\delta(x_i, y_j) = 1$ si $x_i \n
   > *(Nota técnica)*: Es imprescindible comprobar explícitamente **`x_i = y_j`** para coincidencia y **`x_i <> y_j`** para sustitución; omitir esa comprobación introduce un bug si se evalúan las ramas en distinto orden o con costes generalizados.
 * **Coste:** **$O(nm)$** en tiempo y espacio.
 
+:::note[Otro clásico de examen de PD: Subsecuencia Común Más Larga (LCS)]
+Muy preguntado en test de PREDA (*¿qué esquema es más eficiente para hallar la subsecuencia común más larga entre dos cadenas $X[1..n]$ e $Y[1..m]$?* $\to$ **Programación Dinámica**). Comparte estructura de tabla $(n+1) \times (m+1)$ y coste **$O(nm)$** con la Distancia de edición:
+
+$$
+L(i, j) = \begin{cases} 0 & \text{si } i = 0 \text{ o } j = 0 \\ 1 + L(i-1, j-1) & \text{si } i, j > 0 \text{ y } x_i = y_j \\ \max\{L(i-1, j), \; L(i, j-1)\} & \text{si } i, j > 0 \text{ y } x_i \neq y_j \end{cases}
+$$
+
+:::
+
 ***
 
 ## 3. Tabla resumen del Tema 5
 
-| Problema                    | Dimensiones tabla           | Orden de llenado                              | Coste Tiempo |  Coste Espacio  |
-| :-------------------------- | :-------------------------- | :-------------------------------------------- | :----------: | :-------------: |
-| **Fibonacci**               | $0..n$ (o 2 vars.)          | Lineal $i = 2..n$                             |    $O(n)$    | $O(n)$ / $O(1)$ |
-| **Coef. binomiales**        | $(n+1) \times (k+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nk)$   |     $O(nk)$     |
-| **Devolución cambio**       | $N \times (C+1)$            | Columnas $\downarrow$ (o filas $\rightarrow$) | $\Theta(NC)$ |   $\Theta(NC)$  |
-| **Viaje por el río**        | $N \times N$ (triang. sup.) | **Por diagonales** ($d=1..N-1$)               |   $O(N^3)$   |     $O(N^2)$    |
-| **Mochila 0-1**             | $(n+1) \times (V+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nV)$   |     $O(nV)$     |
-| **Mult. matrices**          | $N \times N$ (triang. sup.) | **Por diagonales** ($d=1..N-1$)               |   $O(N^3)$   |     $O(N^2)$    |
-| **Floyd** (caminos mínimos) | $N \times N$                | Capas $k=1..N$ sobre misma matriz             |   $O(N^3)$   |     $O(N^2)$    |
-| **Distancia de edición**    | $(n+1) \times (m+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nm)$   |     $O(nm)$     |
+| Problema                               | Dimensiones tabla           | Orden de llenado                              | Coste Tiempo |  Coste Espacio  |
+| :------------------------------------- | :-------------------------- | :-------------------------------------------- | :----------: | :-------------: |
+| **Fibonacci**                          | $0..n$ (o 2 vars.)          | Lineal $i = 2..n$                             |    $O(n)$    | $O(n)$ / $O(1)$ |
+| **Coef. binomiales**                   | $(n+1) \times (k+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nk)$   |     $O(nk)$     |
+| **Devolución cambio**                  | $N \times (C+1)$            | Columnas $\downarrow$ (o filas $\rightarrow$) | $\Theta(NC)$ |   $\Theta(NC)$  |
+| **Viaje por el río**                   | $N \times N$ (triang. sup.) | **Por diagonales** ($d=1..N-1$)               |   $O(N^3)$   |     $O(N^2)$    |
+| **Mochila 0-1**                        | $(n+1) \times (V+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nV)$   |     $O(nV)$     |
+| **Mult. matrices**                     | $N \times N$ (triang. sup.) | **Por diagonales** ($d=1..N-1$)               |   $O(N^3)$   |     $O(N^2)$    |
+| **Floyd** (caminos mínimos)            | $N \times N$                | Capas $k=1..N$ sobre misma matriz             |   $O(N^3)$   |     $O(N^2)$    |
+| **Distancia de edición**               | $(n+1) \times (m+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nm)$   |     $O(nm)$     |
+| **Subsecuencia común más larga (LCS)** | $(n+1) \times (m+1)$        | Filas $\downarrow$, izq. $\rightarrow$ der.   |    $O(nm)$   |     $O(nm)$     |
 
 :::note[Claves de examen para el Tema 5]
 

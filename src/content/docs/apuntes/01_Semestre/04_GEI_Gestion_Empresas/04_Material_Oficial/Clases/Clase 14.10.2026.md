@@ -30,6 +30,10 @@ tags:
   * **Pequeña:** 10–49 trabajadores; volumen o balance entre $2$ y $10$ millones de €.
   * **Mediana:** 50–249 trabajadores; volumen de negocio entre $10$ y $50$ millones de €, o balance entre $10$ y $43$ millones de €.
   * **Grande:** $> 249$ trabajadores; volumen $> 50$ millones de € o balance $> 43$ millones de €.
+
+  :::note[Regla estricta de techos máximos (Recomendación 2003/361/CE)]
+  En la normativa europea oficial (ver [Tema 1](/apuntes/01_semestre/04_gei_gestion_empresas/01_temario/tema-1-empresa-y-empresario)), los umbrales financieros de pequeña y mediana empresa son **techos máximos** ($\le 10$, $\le 50$ y $\le 43\text{ M€}$), no intervalos acotados por abajo, y una empresa es **grande** si tiene $\ge 250$ trabajadores **o** si supera **simultáneamente** $> 50\text{ M€}$ de volumen de negocio **y** $> 43\text{ M€}$ de balance.
+  :::
 * **Otros criterios:**
   * **Sector:** Primario, secundario y terciario.
   * **Ámbito geográfico:** Local, provincial, regional, nacional e internacional.

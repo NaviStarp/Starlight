@@ -198,6 +198,8 @@ Para entender por qué a veces discrepan al elegir entre dos proyectos, visualiz
 
 * Al subir $k$, los flujos futuros valen menos y la curva baja hasta cortar el eje horizontal exactamente en $k = TIR$ (donde $VAN = 0$).
 
+* Cuando $k \to \infty$, el valor actual de todos los flujos futuros tiende a cero y la curva tiende a la **asíntota horizontal** $\lim_{k\to\infty} VAN(k) = -A$.
+
 * **Inversión simple** ($A > 0$ y todos $Q_t \ge 0$): para decidir aceptación o rechazo individual, el $VAN$ y la $TIR$ **siempre conducen a la misma decisión**.
 
 * **Proyectos mutuamente excluyentes (mismo riesgo)**:

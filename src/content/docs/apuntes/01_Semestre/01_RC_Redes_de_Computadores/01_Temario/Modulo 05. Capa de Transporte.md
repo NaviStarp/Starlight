@@ -56,6 +56,7 @@ No orientado a conexión, sin fiabilidad, sin orden, sin control de flujo ni de 
 ```
 
 * **Longitud Total:** bytes de **cabecera (8 B) + datos de aplicación**.
+* **Carga útil máxima de aplicación (UDP sobre IPv4 sin opciones):** $65535 - 20\text{ (IPv4)} - 8\text{ (UDP)} = \mathbf{65507\text{ B}}$.
 * **Eficiencia a nivel UDP:**
   $\eta_{\text{UDP}} = \frac{\text{Datos útiles}}{\text{Datos útiles} + 8}$
 * **Cómo decodificar un volcado hexadecimal UDP** (p. ej. `06 32 00 0A 00 1C E2 17`):
@@ -80,15 +81,17 @@ Orientado a conexión, **flujo continuo de bytes**, *full-duplex*, entrega fiabl
 #### A. Cabecera TCP (20 a 60 bytes)
 
 * Campos esenciales: **Puertos origen/destino** (2+2 B), **Número de secuencia `Seq`** (4 B), **Número de acuse `Ack`** (4 B, *acumulativo: indica el siguiente byte esperado*), **`HLEN`** (4 bits, palabras de 4 B; mín. `5` = 20 B), **Flags** (`URG`, `ACK`, `PSH`, `RST`, `SYN`, `FIN`), **Ventana `rwnd`** (2 B), **Checksum** (2 B, **obligatorio** con pseudocabecera, protocolo `6`) y **Puntero urgente** (2 B).
+* **Mapa compacto de bytes (cabecera TCP sin opciones, 20 B — volcados hexadecimales):**
+  * `Bytes 0–1`: Puerto origen · `Bytes 2–3`: Puerto destino · `Bytes 4–7`: `Seq` · `Bytes 8–11`: `Ack` · `Byte 12`: `HLEN` (4 b altos) + res. · `Byte 13`: Flags · **`Bytes 14–15`: `Window Size` (`rwnd`)** · `Bytes 16–17`: Checksum · `Bytes 18–19`: Urgent Pointer.
 * **Tamaño máximo de segmento (`MSS`):**
   $\text{MSS} = \text{MTU} - 20\text{ (IPv4)} - 20\text{ (TCP)} = \text{MTU} - 40$
   *(Para Ethernet con `MTU = 1500 B` sin opciones $\implies$ **`MSS = 1460 B`**).*
 
 :::note[Trampa estrella UNED — Numeración `ISN` y `Seq` del último segmento
 
-* **`SYN` y `FIN`** consumen **1 número de secuencia fantasma** cada uno.
+* **Inicio de conexión vs. conexión ya abierta:** al establecer la conexión, **`SYN` consume 1 número de secuencia fantasma** (igual que `FIN` al cerrar), de modo que el primer byte de datos empieza en **`ISN + 1`**. En cambio, en ejercicios de *envío de archivo en una conexión ya abierta* donde el enunciado da el `ISN` inicial de los datos, **NO se suma `+1`** y el primer byte de datos lleva directamente ese `ISN`.
 * En un segmento de datos, el **`Seq` es el número del PRIMER byte** de ese segmento (NO del último byte ni del tamaño total del archivo).
-* *Ejemplo `2026_Sep_A` P9:* archivo `6000 B`, `ISN = 5000`, `MSS = 1460 B` → 5 segmentos que empiezan en `5000`, `6460`, `7920`, `9380` y **`10840`** (160 bytes finales: `10840..10999`; próximo byte esperado = `11000`).
+* *Ejemplo `2026_Sep_A` P9 (conexión ya abierta):* archivo `6000 B`, `ISN = 5000`, `MSS = 1460 B` → 5 segmentos que empiezan en `5000`, `6460`, `7920`, `9380` y **`10840`** (160 bytes finales: `10840..10999`; próximo byte esperado = `11000`).
 
 :::
 
@@ -102,6 +105,7 @@ Orientado a conexión, **flujo continuo de bytes**, *full-duplex*, entrega fiabl
 * **Estimación adaptativa de RTT/RTO (Jacobson):**
   $RTT_S = (1-\alpha)\,RTT_S + \alpha\,RTT_M, \qquad RTT_D = (1-\beta)\,RTT_D + \beta\,|RTT_S - RTT_M|, \qquad RTO = RTT_S + 4\,RTT_D$
   *(Valores típicos: $\alpha = 1/8$, $\beta = 1/4$).*
+* **Algoritmo de Karn:** **no muestrear $RTT_M$ en segmentos retransmitidos** (evita la ambigüedad de no saber si el ACK corresponde al envío original o a la retransmisión) y aplicar *backoff* exponencial duplicando $RTO$ tras cada retransmisión.
 
 #### D. Control de congestión TCP (AIMD: Tahoe vs. Reno)
 

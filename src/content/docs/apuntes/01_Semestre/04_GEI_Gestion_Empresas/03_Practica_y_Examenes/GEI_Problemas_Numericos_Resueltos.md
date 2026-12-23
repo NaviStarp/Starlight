@@ -1,5 +1,5 @@
 ---
-title: 16 Problemas Numéricos Resueltos — Gestión de Empresas Informáticas (GEI)
+title: 19 Problemas Numéricos Resueltos — Gestión de Empresas Informáticas (GEI)
 editUrl: false
 head:
   - tag: link
@@ -14,7 +14,7 @@ tags:
   - examen
 ---
 
-# 📝 16 Problemas Numéricos Resueltos Tipo Test (GEI)
+# 📝 19 Problemas Numéricos Resueltos Tipo Test (GEI)
 
 > 🗺️ [MOC](/apuntes/01_semestre/04_gei_gestion_empresas/00_moc_gei) · ⚡ [Guía Rápida](/apuntes/01_semestre/04_gei_gestion_empresas/02_repaso_y_chuletas/gei_guia_rapida_examen) · *(Sin formulario en examen; usa calculadora no programable).*
 
@@ -30,7 +30,7 @@ Matriz de pagos para el jugador A (filas): `[(4, 2, 6), (1, 0, 5), (3, 1, 2)]`.
 * Máximos por columna (`minimax`): `4`, **`2`**, `6` $\implies \min = \mathbf{2}$ (col. 2).
 * Como $\text{maximin} = \text{minimax} = \mathbf{2}$: existe **punto de silla en `(1, 2)`**, valor del juego = **2**.
 
-### P2 · Teorema de Bayes y Normal
+### P2 · Teorema de Bayes
 
 Dos máquinas: $M_1$ produce 60% (3% defect.), $M_2$ produce 40% (5% defect.). Se elige una pieza defectuosa ($D$):
 $P(M_2 \mid D) = \frac{0{,}40\cdot 0{,}05}{0{,}60\cdot 0{,}03 + 0{,}40\cdot 0{,}05} = \frac{0{,}020}{0{,}018 + 0{,}020} = \frac{0{,}020}{0{,}038} \approx \mathbf{52{,}63\%}$
@@ -153,3 +153,42 @@ Grupo 1: `[10, 12, 14]` ($\bar y_1 = 12$); Grupo 2: `[16, 18, 20]` ($\bar y_2 = 
 * **Audiencia neta** ($n_1=400, n_2=350, n_3=300, n_{12}=120, n_{13}=100, n_{23}=80, n_{123}=40$):
   $n = 400+350+300 - 120 - 100 - 80 + 40 = \mathbf{790}$
 * **OPR** ($P = 80$, $R = 100$, $O = 100$; como $P < R$): $OPR = 60\cdot \dfrac{80 + 100}{100} = \mathbf{108\%}$.
+
+***
+
+## Bloque V · Arquetipos Clave Adicionales de Examen (Temas 6, 12 y 13)
+
+### P17 · Fondo de Maniobra mínimo — Modelo sintético (Tema 6)
+
+Una empresa tiene un período medio de maduración $PM = 45\text{ días}$ y los siguientes gastos diarios y plazos medios de pago:
+
+* Materias primas: $s = 200\text{ u./día}$ a $p_s = 5\text{ €/u.}$ ($1\,000\text{ €/día}$), pago a $x_s = 30\text{ días}$.
+* Mano de obra: $m = 50\text{ h/día}$ a $p_m = 20\text{ €/h}$ ($1\,000\text{ €/día}$), pago a $x_m = 15\text{ días}$.
+* Gastos generales: $g\,p_g = 400\text{ €/día}$, pago a $x_g = 20\text{ días}$.
+
+Aplicando $FM = \sum (\text{gasto diario}_i)\cdot(PM - x_i)$:
+$FM = 1\,000(45 - 30) + 1\,000(45 - 15) + 400(45 - 20) = 15\,000 + 30\,000 + 10\,000 = \mathbf{55\,000\,€}$
+*(Comprobación: $A_C = 2\,400 \cdot 45 = 108\,000\,€$, $P_C = 1\,000\cdot 30 + 1\,000\cdot 15 + 400\cdot 20 = 53\,000\,€ \implies FM = 108\,000 - 53\,000 = 55\,000\,€$).*
+
+### P18 · Reparto territorial óptimo del presupuesto de marketing (Tema 12)
+
+Presupuesto total $E = 16\text{ u.m.}$ a repartir entre dos territorios ($E_A + E_B = 16$) con funciones de demanda:
+$q_A(E_A) = 50 + 14 E_A - 0{,}5 E_A^2, \qquad q_B(E_B) = 60 + 10 E_B - 0{,}5 E_B^2$
+
+* Igualamos las productividades marginales ($\dfrac{dq_A}{dE_A} = \dfrac{dq_B}{dE_B}$):
+  $14 - E_A = 10 - E_B \implies E_A - E_B = 4$
+* Resolviendo con $E_A + E_B = 16$: $2E_A = 20 \implies \mathbf{E_A = 10\text{ u.m.}},\; \mathbf{E_B = 6\text{ u.m.}}$ *(segundas derivadas $-1 < 0 \Rightarrow$ máximo)*.
+* Demanda máxima total:
+  $q_A(10) = 50 + 140 - 50 = 140, \qquad q_B(6) = 60 + 60 - 18 = 102 \implies q_{\text{total}} = \mathbf{242\text{ uds.}}$
+
+### P19 · Segmentación por método de Belson (Tema 13)
+
+Muestra de $N = 1\,000$ personas con $200$ consumidores de una marca (**media global $= 20\%$**). Se comparan dos criterios:
+
+* **Edad:** Jóvenes ($N=400, E=110 \to 27{,}5\% > 20\%$), Adultos ($N=350, E=60 \to 17{,}14\% < 20\%$), Mayores ($N=250, E=30 \to 12{,}0\% < 20\%$).
+  * Agrupación dicotómica: Grupo $>20\%$ (Jóvenes: $N_1 = 400, E_1 = 110, T_1 = 400\cdot 0{,}20 = 80$) vs. Grupo $<20\%$ (Adultos+Mayores: $N_2 = 600, E_2 = 90, T_2 = 600\cdot 0{,}20 = 120$).
+  * Discrepancia Belson: $\lvert E_1 - T_1 \rvert = \lvert 110 - 80 \rvert = 30 \implies \sum \lvert E_i - T_i \rvert = 30 + 30 = \mathbf{60}$.
+* **Nivel de ingresos:** Alto ($N=300, E=90 \to 30{,}0\% > 20\%$), Medio ($N=450, E=95 \to 21{,}11\% > 20\%$), Bajo ($N=250, E=15 \to 6{,}0\% < 20\%$).
+  * Agrupación dicotómica: Grupo $>20\%$ (Alto+Medio: $N_1 = 750, E_1 = 185, T_1 = 750\cdot 0{,}20 = 150$) vs. Grupo $<20\%$ (Bajo: $N_2 = 250, E_2 = 15, T_2 = 250\cdot 0{,}20 = 50$).
+  * Discrepancia Belson: $\lvert E_1 - T_1 \rvert = \lvert 185 - 150 \rvert = 35 \implies \sum \lvert E_i - T_i \rvert = 35 + 35 = \mathbf{70}$.
+* **Conclusión:** Como $70 > 60$ (o $35 > 30$), el **nivel de ingresos** es el criterio de segmentación preferible según Belson.

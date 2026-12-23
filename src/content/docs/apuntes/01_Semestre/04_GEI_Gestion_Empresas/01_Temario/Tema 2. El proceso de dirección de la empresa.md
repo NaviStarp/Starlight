@@ -112,6 +112,8 @@ Las organizaciones se clasifican según la naturaleza de las **relaciones de aut
 
 ### 4.1 Liderazgo
 
+Desde la irrupción de la dimensión cultural como factor clave del éxito empresarial, el **liderazgo** ha pasado a considerarse el **elemento básico en la construcción de la cultura empresarial**.
+
 * **Teorías sobre el liderazgo**:
   * Como proceso de incidencia social.
   * Como elemento vinculado a la motivación.

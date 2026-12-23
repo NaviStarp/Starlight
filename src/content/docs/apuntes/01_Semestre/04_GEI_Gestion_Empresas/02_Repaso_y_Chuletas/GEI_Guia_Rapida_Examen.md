@@ -55,15 +55,15 @@ Test de **20 preguntas** (4 opciones, hoja óptica; \~50% teoría, \~50% problem
 * **Holguras PERT** (actividad $i \xrightarrow{d_{ij}} j$):
 
   $$
-  H_T = L_j - E_i - d_{ij} \qquad H_L = E_j - E_i - d_{ij} \qquad H_I = E_j - L_i - d_{ij}
+  H_T = L_j - E_i - d_{ij} \qquad H_L = E_j - E_i - d_{ij} \qquad H_I = E_j - L_i - d_{ij} = H_T - O_i - O_j
   $$
 
-  *(Si $E_j - L_i - d_{ij} < 0$, suele truncarse a $0$: $H_I = \max(0, E_j - L_i - d_{ij})$).* En actividades críticas: $H_T = H_L = H_I = 0$ y oscilación de nudos $L_i - E_i = 0$.
+  *(Usando las oscilaciones $O_i = L_i - E_i$ y $O_j = L_j - E_j$, de modo que $L_i = E_i + O_i$ y $E_j = L_j - O_j$. Si $E_j - L_i - d_{ij} < 0$, suele truncarse a $0$: $H_I = \max(0, E_j - L_i - d_{ij})$).* En actividades críticas: $H_T = H_L = H_I = 0$ y oscilación de nudos $L_i - E_i = 0$.
 
 * **PERT incertidumbre (Beta)**:
 
   $$
-  E = \frac{t_o + 4t_n + t_p}{6}, \qquad \sigma^2 = \frac{(t_p - t_o)^2}{36}, \qquad \sigma^2_{\text{proy}} = \sum_{k \in \text{camino cr\'itico}} \sigma^2_k
+  E = \frac{t_o + 4t_n + t_p}{6}, \qquad \sigma^2 = \frac{(t_p - t_o)^2}{36}, \qquad \sigma^2_{\text{proy}} = \sum_{k \in \text{camino crítico}} \sigma^2_k
   $$
 
 * **PERT-coste**: $\text{Coeficiente de costes} = \dfrac{c_e - c_n}{t_n - t_e}$.
@@ -77,16 +77,18 @@ Test de **20 preguntas** (4 opciones, hoja óptica; \~50% teoría, \~50% problem
 * $A = D + K = A_F + A_C$, $P = C_P + P_C$, $FR = A_C - P_C = C_P - A_F$.
 * $BN = BE - D\cdot i$, $BL = (1-t)BN$.
 * $RE = \dfrac{BE}{A} = \dfrac{BE}{V}\cdot \dfrac{V}{A}$ $\quad|\quad$ $RF = \dfrac{BN}{K} = RE + (RE - i)\dfrac{D}{K}$ $\quad|\quad$ $RF_D = (1-t)RF$ *(apalancamiento $>0$ si $RE>i$)*.
+* **Rentabilidad por dividendos** (coeficiente de reparto $b$ sobre $BL$): $\dfrac{\text{Dividendos}}{K} = \dfrac{b(1-t)BN}{K} = b\cdot RF_D$.
 * **Ratios c/p**: Liquidez $= A_C/P_C$, Tesorería inmediata $= T/P_C$, Tesorería ordinaria $= (T+R)/P_C$.
 * **Ratios l/p y apalancamiento**: Garantía $= A/D$, Financiación inmovilizado $= C_P/A_F$, Endeudamiento total $= D/K$.
 
-### Período Medio de Maduración y Punto Muerto
+### Período Medio de Maduración, Fondo de Maniobra mínimo y Punto Muerto
 
 $$
 PM = PM_a + PM_c + PM_v + PM_e = 365\left(\frac{a}{A} + \frac{c}{C} + \frac{v}{V} + \frac{e}{E}\right), \qquad PMF = PM - PM_p = PM - 365\frac{p}{P}
 $$
 
-* **Punto muerto**: en uds. $X = \dfrac{C_F}{p - c_v}$; en u.m. $X_{\text{u.m.}} = \dfrac{C_F}{1 - c_v/p}$ (margen seguridad $= V_{\text{prev}} - X$).
+* **Fondo de Maniobra mínimo (modelo sintético)**: $FM = \sum (\text{gasto diario}_i)\cdot(PM - x_i) = s\,p_s(PM - x_s) + m\,p_m(PM - x_m) + g\,p_g(PM - x_g)$.
+* **Punto muerto** *(existe si $p > c_v$)*: en uds. $X = \dfrac{C_F}{p - c_v}$; en u.m. $X_{\text{u.m.}} = \dfrac{C_F}{1 - c_v/p}$ (margen seguridad $= V_{\text{prev}} - X$).
 
 ### Inversiones ($VAN$ y $TIR$)
 
@@ -100,10 +102,11 @@ $$
 ### Fuentes de financiación y $WACC$
 
 * **Préstamos:** americano (solo intereses $A\cdot i$, principal al final) · **francés (cuota constante):** $Q = A\dfrac{i}{1-(1+i)^{-n}}$.
+  * **Subanual desde TAE ($m$ cuotas/año):** $i_m = (1+\text{TAE})^{1/m} - 1$, $N = mn$, $Q = A\dfrac{i_m}{1-(1+i_m)^{-N}}$; desglose cuota $t$: intereses $I_t = C_{t-1}\,i_m$, amortización $A_t = Q - I_t$, capital vivo $C_t = C_{t-1} - A_t$.
 * **Inflación en deuda:** $k_R = \dfrac{k_A - g}{1 + g}$.
 * **Efecto fiscal deuda**: $k_i' = k_i(1 - t)$.
 * **Crédito comercial** (descuento $s$, aplazamiento $D$ días): $h = \dfrac{s}{1-s}$, $h' = h(1-t)$, **tasa anual correcta**: $k_c = (1+h)^{360/D} - 1$ *(tras impuestos: $k_c' = (1+h')^{360/D} - 1$)*.
-* **Acciones (dividendo constante)**: $P_e = \dfrac{d}{k_e} \implies k_e = \dfrac{d}{P_e}$. (Retener beneficios si $r \ge k_e$).
+* **Acciones:** dividendo constante $P_e = \dfrac{d}{k_e} \implies k_e = \dfrac{d}{P_e}$ · **Gordon-Shapiro** (dividendos crecientes a tasa $g < k_e$): $P_0 = \dfrac{d_1}{k_e - g} \implies k_e = \dfrac{d_1}{P_0} + g$, $P_1 = P_0(1+g)$. (Retener beneficios si $r \ge k_e$).
 * **WACC**:
 
   $$
@@ -116,7 +119,7 @@ $$
 
 * **Producir vs. comprar**: producir si $C_F + c_v\cdot P < p\cdot P$.
 * **Desviaciones en costes**: $DE = (f_r - f_s)F_r$, $DQ = (x_r - x_s)P_r f_s$.
-* **Productividad global (a precios constantes)**: $IPG = \dfrac{\bar{P}_1}{\bar{P}_0}$, $TPG = IPG - 1$. **Laspeyres:** $IL_P = \dfrac{\sum p_1 q_0}{\sum p_0 q_0}$, $IL_F = \dfrac{\sum p_0 q_1}{\sum p_0 q_0}$.
+* **Productividad global (a precios constantes)**: $IPG = \dfrac{\bar{P}_1}{\bar{P}_0} = \dfrac{IL_P}{IL_F}$, $TPG = IPG - 1$. **Laspeyres:** $IL_P = \dfrac{\sum p_0 P_1}{\sum p_0 P_0}$, $IL_F = \dfrac{\sum f_0 F_1}{\sum f_0 F_0}$.
 * **VANC (equipos)**: $VANC_i = VAN_i \dfrac{(1+k)^n}{(1+k)^n - 1}$. **Renta anual equivalente**: $VAN_i = Q'_i a_{n\rceil k}$. **Vida óptima:** $\max_t \dfrac{V_t - VAR_t}{(1+k)^t}$.
 * **Amortización** ($M = V_0 - V_r$):
   * Lineal: $A = M/n$.
@@ -137,14 +140,17 @@ $$
 
 ## 4. Marketing (Temas 12–14)
 
-* **Elasticidades y óptimo c/p** ($l_p > 1$): $p_{\text{opt}} = \dfrac{l_p}{l_p-1}c_v$, $F_{\text{opt}} = (p-c_v)q l_F$, $A_{\text{opt}} = (p-c_v)q l_A$.
+* **Elasticidades y óptimo c/p** ($l_p > 1$): $p_{\text{opt}} = \dfrac{l_p}{l_p-1}c_v$, $F_{\text{opt}} = (p-c_v)q l_F$, $A_{\text{opt}} = (p-c_v)q l_A$ *(optimización simultánea de $(p, A, F)$ resolviendo $\frac{\partial B}{\partial p} = \frac{\partial B}{\partial A} = \frac{\partial B}{\partial F} = 0$)*.
+* **Reparto territorial óptimo** ($E_A + E_B = E$): igualar productividades marginales $\dfrac{dq_A}{dE_A} = \dfrac{dq_B}{dE_B}$.
 * **Desviaciones presupuesto comercial**: $DT = DM + DQ = \big[q_r(p_r-p_s) + q_r(c_{vs}-c_{vr})\big] + \big[m_s Q_r(t_r-t_s) + m_s t_s(Q_r-Q_s)\big]$.
 * **Regresión lineal simple:** $\beta = \dfrac{\text{Cov}(X,Y)}{\text{Var}(X)}$, $\alpha = \bar y - \beta\bar x$, $\rho = \pm\sqrt{R^2}$.
 * **Cadenas de Markov**: $Q(1) = P(0)M$; estado estacionario $L = LM$ con $\sum \lambda_i = 1$.
 * **Afijación muestral**: Proporcional $n_i = \frac{n}{N}N_i$; Igual $n_i = \frac{n}{m}$; Óptima $n_i \propto N_i S_i$; Óptima con costes $n_i \propto \frac{N_i S_i}{\sqrt{C_i}}$.
 * **Segmentación**: **Belson** $\max \sum |E_i - T_i|$ · **$\chi^2$** $\max \sum \frac{(E_i-T_i)^2}{T_i}$ · **Varianza** $D_{1-2} = \frac{N_1 N_2}{N}(\bar{y}_1-\bar{y}_2)^2$.
 * **ANOVA:** $D_T = \sum\sum(y_{ij}-\bar y)^2$, $D_f = \sum n_i(\bar y_i-\bar y)^2$, $D_r = \sum\sum(y_{ij}-\bar y_i)^2$; $F = \frac{D_f/(m-1)}{D_r/(N-m)}$.
+* **Posicionamiento (distancia euclídea a posición ideal $x^*$)**: $d = \sqrt{\sum (x_i - x_i^*)^2}$ *(preferible cuanto menor $d$)*.
 * **Precios**: técnico $= c_v + C_F/q$ · mínimo $= c_v$ · $p = c_v(1+s) \Rightarrow s \ge \frac{C_F}{c_v q}$ · Discriminación: $p_i(1-\frac{1}{e_i}) = c'$ *(mayor precio donde menor elasticidad)*.
+* **Cadena de $m$ intermediarios** (margen $s$ sobre precio de adquisición): $P_{\text{final}} = P_0(1+s)^m$.
 * **Audiencia neta (3 soportes)**: $n = n_1+n_2+n_3 - n_{12}-n_{13}-n_{23}+n_{123}$; Penetración $P = n/N$.
 * **OPR vendedores**: $120\frac{P}{O}$ si $P=R$; $60\frac{P+R}{O}$ si $P<R$; $60\frac{3R-P}{O}$ si $P>R$.
 * **Momento de inercia territorial**: $I_j = \sum_{i=1}^{N_j} V_i D_{ih}^2$ ($V_i$: ventas cliente $i$; $N_j$: n.º clientes en territorio $j$; $D_{ih}$: distancia a base $h$; menor = más compacto).

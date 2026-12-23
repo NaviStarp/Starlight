@@ -88,7 +88,7 @@ Ambas transmiten $N = 48\ \text{Mbps}$ con el mismo $d$ (supongamos $d = 0{,}5$ 
   10000000  XOR 1101 (pos 1) -> 01010000
   1010000   XOR 1101 (pos 2) -> 0111000
   111000    XOR 1101 (pos 3) -> 001100
-  1100      XOR 1101 (pos 6) -> 0001  -> resto (3 bits) = 001
+  1100      XOR 1101 (pos 5) -> 0001  -> resto (3 bits) = 001
   ```
   * Trama transmitida: **`100100001`**.
   * En receptor, al dividir `100100001` entre `1101` (XOR), el resto es **`000`** $\implies$ trama válida.
@@ -144,7 +144,9 @@ $L_{\min} = 2 \cdot T_{\text{prop}} \cdot R = 2 \cdot (80\times 10^{-6}) \cdot (
 ### E15 · Cabecera IPv4 (`HLEN`) y Fragmentación *\[reales 2025 Feb A / 2026 Sep A]*
 
 * `HLEN = 0001` (`2025 Feb A`): $1 \times 4 = 4\ \text{B} < 20\ \text{B} \implies$ **paquete corrupto**.
+
 * `HLEN = 1010` (`2026 Sep A`): $10 \times 4 = 40\ \text{B}$ totales $\implies 40 - 20 = \mathbf{20\text{ B de opciones}}$.
+
 * **Fragmentar datagrama de `4000 B` (20 B cabecera + `3980 B` datos) sobre `MTU = 1500 B`:**
   Payload máx. $= 1500 - 20 = 1480\ \text{B}$ (múltiplo de 8 exacto):
 
@@ -153,6 +155,11 @@ $L_{\min} = 2 \cdot T_{\text{prop}} \cdot R = 2 \cdot (80\times 10^{-6}) \cdot (
   |   **1**   |   `0 – 1479` (1480 B)  |       1500      | **`1`** |         **`0`**        |
   |   **2**   | `1480 – 2959` (1480 B) |       1500      | **`1`** |        **`185`**       |
   |   **3**   | `2960 – 3979` (1020 B) |       1040      | **`0`** |        **`370`**       |
+
+* **Caso trampa (`MTU - 20` no múltiplo de 8) — Mini-ejemplo con `MTU = 1000 B`:** para un datagrama de `2500 B` (20 B cab. + `2480 B` datos), $\text{MTU} - 20 = 980\ \text{B}$ **no** es divisible por 8 ($980/8 = 122{,}5$), así que se **trunca al mayor múltiplo de 8 $\implies 976\ \text{B}$** ($976/8 = 122$):
+  * Frag. 1: `0–975` (`976 B`, total `996 B`, `MF = 1`, **`Offset = 0`**).
+  * Frag. 2: `976–1951` (`976 B`, total `996 B`, `MF = 1`, **`Offset = 122`**).
+  * Frag. 3: `1952–2479` (`528 B`, total `548 B`, `MF = 0`, **`Offset = 244`**).
 
 ### E16 · Dijkstra, Bellman-Ford y abreviación IPv6
 
@@ -188,6 +195,7 @@ Archivo de `6000 B`, `ISN = 5000`, `MTU = 1500 B` sin opciones:
    * Seg. 4 (1460 B): `Seq = 9380` (bytes `9380..10839`)
    * **Seg. 5 (160 B): `Seq = 10840`** (bytes `10840..10999`; siguiente esperado = `11000`).
 3. En `2026 Sep A` P9 las opciones A/B/C eran `10999`, `11000` y `10960` $\implies$ **respuesta correcta: D) Ninguna de las otras opciones**.
+4. **¡Ojo con el `ISN` según el enunciado!** Aquí el archivo se envía sobre una **conexión ya abierta**, por lo que `5000` es directamente el `Seq` del **1.er byte de datos** (sin `+1`). Si el problema incluyera el **inicio de conexión (`SYN` en `Seq = 5000`)**, ese `SYN` consumiría `+1` número de secuencia y el primer byte de datos empezaría en **`5001`** (desplazando todos los `Seq` en `+1`).
 
 ### E19 · Control de congestión TCP (Tahoe vs. Reno)
 

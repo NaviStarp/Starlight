@@ -25,7 +25,7 @@ tags:
   * **Ej. 1 (Álgebra básica — 2.5 o 3 ptos):** Operaciones internas, Gauss-Jordan ($\text{red}(A)$ y matriz de paso $P$ como producto de elementales), sistemas lineales y $\ker A$, cambios de base $M_{A \to B}$.
   * **Ej. 2 (Espacios vectoriales y Aplicaciones — 2 o 2.5 ptos):** Matriz asociada $M(F; A, B)$ (en $\mathbb{R}^n, \mathcal{P}_n, \mathcal{M}_2$), $\ker F$ / $\text{Im}\, F$ (paramétricas e implícitas), o **diagonalización** ($D, B$ y $C^k = B D^k B^{-1}$).
   * **Ej. 3 (Cálculo 1D o Varias Variables — 2 ptos, elegir 1 de 2 apartados):** En 2024–2026 el apartado 3(i) suele ser Cálculo 1D (monotonía, extremos, Taylor 1D, función inversa, integrales 1D o derivada de integral) y el **3(ii) suele ser Varias Variables (UD 5)** (jacobiana, Taylor 2D/3D, derivada de integral en $(x,y)$). *(Excepcionalmente, p. ej. Septiembre 2024 Modelo A, los bloques de Ej. 2 y Ej. 3 se intercambiaron).*
-  * **Ej. 4 (Varias variables e Integrales dobles — 2 ptos, suele dar a elegir 1 de 2 apartados):** Derivada direccional / jacobiana (regla de la cadena) / plano tangente / Hessiana / Taylor de orden 2 / extremos en $\mathbb{R}^2$, o **integral doble** (triángulo Tipo I/II o cambio a polares).
+  * **Ej. 4 (Varias variables e Integrales dobles — 2 ptos, da a elegir 1 de 2 apartados):** Derivada direccional / jacobiana (regla de la cadena) / plano tangente / Hessiana / Taylor de orden 2 / extremos en $\mathbb{R}^2$, o **integral doble** (triángulo Tipo I/II o cambio a polares).
 
 :::
 
@@ -121,7 +121,8 @@ tags:
   * $\Delta_1 > 0,\ \Delta_2 > 0 \implies$ **Mínimo local estricto** (Hessiana def. pos.).
   * $\Delta_1 < 0,\ \Delta_2 > 0 \implies$ **Máximo local estricto** (Hessiana def. neg.).
   * $\Delta_2 < 0 \implies$ **Punto de silla** (Hessiana indefinida).
-  * $\Delta_2 = 0 \implies$ **No decide** (estudiar directamente $\Delta f$ por trayectorias).
+  * $\Delta_2 = 0 \implies$ **No decide** (evaluar $\Delta f$ sobre trayectorias prueba **punto de silla** si cambia de signo, pero **no** basta para probar extremo local: se exige signo constante de $\Delta f$ en un entorno).
+    *(En $\mathbb{R}^k$, $k \ge 3$: Hessiana DP $\to$ mínimo, DN $\to$ máximo, indefinida $\to$ silla, semidefinida/nula $\to$ no decide.)*
 
 ***
 

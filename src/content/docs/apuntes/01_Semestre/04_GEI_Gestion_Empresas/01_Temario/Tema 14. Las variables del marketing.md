@@ -42,7 +42,11 @@ Es la variable que compromete a la empresa más a largo plazo. Un producto puede
 * **Producto ampliado**: el bien físico más el conjunto de servicios que lo acompañan (garantía, instalación, soporte postventa).
 * **Producto genérico**: la esperanza de obtener un beneficio (satisfacer una necesidad o deseo).
 
-Un **producto diferenciado** es el percibido como distinto por el consumidor (a veces basta el envase y la marca para lograrlo). La **posición de marca** es el lugar que ocupa una marca en la mente del consumidor frente a sus competidoras según los atributos percibidos.
+Un **producto diferenciado** es el percibido como distinto por el consumidor (a veces basta el envase y la marca para lograrlo). La **posición de marca** es el lugar que ocupa una marca en la mente del consumidor frente a sus competidoras según los atributos percibidos; cuantitativamente, la proximidad de una marca con coordenadas $(x_1, \dots, x_n)$ a la **posición ideal** del consumidor $(x_1^*, \dots, x_n^*)$ se mide mediante la **distancia euclídea** (preferible cuanto menor sea $d$):
+
+$$
+d = \sqrt{\sum_{i=1}^{n} (x_i - x_i^*)^2}
+$$
 
 ### 1.1 Ciclo de vida del producto
 
@@ -180,7 +184,14 @@ Supone contacto directo vendedor-comprador y resulta clave especialmente en **me
 
 Dirige físicamente el producto desde la fábrica hasta el consumidor final, creando **utilidad de lugar y de tiempo** (ver [Tema 11](/apuntes/01_semestre/04_gei_gestion_empresas/01_temario/tema-11-la-logística) para la logística física).
 
+* **Precio final en una cadena de intermediarios**: si un producto sale de fábrica al precio $P_0$ y atraviesa un canal con $m$ intermediarios en cadena, cada uno de los cuales aplica un margen porcentual $s$ sobre su precio de adquisición, el precio que paga el consumidor final es:
+
+  $$
+  P_{\text{final}} = P_0 (1 + s)^m
+  $$
+
 * **Tipos de intermediarios**: **mayoristas** (de servicio completo vs. de contado / función limitada), **minoristas o detallistas** y **semimayoristas**.
+
 * **Funciones de los intermediarios**:
   1. Reducción del número de intercambios.
   2. Economicidad (menores costes de distribución).
@@ -189,7 +200,9 @@ Dirige físicamente el producto desde la fábrica hasta el consumidor final, cre
   5. Especialización.
   6. Comunicación y promoción.
   7. Financiación (asumen inventarios y pagos).
+
 * **Criterios de selección de canal**: control del canal, eficacia/eficiencia económica y jerarquización de funciones frente a objetivos y medios.
+
 * **Conflictos y poder en el canal**:
   * **Poder coercitivo** (basado en penalizaciones y amenazas) $\Rightarrow$ **aumenta los conflictos**.
   * **Poder no coercitivo** (compensación económica, reconocimiento, experiencia, poder legítimo) $\Rightarrow$ **reduce los conflictos**.

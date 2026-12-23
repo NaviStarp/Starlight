@@ -53,8 +53,8 @@ tags:
 | Integral                                  | Primitiva ($+ C$)                                |
 | :---------------------------------------- | :----------------------------------------------- |
 | $\int x^n\,dx$ ($n \neq -1$)              | $\dfrac{x^{n+1}}{n+1}$                           |
-| $\int \dfrac{1}{x}\,dx$                   | \$\ln                                            | x | \$ |
-| $\int \dfrac{u'}{u}\,dx$                  | \$\ln                                            | u | \$ |
+| $\int \dfrac{1}{x}\,dx$                   | $\ln\lvert x\rvert$                              |
+| $\int \dfrac{u'}{u}\,dx$                  | $\ln\lvert u\rvert$                              |
 | $\int u' u^n\,dx$ ($n \neq -1$)           | $\dfrac{u^{n+1}}{n+1}$                           |
 | $\int e^{ax}\,dx$ ($a \neq 0$)            | $\dfrac{1}{a} e^{ax}$                            |
 | $\int a^x\,dx$ ($a > 0, a \neq 1$)        | $\dfrac{a^x}{\ln a}$                             |
@@ -67,19 +67,19 @@ tags:
 | $\int \dfrac{u'}{\sqrt{u}}\,dx$           | $2\sqrt{u}$                                      |
 
 * **Por partes:** $\displaystyle\int u\,dv = uv - \int v\,du$. Orden para elegir $u$ (**ALPES**): **A**rcos, **L**ogaritmos, **P**olinomios, **E**xponenciales, **S**eno/Coseno.
-* **Racional $\frac{P}{Q}$:** si $\deg P \ge \deg Q$, divide antes. Factor cuadrático irreducible $\frac{Mx+N}{a^2+x^2}$ se separa en $\frac{M}{2}\frac{2x}{a^2+x^2}$ ($\ln$) $+$ $\frac{N}{a^2+x^2}$ ($\arctan$).
+* **Racional $\frac{P}{Q}$:** si $\deg P \ge \deg Q$, divide antes. Factor cuadrático irreducible $\frac{Mx+N}{a^2+x^2}$ se separa en $\frac{M}{2}\frac{2x}{a^2+x^2}$ ($\ln$) $+$ $\frac{N}{a^2+x^2}$ ($\arctan$). Si el denominador es $ax^2 + bx + c$ con $b \neq 0$, tras ajustar el término $2ax + b$ para el $\ln$, **completa el cuadrado** $a\!\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right)$ para llegar al $\arctan$.
 
 ***
 
 ## 3. Logaritmos y Exponenciales
 
-| Expresión   |     Valor     | Propiedad clave                                  |
-| :---------- | :-----------: | :----------------------------------------------- |
-| $\ln(1)$    |      $0$      | $\ln(ab) = \ln a + \ln b$                        |
-| $\ln(e)$    |      $1$      | $\ln(a/b) = \ln a - \ln b$                       |
-| $\ln(e^k)$  |      $k$      | $\ln(x^k) = k\ln x$ ($x > 0$); \$\ln(x^2) = 2\ln | x | \$ |
-| $e^0$       |      $1$      | $e^{a+b} = e^a e^b$, $\ e^{-a} = 1/e^a$          |
-| $e^{\ln k}$ | $k$ ($k > 0$) | $a^b = e^{b\ln a}$ ($a > 0$)                     |
+| Expresión   |     Valor     | Propiedad clave                                                |
+| :---------- | :-----------: | :------------------------------------------------------------- |
+| $\ln(1)$    |      $0$      | $\ln(ab) = \ln a + \ln b$                                      |
+| $\ln(e)$    |      $1$      | $\ln(a/b) = \ln a - \ln b$                                     |
+| $\ln(e^k)$  |      $k$      | $\ln(x^k) = k\ln x$ ($x > 0$); $\ln(x^2) = 2\ln\lvert x\rvert$ |
+| $e^0$       |      $1$      | $e^{a+b} = e^a e^b$, $\ e^{-a} = 1/e^a$                        |
+| $e^{\ln k}$ | $k$ ($k > 0$) | $a^b = e^{b\ln a}$ ($a > 0$)                                   |
 
 ***
 

@@ -18,7 +18,7 @@ tags:
 :::note[¿De qué va esta unidad?]
 Cerramos el curso aprendiendo a integrar en **una variable** (Teoremas Fundamentales del Cálculo, **Regla de Barrow** y los 4 métodos de primitivas) y dando el salto a **integrales dobles** en el plano $\mathbb{R}^2$ (sobre rectángulos, sobre triángulos y recintos **Tipo I / Tipo II**, y usando **coordenadas polares**).
 
-* **Nota de examen:** Las *Orientaciones de la UD 6* aclaran que las fórmulas de **integración numérica** (secciones 16.5 y 17.1) **no entran en evaluación**.
+* **Nota de examen:** Las *Orientaciones de la UD 6* aclaran que las fórmulas de **integración numérica** (secciones 16.5 y 17.1) **no entran en evaluación** ni en examen presencial sin calculadora *(no obstante, `Matematicas.pdf` p. 19 aún menciona la Regla del Trapecio 1D/2D; queda resumida en §16.5 por si apareciera en alguna PEC)*.
 * **Recursos:** 🎧 [Podcast EP06](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/05_podcast/ep06---introducción-a-la-integración) · 🖨️ [Chuleta Ficha 06 (Ejercicios resueltos)](/apuntes/01_semestre/07_fmi_fundamentos_matematicos/02_repaso_y_chuletas/chuletas/06_integrales_1d_y_integrales_dobles)
 
 :::
@@ -133,8 +133,8 @@ $$
 
 ### 16.5 Nota breve sobre Integración Numérica (Regla del Trapecio)
 
-:::note[Aclaración de Evaluación (Orientaciones UD 6)]
-Según las *Orientaciones al estudio de la UD 6*, las fórmulas de integración numérica **no entran en evaluación**. Se deja aquí la **Regla del Trapecio** únicamente como referencia del temario:
+:::note[Aclaración de Evaluación (Orientaciones UD 6 vs. `Matematicas.pdf`)]
+Según las *Orientaciones al estudio de la UD 6*, las fórmulas de integración numérica **no entran en evaluación** (ni se piden en presencial sin calculadora); no obstante, el documento `Matematicas.pdf` (p. 19) aún menciona la Regla del Trapecio 1D/2D. Se deja aquí como referencia del temario por si saliera en alguna PEC:
 
 * **Trapecio simple en $[a, b]$:** $\int_a^b f(x)\,dx \approx \dfrac{b - a}{2}\big(f(a) + f(b)\big)$.
 * **Trapecio compuesta** ($n$ subintervalos de paso $h = \frac{b-a}{n}$ y nodos $x_k = a + kh$):

@@ -66,6 +66,7 @@ tags:
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (FFI — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/05_ffi_fundamentos_fisicos/02_repaso_y_chuletas/ffi_roadmap)
   * [⚡ Guía Rápida y Formulario de Examen (FFI)](/apuntes/01_semestre/05_ffi_fundamentos_fisicos/02_repaso_y_chuletas/ffi_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
   * [📝 Problemas Tipo de Examen Resueltos (2022–2026)](/apuntes/01_semestre/05_ffi_fundamentos_fisicos/03_practica_y_examenes/ffi_problemas_tipo_examen)

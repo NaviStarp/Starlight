@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 6.1 — Derivación de integrales con límites variables y Taylor `[Muy frecuente]`
+## Tipo 6.1 — Derivación de integrales con límites variables y Taylor
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dada `f(x) = int_{g(x)}^{h(x)} varphi(s) ds`, calcule `f'(a)` o su polinomio de Taylor de orden 2 en `x = a`".
 
@@ -64,7 +66,9 @@ $f'(x) = \frac{3x^3}{1 + (x^3)^2}\cdot 3x^2 \implies f'(2) = \frac{3\cdot 8}{1 +
 
 ***
 
-## Tipo 6.2 — Integrales 1D (inmediatas, partes, sustitución, racionales y valor absoluto) `[Muy frecuente]`
+## Tipo 6.2 — Integrales 1D (inmediatas, partes, sustitución, racionales y valor absoluto)
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Calcule la integral indefinida / definida", "usando un cambio de variable adecuado".
 
@@ -118,7 +122,9 @@ $\int_{-1}^1 x\left|x - \frac{1}{2}\right|dx = \int_{-1}^{1/2}\left(\frac{1}{2}x
 
 ***
 
-## Tipo 6.3 — Integrales dobles sobre rectángulos (Fubini) `[Frecuente]`
+## Tipo 6.3 — Integrales dobles sobre rectángulos (Fubini)
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule `\int_a^b \int_c^d f(x, y) dx dy`" sobre un rectángulo $[a, b] \times [c, d]$.
 
@@ -146,7 +152,9 @@ $\int_{\pi/2}^\pi \big[-\cos(xy)\big]_{y=1}^{y=2}\,dx = \int_{\pi/2}^\pi \big(\c
 
 ***
 
-## Tipo 6.4 — Triángulos, recintos Tipo I / Tipo II y cambio de orden `[Muy frecuente]`
+## Tipo 6.4 — Triángulos, recintos Tipo I / Tipo II y cambio de orden
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dé una representación de tipo I / tipo II del recinto / triángulo `T`", "represente el recinto y calcule la integral doble".
 
@@ -201,7 +209,9 @@ $\int_0^1 \frac{1}{1+x^5}\left[\frac{y^2}{2}\right]_0^{x^2} dx = \frac{1}{2}\int
 
 ***
 
-## Tipo 6.5 — Coordenadas Polares y Cambio de Variable en el plano `[Muy frecuente]`
+## Tipo 6.5 — Coordenadas Polares y Cambio de Variable en el plano
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Dibuje el recinto y expréselo en coordenadas polares", "calcule la integral doble" sobre círculos, sectores, semicírculos o con $\sqrt{x^2+y^2}$ / $x^2+y^2$.
 
@@ -253,11 +263,13 @@ $\int_0^1 \frac{1}{1+x^5}\left[\frac{y^2}{2}\right]_0^{x^2} dx = \frac{1}{2}\int
 
 ***
 
-## Tipo 6.6 — Sumas de Riemann e Integración Numérica `[Ocasional]`
+## Tipo 6.6 — Sumas de Riemann e Integración Numérica
+
+*Frecuencia en examen: Ocasional*
 
 * **Sumas de Riemann:** $\displaystyle\lim_{n\to\infty} \frac{1}{n}\sum_{k=1}^n f\!\left(\frac{k}{n}\right) = \int_0^1 f(x)\,dx$.
   * *Ejemplo:* $\lim_{n\to\infty}\sum_{k=1}^n \frac{n}{n^2+k^2} = \int_0^1 \frac{dx}{1+x^2} = [\arctan x]_0^1 = \frac{\pi}{4}$.
 
-:::note[Integración numérica (Orientaciones UD 6)]
-Las fórmulas de integración numérica (como la Regla del Trapecio) **no entran en evaluación** según las Orientaciones oficiales de la UD 6.
+:::note[Integración numérica (Orientaciones UD 6 vs. `Matematicas.pdf`)]
+Las *Orientaciones oficiales de la UD 6* excluyen la integración numérica y **no entra en examen presencial sin calculadora**; no obstante, `Matematicas.pdf` (p. 19) aún menciona la Regla del Trapecio 1D/2D *(consulta `UD 6 §16.5` por si apareciera en alguna PEC)*.
 :::

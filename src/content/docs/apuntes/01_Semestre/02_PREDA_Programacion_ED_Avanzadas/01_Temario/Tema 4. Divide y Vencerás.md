@@ -214,7 +214,7 @@ Altura
 
 * **Caso trivial ($n = 1$):** Un único edificio $(x_1, x_2, h)$ produce el skyline `(x1, h, x2, 0)`.
 * **Descomponer:** Divide el vector de edificios en dos mitades de $n/2$.
-* **Combinar (`Combinar(sa, sb)`):** Recorre simultáneamente ambas líneas de horizonte (como en el `merge` de `Mergesort`), guardando la última altura vista de cada una (`ha`, `hb`) y la última altura emitida (`uh`):
+* **Combinar (`Combinar(sa, sb)`):** Inicializa **`ha <- 0; hb <- 0; uh <- 0`** (última altura vista en cada horizonte y última altura emitida) y recorre simultáneamente ambas líneas de horizonte (como en el `merge` de `Mergesort`):
   * Avanza por la abscisa menor (o ambas si `a.abscisa = b.abscisa`).
   * La nueva altura candidata es el techo visible desde fuera: `nh = max(ha, hb)`.
   * **Filtro de redundancia:** Solo añade `(nx, nh)` si **`uh <> nh`** (y actualiza `uh <- nh`), evitando emitir puntos colineales de igual altura.

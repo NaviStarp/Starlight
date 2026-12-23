@@ -90,6 +90,12 @@ Aquí $A$ es el principal recibido **neto de gastos** (descontando comisiones in
 
 *(Recuerda que $a_{n\rceil k_i} = \dfrac{1 - (1+k_i)^{-n}}{k_i}$ es el factor de actualización de una renta constante de $n$ términos al tipo $k_i$.)*
 
+* **Préstamo francés con cuotas subanuales desde la TAE** ($m$ cuotas al año, p. ej., $m = 4$ trimestral o $m = 12$ mensual, durante $n$ años $\Rightarrow N = m\cdot n$ cuotas):
+  1. Tipo efectivo del subperíodo equivalente a la TAE: $i_m = (1 + \text{TAE})^{1/m} - 1$.
+  2. Cuota constante subanual: $Q = A\cdot \dfrac{i_m}{1 - (1 + i_m)^{-N}}$.
+  3. **Desglose de cada cuota $t$** (partiendo de capital vivo inicial $C_0 = A$):
+     $I_t = C_{t-1}\cdot i_m \text{ (intereses)}, \qquad A_t = Q - I_t \text{ (devolución de principal)}, \qquad C_t = C_{t-1} - A_t \text{ (capital vivo)}$
+
 ### 2.2 Efecto de los impuestos y de la inflación
 
 * **Impuestos (ahorro fiscal de la deuda)**: en el Impuesto sobre Sociedades (tipo impositivo $t$), los intereses y gastos financieros son **fiscalmente deducibles**. Por cada euro pagado de intereses, Hacienda nos cobra $t$ euros menos de impuestos, así que el coste efectivo neto se reduce a:
@@ -175,6 +181,14 @@ $$
 P_e = \frac{d}{k_e} \implies k_e = \frac{d}{P_e}
 $$
 
+Si los dividendos crecen indefinidamente a una tasa anual constante $g$ ($d_t = d_1(1 + g)^{t-1}$, con $g < k_e$), se aplica el **modelo de Gordon-Shapiro**:
+
+$$
+P_0 = \frac{d_1}{k_e - g} \implies k_e = \frac{d_1}{P_0} + g \qquad\qquad \text{y en el año } 1:\; P_1 = P_0(1 + g)
+$$
+
+*(Si el enunciado da el dividendo recién repartido $d_0$, el del próximo año es $d_1 = d_0(1 + g)$.)*
+
 :::note[¿Por qué la emisión de acciones es más cara que la deuda?]
 
 
@@ -244,6 +258,7 @@ Una empresa informática se financia con acciones cuyo valor de mercado es $S = 
 
 El **coste del capital ($k_0$ o WACC)** representa el **coste de oportunidad del capital**: la rentabilidad mínima que los inversores (accionistas y acreedores) podrían obtener en alternativas de riesgo equivalente. Por tanto:
 
+* **Siempre se mide a coste actual / de oportunidad de mercado, nunca a coste histórico**: para evaluar decisiones presentes importa lo que costaría obtener financiación **hoy** en el mercado (tipos de interés y cotizaciones actuales), no el interés pactado en préstamos antiguos ni el valor contable histórico.
 * Actúa como **tasa de descuento ($k$)** en el criterio del **$VAN$** y como **umbral mínimo** en el criterio de la **$TIR$**.
 * Solo se aceptan proyectos con $TIR > k_0$ ($\iff VAN(k_0) > 0$): aceptar proyectos con rentabilidad inferior a $k_0$ destruye valor para la empresa aunque tengan beneficio contable positivo.
 * Al evaluar proyectos de **riesgo distinto** al promedio de la empresa, debe ajustarse la tasa de corte sumando o restando la prima de riesgo correspondiente en lugar de aplicar mecánicamente $k_0$.

@@ -19,7 +19,7 @@ tags:
 # ⚡ Cap 7. Dispositivos Electrónicos
 
 :::note[Enfoque de la Guía 26/27 y peso en exámenes (2022–2026)]
-**Peso en la guía:** 12 h. Entra en la **PEC 2** (último tema incluido en esa PEC). En los exámenes de 2022–2026 aparece sistemáticamente en la **Pregunta 6**, ya sea directamente como análisis de **diodos en CC o recortadores de onda** (*2025 Sep*, *2022 Sep*) o como análisis de **punto de trabajo de un BJT** (*2026 Jun*, *2025 Jun-2*), además de ser la base de todas las familias lógicas del Cap. 8.
+**Peso en la guía:** 12 h. Entra en la **PEC 2** (último tema incluido en esa PEC). En los exámenes de 2022–2026 aparece sistemáticamente en la **Pregunta 6**, ya sea directamente como análisis de **diodos en CC o recortadores de onda** (*2025 Sep*, *2022 Sep*) o como análisis de **punto de trabajo de un BJT** (*2026 Feb*, *2025 Feb-2*), además de ser la base de todas las familias lógicas del Cap. 8.
 :::
 
 ***
@@ -56,7 +56,7 @@ tags:
 
 ### Tipos especiales y aplicaciones elementales (*2025 Sep*)
 
-* **Diodo Zener:** Diseñado para trabajar en **polarización inversa** en la zona de ruptura manteniendo una tensión constante $V_Z$ (ej. en *2026 Jun-2* se usa como desplazador de nivel / umbral de conducción). En directa se comporta como diodo normal ($0.7\ \text{V}$).
+* **Diodo Zener:** Diseñado para trabajar en **polarización inversa** en la zona de ruptura manteniendo una tensión constante $V_Z$ (ej. en *2026 Feb-2* se usa como desplazador de nivel / umbral de conducción). En directa se comporta como diodo normal ($0.7\ \text{V}$).
 * **Diodo Schottky:** Unión metal–semiconductor con caída directa menor ($\approx 0.3\ \text{V}$) y conmutación ultrarrápida (evita almacenamiento de portadores minoritarios; clave en TTL Schottky).
 * **Rectificadores (media onda y onda completa) y circuitos recortadores/limitadores (*2025 Sep*):** análisis mediante valores extremos de la entrada $v_i = \pm V_m$.
 
@@ -76,7 +76,7 @@ Analiza **dos valores extremos** de la entrada $v_i = \pm V_m$ (suponiendo diodo
 2. Sustituye cada diodo ON por $(V_\gamma + r_d)$ y cada diodo OFF por circuito abierto, y resuelve el circuito lineal (nudos / Millman).
 3. **Verifica la coherencia** de tu hipótesis:
    * Todo diodo supuesto **ON** debe tener **$I_D \ge 0$** (entrando por el ánodo $\triangleright$ hacia el cátodo $|$).
-   * Todo diodo supuesto **OFF** debe tener **$V_{\text{\'anodo}} - V_{\text{c\'atodo}} \le V_\gamma$**.
+   * Todo diodo supuesto **OFF** debe tener **$V_{\text{ánodo}} - V_{\text{cátodo}} \le V_\gamma$**.
 4. Si alguna condición falla, cambia la hipótesis de ese diodo y recalcula.
 
 ***
@@ -93,10 +93,10 @@ Tiene 3 terminales: **Base (B)**, **Colector (C)** y **Emisor (E)** (la flecha d
 | **Activa directa** | Directa ($V_{BE} \approx 0.7\ \text{V}$)             | Inversa ($V_{CE} > V_{CE,\text{sat}}$) | $I_C = \beta I_B$, $I_E = (\beta+1)I_B$, $\alpha = \frac{\beta}{\beta+1}$                   | Amplificación lineal        |
 | **Saturación**     | Directa ($V_{BE} \approx 0.7\text{--}0.8\ \text{V}$) | Directa ($V_{BC} > 0$)                 | $V_{CE} = V_{CE,\text{sat}} \approx 0.2\ \text{V}$ (o $0\ \text{V}$), **$I_C < \beta I_B$** | Interruptor cerrado ("ON")  |
 
-:::note[Método estándar para resolver problemas de BJT en CC ( *2026 Jun*, *2025 Jun-2*)]
+:::note[Método estándar para resolver problemas de BJT en CC ( *2026 Feb*, *2025 Feb-2*)]
 **¡Nunca des por hecho que está en activa ni apliques $I_C = \beta I_B$ sin comprobar saturación!**
 
-1. **Simplifica la malla de base** (si hay divisores o varias fuentes, como en *2025 Jun-2*, saca $V_{Th}$ y $R_{Th}$ en la base).
+1. **Simplifica la malla de base** (si hay divisores o varias fuentes, como en *2025 Feb-2*, saca $V_{Th}$ y $R_{Th}$ en la base).
 
 2. **Comprueba si está en corte:** suponiendo $I_B = 0$, si $V_{BE,\text{abierto}} < V_\gamma$ ($0.7\ \text{V}$), está en **corte** ($I_B = I_C = 0$).
 
@@ -113,8 +113,8 @@ Tiene 3 terminales: **Base (B)**, **Colector (C)** y **Emisor (E)** (la flecha d
    $$
 
 4. **Comprueba si saturó:**
-   * Si el $V_{CE}$ calculado es **$\ge V_{CE,\text{sat}}$** (como ocurre en *2026 Jun*): ¡confirmado, está en **activa**! Esos valores son finales.
-   * Si el $V_{CE}$ calculado sale **$< V_{CE,\text{sat}}$** (o negativo, ¡como ocurre en *2025 Jun-2*!): **¡ESTÁ EN SATURACIÓN!**
+   * Si el $V_{CE}$ calculado es **$\ge V_{CE,\text{sat}}$** (como ocurre en *2026 Feb*): ¡confirmado, está en **activa**! Esos valores son finales.
+   * Si el $V_{CE}$ calculado sale **$< V_{CE,\text{sat}}$** (o negativo, ¡como ocurre en *2025 Feb-2*!): **¡ESTÁ EN SATURACIÓN!**
 
 5. **Recálculo obligatorio en saturación:**
    * **Descarta $I_C = \beta I_B$** (¡ya NO vale!).
@@ -149,6 +149,6 @@ Controlados por **tensión** ($V_{GS}$, corriente de puerta **$I_G = 0$** en ré
 | **Óhmica / Triodo (no saturación)**               | $V_{GS} > V_T$ y $V_{DS} < V_{GS} - V_T$   | $I_D = k\left[2(V_{GS} - V_T)V_{DS} - V_{DS}^2\right]$ | Resistencia controlada por $V_{GS}$ (nivel bajo `"0"` en lógica) |
 | **Saturación** *(¡ojo, en MOS es la zona plana!)* | $V_{GS} > V_T$ y $V_{DS} \ge V_{GS} - V_T$ | $I_D = k(V_{GS} - V_T)^2$                              | Fuente de corriente controlada por $V_{GS}$                      |
 
-*(Con $k = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}$. Nota de examen: en **MOSFET de carga con puerta unida al drenador**, como $N_R$ en 2025 Jun, se cumple $V_{DS} = V_{GS} > V_{GS} - V_T$, por lo que siempre que conduce está en **saturación**).*
+*(Con $k = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}$. Nota de examen: en **MOSFET de carga con puerta unida al drenador**, como $N_R$ en 2025 Feb, se cumple $V_{DS} = V_{GS} > V_{GS} - V_T$, por lo que siempre que conduce está en **saturación**).*
 
 * **MOSFET de deplexión (empobrecimiento):** Tiene canal ya formado ($V_T < 0$ para NMOS), por lo que conduce incluso con $V_{GS} = 0$.

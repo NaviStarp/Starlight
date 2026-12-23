@@ -25,7 +25,7 @@ En lugar de esperar a que una instrucción termine todo su recorrido antes de em
 :::
 
 :::note[Peso en el Examen (Guía de Estudio y Análisis 2022–2026)]
-**Problema 1 de TODOS los exámenes (100 % de las convocatorias, 3–4 puntos):** Consiste siempre en dibujar los **cronogramas de ejecución** de un fragmento de código en la **ASG de 5 etapas** bajo dos supuestos (a: todas las `EX` de 1 ciclo; b: `MULT` —y a veces `ADD`— con `EX` de 2 o 3 ciclos), con interbloqueo entre etapas, sin adelantamiento ni reorganización, lectura/escritura simultánea en banco de registros y (frecuentemente) un `JUMP` con actualización del `CP`.
+**Problema 1 de TODOS los exámenes (100 % de las convocatorias, 3 puntos — estructura fija `3 + 4 + 3 = 10`):** Consiste siempre en dibujar los **cronogramas de ejecución** de un fragmento de código en la **ASG de 5 etapas** bajo dos supuestos (a: todas las `EX` de 1 ciclo; b: `MULT` —y a veces `ADD`— con `EX` de 2 o 3 ciclos), con interbloqueo entre etapas, sin adelantamiento ni reorganización, lectura/escritura simultánea en banco de registros y (frecuentemente) un `JUMP` con actualización del `CP`.
 :::
 
 ***
@@ -319,22 +319,22 @@ Para cada instrucción $i_k$ en orden de ejecución, anota sus **registros leíd
    * Si hay **1 UF aritmética**, dos instrucciones aritméticas no pueden ocupar `EX` en el mismo ciclo (la segunda se detiene en `ID` —guiones entre `ID` y `EX`— y además retrasa `ID` de la siguiente).
    * Si hay **2 UFs aritméticas**, pueden solaparse hasta 2 `EX` aritméticas simultáneas.
    * Una `LD`/`SD` usa la **UF de direccionamiento**, así que **sí puede solaparse** su `EX` con una `EX` aritmética (siempre que $i_k$ haya podido entrar en `ID` en el ciclo previo).
-4. **`MEM_k`:** Empieza en $\max(\text{ciclo\_fin}(EX_k) + 1,\ \text{ciclo}(MEM_{\text{prev}}) + 1)$.
-   * **¡Trampa clásica del apartado b)!** Si $i_{k-1}$ (`MULT` de 2 o 3 ciclos) tarda más en `EX` y $i_k$ (`LD`/`SD`/`ADD` de 1 ciclo) la alcanza o empata al salir de `EX`, **`MEM` es etapa única y NO puede solaparse**: $i_k$ debe esperar 1 ciclo antes de `MEM_k`.
-5. **`WB_k`:** Empieza en $\max(\text{ciclo}(MEM_k) + 1,\ \text{ciclo}(WB_{\text{prev}}) + 1)$ *(por exclusividad de etapa `WB`)*.
+4. **`MEM_k`:** Empieza en el **primer ciclo $\ge \text{ciclo\_fin}(EX_k) + 1$ en que la etapa `MEM` esté libre** sin solaparse con ninguna instrucción previa *(puerto único de `MEM`)*.
+   * **¡Ojo al adelantamiento legítimo vs. colisión en `MEM` (apartado b)!** Si `i1` (`MULT` de 3c) sigue en `EX` (ciclos 3..5) mientras `i2` (`LD` de 1c) termina `EX` en el ciclo 4, `i2` **sí entra** en `MEM` en el ciclo 5 (mientras `i1` ocupa `MEM` en el ciclo 6). En cambio, si `i3` (`ADD` de 1c) termina `EX` en el ciclo 5 y choca con el `MEM` de `i1` en el ciclo 6, **`MEM` es etapa única y NO puede solaparse**: `i3` espera al ciclo 7 (Fig. 1.19, p. 33).
+5. **`WB_k`:** Empieza en el **primer ciclo $\ge \text{ciclo}(MEM_k) + 1$ en que la etapa `WB` esté libre** sin solaparse con ninguna instrucción previa *(puerto único de `WB`)*.
 
-:::note[Trampas que se repiten en los 14 exámenes]
+:::note[Trampas que se repiten en los 15 exámenes]
 
 
-* **Trampa 1 (`SD`):** En `SD 4(R8), R5` (2025_Junio), **AMBOS** `R8` y `R5` se leen en `ID` (si una instrucción anterior escribió `R8` o `R5`, `SD` sufre riesgo RAW). Y `SD` **NO** escribe en ningún registro en `WB`.
-* **Trampa 2 (`LD` antes de `JUMP`):** En `2022_Junio`, `2023_Junio`, `2024_Junio-2`, `2024_Septiembre` y `2025_Junio`, justo antes de `JUMP Rk` hay un `LD Rk, ...`. El `JUMP` se detiene por RAW en `IF` hasta el `WB` del `LD`, y solo después ejecuta `ID -> EX -> MEM (actualiza CP)`.
-* **Trampa 3 (`ADD` de 2 ciclos en 2025_Junio y 2025_Junio-2):** Lee bien el apartado b): en `2025_Junio` y `2025_Junio-2` dice *"la etapa EX de las instrucciones de **suma y de multiplicación** necesitan ahora de dos ciclos"*, ¡no solo `MULT`!
+* **Trampa 1 (`SD`):** En `SD 4(R8), R5` (`2025_Febrero`), **AMBOS** `R8` y `R5` se leen en `ID` (si una instrucción anterior escribió `R8` o `R5`, `SD` sufre riesgo RAW). Y `SD` **NO** escribe en ningún registro en `WB`.
+* **Trampa 2 (`LD` antes de `JUMP`):** En `2022_Febrero`, `2023_Febrero`, `2024_Febrero-2`, `2024_Septiembre` y `2025_Febrero`, justo antes de `JUMP Rk` hay un `LD Rk, ...`. El `JUMP` se detiene por RAW en `IF` hasta el `WB` del `LD`, y solo después ejecuta `ID -> EX -> MEM (actualiza CP)`.
+* **Trampa 3 (`ADD` de 2 ciclos en `2025_Febrero` y `2025_Febrero-2`):** Lee bien el apartado b): en `2025_Febrero` y `2025_Febrero-2` dice *"la etapa EX de las instrucciones de **suma y de multiplicación** necesitan ahora de dos ciclos"*, ¡no solo `MULT`!
 
 :::
 
 ***
 
-### 8.2 Ejemplo Resuelto de Examen: `2025_Junio` (Problema 1)
+### 8.2 Ejemplo Resuelto de Examen: `2025_Febrero` (Problema 1)
 
 **Código:**
 

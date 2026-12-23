@@ -54,6 +54,7 @@ Un **texto sobre la temática de la asignatura** (óptimamente el libro base ofi
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (IC2 — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/06_ic2_ingenieria_computadores_2/02_repaso_y_chuletas/ic2_roadmap)
   * [⚡ Guía Rápida de Examen (IC2 — Radiografía 2022–2026 y Recetarios)](/apuntes/01_semestre/06_ic2_ingenieria_computadores_2/02_repaso_y_chuletas/ic2_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
   * [📝 Problemas Adicionales Resueltos y Guía de Anotaciones del Libro](/apuntes/01_semestre/06_ic2_ingenieria_computadores_2/03_practica_y_examenes/ic2_problemas_adicionales_y_anotaciones_libro)

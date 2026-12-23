@@ -68,6 +68,7 @@ Incluye los **6 módulos (Caps. 1–19 de Forouzan 5.ª ed.)**, la [Guía Rápid
 ## ⚡ Repaso, Práctica, Material Oficial y Podcast
 
 * **Repaso y chuletas (`02_Repaso_y_Chuletas/`):**
+  * [🗺️ Roadmap Visual de Aprobado (RC — Prioridades 80/20 y Estrategia)](/apuntes/01_semestre/01_rc_redes_de_computadores/02_repaso_y_chuletas/rc_roadmap)
   * [⚡ Guía Rápida de Examen (RC — Formulario, Tablas y Top 15 Trampas)](/apuntes/01_semestre/01_rc_redes_de_computadores/02_repaso_y_chuletas/rc_guia_rapida_examen)
 * **Práctica y exámenes (`03_Practica_y_Examenes/`):**
   * [📝 20 Ejercicios Numéricos Críticos Resueltos (con exámenes 2025–2026)](/apuntes/01_semestre/01_rc_redes_de_computadores/03_practica_y_examenes/rc_ejercicios_numericos_criticos)

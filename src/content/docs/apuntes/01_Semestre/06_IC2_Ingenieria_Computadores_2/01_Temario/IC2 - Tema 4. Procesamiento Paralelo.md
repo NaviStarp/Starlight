@@ -31,9 +31,9 @@ Cuando un solo núcleo alcanza su techo físico, la única salida es conectar **
 :::note[Peso en el Examen (Guía de Estudio y Análisis 2022–2026)]
 **Problema 3 de TODOS los exámenes (100 % de las convocatorias, 3 puntos):**
 
-* **Redes estáticas (`2022_Septiembre`, `2023_Septiembre`, `2024_Septiembre`, `2025_Junio`, `2025_Junio-2`, `2026_Junio`, `2026_Septiembre`):** Identificar y dibujar topologías a partir de parámetros (coste, diámetro, conectividad de arco, ancho de bisección), clasificación de topologías e **hipercubos** (numeración binaria, encaminamiento LSB $\to$ MSB, parámetros).
-* **Redes dinámicas multietapa (`2022_Junio`, `2022_Junio-2`, `2023_Junio`, `2023_Junio-2`, `2024_Junio`, `2024_Junio-2`, `2025_Septiembre`):** Completar conexiones de **Omega**, **Baseline** y **Butterfly** ($8\times 8$), algoritmos de permutación (*barajamiento perfecto / inverso*), conmutación paso a paso de mensajes, cálculo de conmutadores ($p=64$) y tabla comparativa **Omega vs. Crossbar**.
-* **Teoría (`2025_Septiembre`):** Paradigma **Maestro/Esclavo** (ventajas y desventajas) y tipos de redes estáticas.
+* **Redes estáticas (`2022_Septiembre`, `2023_Septiembre`, `2024_Septiembre`, `2025_Febrero`, `2025_Febrero-2`, `2026_Febrero`, `2026_Febrero-2`, `2026_Septiembre`):** Identificar y dibujar topologías a partir de parámetros (coste, diámetro, conectividad de arco, ancho de bisección), clasificación de topologías e **hipercubos** (numeración binaria, encaminamiento LSB $\to$ MSB, parámetros).
+* **Redes dinámicas multietapa (`2022_Febrero`, `2022_Febrero-2`, `2023_Febrero`, `2023_Febrero-2`, `2024_Febrero`, `2024_Febrero-2`, `2025_Septiembre`):** Completar conexiones de **Omega**, **Baseline** y **Butterfly** ($8\times 8$), algoritmos de permutación (*barajamiento perfecto / inverso*), conmutación paso a paso de mensajes, cálculo de conmutadores ($p=64$) y tabla comparativa **Omega vs. Crossbar**.
+* **Teoría (`2025_Septiembre`, `2026_Febrero-2`):** Paradigma **Maestro/Esclavo** (ventajas y desventajas), tipos de redes estáticas y conceptos de rendimiento paralelo (**eficiencia**, **escalabilidad**, **granularidad**).
 
 :::
 
@@ -83,8 +83,8 @@ En las **redes estáticas** la topología de enlaces punto a punto queda **fija 
 
 ### 2.1 Clasificación de Topologías Estáticas (Libro 4.4.1.1 — ¡Pregunta exacta de examen!)
 
-:::note[Clasificación oficial del libro (¡Ojo con `2026_Junio`!)]
-El libro clasifica las redes estáticas en **4 grupos** e incluye la **estrella**, el **árbol binario**, la **totalmente conectada**, la **malla**, la **red sistólica**, el **anillo cordal** y el **toro** dentro de **Bidimensionales**, ¡mientras que el **anillo simple** y el **array lineal** son **Unidimensionales**! (En `2026_Junio` P3.1: *"¿Cuál no pertenece a una red bidimensional? a) Malla, b) Anillo, c) Red sistólica, d) Estrella"* $\Rightarrow$ **b) Anillo**, porque es unidimensional).
+:::note[Clasificación oficial del libro (¡Ojo con `2026_Febrero`!)]
+El libro clasifica las redes estáticas en **4 grupos** e incluye la **estrella**, el **árbol binario**, la **totalmente conectada**, la **malla**, la **red sistólica**, el **anillo cordal** y el **toro** dentro de **Bidimensionales**, ¡mientras que el **anillo simple** y el **array lineal** son **Unidimensionales**! (En `2026_Febrero` P3.1: *"¿Cuál no pertenece a una red bidimensional? a) Malla, b) Anillo, c) Red sistólica, d) Estrella"* $\Rightarrow$ **b) Anillo**, porque es unidimensional).
 :::
 
 1. **Unidimensionales:**
@@ -208,11 +208,20 @@ Para evitar la colisión de notación del texto base, usamos **$t_{\text{seq}}$*
   t_p(M) = f\,t_{\text{seq}} + \frac{(1-f)\,t_{\text{seq}}}{M} \implies S(M) = \frac{M}{1 + (M-1)f} \le \frac{1}{f}
   $$
 
-* **Eficiencia y Coste:**
+* **Eficiencia y Coste (4.6.1.4–4.6.1.5):**
 
   $$
   E = \frac{S(M)}{M} = \frac{t_{\text{seq}}}{t_p \cdot M} \qquad C = t_p \cdot M = \frac{t_{\text{seq}}}{E}
   $$
+
+  *(La **eficiencia** $E$ proporciona la **fracción de tiempo que se utilizan los procesadores durante la computación**, midiendo cuán bien aprovechados están).*
+
+* **Escalabilidad (4.6.1.6, p. 348 — preguntada en `2026_Febrero-2` P3.1):**
+  * **Definición clave:** los estudios de escalabilidad determinan el **grado de afinidad entre una arquitectura determinada y una aplicación** *(una máquina puede ser muy escalable para un algoritmo y muy poco para otro; en su forma más simple, un sistema es escalable si su rendimiento crece linealmente con el número de procesadores $M$)*.
+  * **Dos tipos:**
+    * **Escalabilidad hardware:** capacidad de un diseño hardware de ampliar su tamaño (n.º de procesadores/recursos) para mejorar el rendimiento.
+    * **Escalabilidad algorítmica:** capacidad de un algoritmo paralelo de soportar un gran incremento en el tamaño de los datos con un incremento bajo y acotado de pasos computacionales.
+  * **¡No confundir en test (`2026_Febrero-2` P3.1)!** *Eficiencia* = fracción de tiempo que se utilizan los procesadores; *Escalabilidad* = grado de afinidad entre arquitectura y aplicación *(en `2026_Febrero-2` P3.1 intercambiaron ambas definiciones a propósito para hacer falsas las opciones a y b; y la granularidad gruesa implica **pocas** comunicaciones frente a mucho cómputo, no muchas, por lo que la respuesta correcta fue **d) Ninguna de las anteriores**)*.
 
 * **Balance de carga:** estático vs. dinámico (**centralizado** en cola maestro/esclavo —ordenar tareas mayores primero si son desiguales— o **descentralizado** con mini-maestros).
 
@@ -230,17 +239,17 @@ Para evitar la colisión de notación del texto base, usamos **$t_{\text{seq}}$*
 
 ### 6.1 Cómo Identificar Redes Estáticas por Parámetros (Tabla de Consulta Rápida)
 
-| Si te dan en el examen...                                      | Cómo deducir $p$ y la topología al instante                                                                                                                                                                                                                                                   | Ejemplo real de examen                                                                                                                                                         |
-| :------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $C_a = 1$, $D = 2$, Coste $C$                                  | **Estrella** con $p = C + 1$ nodos ($1$ central + $C$ periféricos) y $B = 1$ *(Tabla 4.1 del libro; estrictamente $\lfloor p/2 \rfloor$ si el nodo central cuenta como procesador)*. *(Ojo: un Array lineal de 3 nodos también cumple $C_a=1, D=2, C=2$, pero para $C > 2$ es **Estrella**)*. | `2023_Septiembre`: $C=13, C_a=1, D=2 \Rightarrow$ **Estrella de $p=14$ nodos** ($B=1$).<br/>`2025_Junio-2`: $C=8, C_a=1, D=2 \Rightarrow$ **Estrella de $p=9$ nodos** ($B=1$). |
-| Coste $C = \frac{p(p-1)}{2}$, $C_a = p-1$, $B = \frac{p^2}{4}$ | **Completamente conectada** con $p$ nodos ($D = 1$).                                                                                                                                                                                                                                          | `2022_Septiembre`: $C=28, C_a=7, B=16 \Rightarrow p=8$ (**Completamente conectada de 8 nodos**, $D=1$).                                                                        |
-| $p = 16$, $D = 4$, Coste $C = 32$                              | Comprueba $\log_2 16 = 4$ y $\frac{16\cdot 4}{2}=32$ $\Rightarrow$ **Hipercubo 4D** (y también es isomorfo al **Toro $4\times 4$**, pues $2\lfloor\frac{4}{2}\rfloor=4$ y $2\cdot 16=32$): $C_a = 4$, $B = 8$.                                                                                | `2025_Junio`: $p=16, D=4, C=32 \Rightarrow$ **Hipercubo 4D** (o Mesh cerrada 4x4), $C_a=4$, $B=8$.                                                                             |
+| Si te dan en el examen...                                      | Cómo deducir $p$ y la topología al instante                                                                                                                                                                                                                                                   | Ejemplo real de examen                                                                                                                                                           |
+| :------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $C_a = 1$, $D = 2$, Coste $C$                                  | **Estrella** con $p = C + 1$ nodos ($1$ central + $C$ periféricos) y $B = 1$ *(Tabla 4.1 del libro; estrictamente $\lfloor p/2 \rfloor$ si el nodo central cuenta como procesador)*. *(Ojo: un Array lineal de 3 nodos también cumple $C_a=1, D=2, C=2$, pero para $C > 2$ es **Estrella**)*. | `2023_Septiembre`: $C=13, C_a=1, D=2 \Rightarrow$ **Estrella de $p=14$ nodos** ($B=1$).<br/>`2025_Febrero-2`: $C=8, C_a=1, D=2 \Rightarrow$ **Estrella de $p=9$ nodos** ($B=1$). |
+| Coste $C = \frac{p(p-1)}{2}$, $C_a = p-1$, $B = \frac{p^2}{4}$ | **Completamente conectada** con $p$ nodos ($D = 1$).                                                                                                                                                                                                                                          | `2022_Septiembre`: $C=28, C_a=7, B=16 \Rightarrow p=8$ (**Completamente conectada de 8 nodos**, $D=1$).                                                                          |
+| $p = 16$, $D = 4$, Coste $C = 32$                              | Comprueba $\log_2 16 = 4$ y $\frac{16\cdot 4}{2}=32$ $\Rightarrow$ **Hipercubo 4D** (y también es isomorfo al **Toro $4\times 4$**, pues $2\lfloor\frac{4}{2}\rfloor=4$ y $2\cdot 16=32$): $C_a = 4$, $B = 8$.                                                                                | `2025_Febrero`: $p=16, D=4, C=32 \Rightarrow$ **Hipercubo 4D** (o Mesh cerrada 4x4), $C_a=4$, $B=8$.                                                                             |
 
 ***
 
 ### 6.2 Dibujo Exacto de Redes Multietapa $8\times 8$ (Para copiar en el examen)
 
-#### A. Red Omega $8\times 8$ (`2023_Junio-2`, `2024_Junio-2`)
+#### A. Red Omega $8\times 8$ (`2023_Febrero-2`, `2024_Febrero-2`)
 
 En `C0`, `C1`, `C2` se aplica **barajamiento perfecto** (rotación a la izquierda de los 3 bits de puerto `000..111`):
 
@@ -253,12 +262,12 @@ En `C0`, `C1`, `C2` se aplica **barajamiento perfecto** (rotación a la izquierd
 * `110 -> 101` (conm. 2, ent. inf)
 * `111 -> 111` (conm. 3, ent. inf)
   Y tras `G2`, las salidas van **directamente** (`000->000, ..., 111->111`).
-* **Traza `100 -> 111` (`2023_Junio-2`, `2024_Junio-2`):**
+* **Traza `100 -> 111` (`2023_Febrero-2`, `2024_Febrero-2`):**
   1. `C0`: `100` $\xrightarrow{\text{rot izq}}$ `001` (conm. 0, entrada inf `1`). Bit 2 de `111` es **`1`** $\Rightarrow$ salida inf `001` (**modo directo**).
   2. `C1`: `001` $\xrightarrow{\text{rot izq}}$ `010` (conm. 1, entrada sup `0`). Bit 1 de `111` es **`1`** $\Rightarrow$ salida inf `011` (**modo cruzado**).
   3. `C2`: `011` $\xrightarrow{\text{rot izq}}$ `110` (conm. 3, entrada sup `0`). Bit 0 de `111` es **`1`** $\Rightarrow$ salida inf `111` (**modo cruzado**) $\rightarrow$ **memoria `111`**.
 
-#### B. Red Baseline $8\times 8$ (`2022_Junio`, `2024_Junio`)
+#### B. Red Baseline $8\times 8$ (`2022_Febrero`, `2024_Febrero`)
 
 * **`C0`:** directo (`000->000 ... 111->111`).
 * **`C1` (bloque $8\times 8$, rotación a la derecha de 3 bits):**
@@ -267,13 +276,13 @@ En `C0`, `C1`, `C2` se aplica **barajamiento perfecto** (rotación a la izquierd
 * **`C2` (dos sub-bloques $4\times 4$, rotación derecha de los 2 bits inferiores):**
   * Arriba: `000->000, 001->010, 010->001, 011->011` (solo cruzan `001 <-> 010`).
   * Abajo: `100->100, 101->110, 110->101, 111->111` (solo cruzan `101 <-> 110`).
-* **Traza `011 -> 111` (`2022_Junio`, `2024_Junio`):**
+* **Traza `011 -> 111` (`2022_Febrero`, `2024_Febrero`):**
   * `G0` (conm. 1, ent. `1`): bit 2 de `111` = `1` $\Rightarrow$ salida inf `011` (**directo**).
   * `C1`: `011 -> 101` (conm. 2, ent. `1`). `G1`: bit 1 de `111` = `1` $\Rightarrow$ salida inf `101` (**directo**).
   * `C2`: `101 -> 110` (conm. 3, ent. `0`). `G2`: bit 0 de `111` = `1` $\Rightarrow$ salida inf `111` (**cruzado**) $\rightarrow$ **`111`**.
 * **Algoritmo de permutar elementos:** *Barajamiento perfecto inverso* (recursivo por bloques).
 
-#### C. Red Butterfly (Mariposa) $8\times 8$ (`2023_Junio`)
+#### C. Red Butterfly (Mariposa) $8\times 8$ (`2023_Febrero`)
 
 Conmutadores en cada etapa: `0` (`000,001`), `1` (`010,011`), `2` (`100,101`), `3` (`110,111`).
 

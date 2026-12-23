@@ -17,7 +17,9 @@ tags:
 
 ***
 
-## Tipo 2.1 — Independencia lineal, bases y coordenadas `[Frecuente]`
+## Tipo 2.1 — Independencia lineal, bases y coordenadas
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Pruebe que `A` y `B` son bases", "estudie si son linealmente independientes", "calcule las coordenadas de `v` (o polinomio `q`, o matriz `C`) respecto de la base `A`".
 
@@ -58,7 +60,9 @@ $\mathbf{q}_A = \left(-\frac{5}{2},\ \frac{1}{2},\ -\frac{3}{2}\right)^T$
 
 ***
 
-## Tipo 2.2 — Matrices de cambio de base `[Muy frecuente]`
+## Tipo 2.2 — Matrices de cambio de base
+
+*Frecuencia en examen: Muy frecuente*
 
 **Cuándo usarlo:** "Señale / calcule las matrices de cambio de base de `A` a `B` y de `B` a `A`", "dadas relaciones entre `u_i` y `v_i`, halle las coordenadas de `v` respecto de `A` y de `B`".
 
@@ -122,7 +126,9 @@ $\mathbf{q}_A = \left(-\frac{5}{2},\ \frac{1}{2},\ -\frac{3}{2}\right)^T$
 
 ***
 
-## Tipo 2.3 — Subespacios: paramétricas, implícitas e intersección `[Frecuente]`
+## Tipo 2.3 — Subespacios: paramétricas, implícitas e intersección
+
+*Frecuencia en examen: Frecuente*
 
 **Cuándo usarlo:** "Calcule unas ecuaciones paramétricas e implícitas del subespacio `W`", "determine ecuaciones implícitas de `G[{v}]` en coordenadas respecto a `A`", "halle `E_1 \cap E_2`".
 

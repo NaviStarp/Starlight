@@ -19,7 +19,13 @@ tags:
 
 
 * **Prácticas Java (BlueJ/JDK) OBLIGATORIAS:** sin ambas aprobadas **no se corrige el examen**. Exigen **asistencia presencial obligatoria** (también si vas a septiembre). Baremo discreto: **Aprobado `+0,5`**, **Notable `+0,75`**, **Sobresaliente `+1`** por práctica.
-* **Examen (80%, 120 min, sin material):** **6 preguntas test** (`+1`, fallo `-0,3`; mínimo `3` pts para corregir el problema — **¡ojo: `3` aciertos + `1` fallo = `2,7 < 3` ⇒ suspenso automático!**) + **1 problema de desarrollo**. Nota mínima en examen para aprobar: **`4,5`** ($\text{Final} = 0{,}8\cdot\text{Ex} + P_1 + P_2$).
+* **Examen (80%, 120 min, sin material):** **6 preguntas test** en **hoja de lectura óptica** (`+1`, fallo `-0,3`; mínimo `3` pts para corregir el problema — **¡ojo: `3` aciertos + `1` fallo = `2,7 < 3` ⇒ suspenso automático!**) + **1 problema de desarrollo (4 puntos)**.
+* **Rúbrica excluyente del problema (4 puntos, orden estricto — fallar el apartado 1 anula los 4 puntos enteros):**
+  1. Elección razonada + **estructura general del esquema** + aplicación al problema (**0,5 pts**).
+  2. Estructuras de datos necesarias (**0,5 pts, solo si 1 es correcto**).
+  3. Algoritmo completo refinando el esquema (**2,5 pts, solo si 1 es correcto**; demostración de optimalidad si Voraz; ecuaciones de recurrencia si PD).
+  4. Estudio del coste (**0,5 pts, solo si 1 es correcto**).
+* **Nota mínima en examen:** **`4,5`**, pero **solo aprueba si $0{,}8\cdot\text{Ex} + P_1 + P_2 \ge 5{,}0$** (con `4,5` exige $P_1+P_2 \ge 1{,}4$, ej. 2 Notables `+1,5`; con 2 Aprobados `+1,0` se necesita $\ge 5{,}0$ en el examen).
 
 :::
 
